@@ -6,6 +6,14 @@
 <meta name="robots" content="noindex, nofollow">
 <title>BNIで毎週使える、AIの指示文集</title>
 <meta name="description" content="コピーして、【　】を埋めて、AIに貼るだけ。BNIの毎週の活動で使える9つの指示文。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BNIで毎週使える、AIの指示文集">
+<meta property="og:description" content="コピーして貼るだけ。ウィークリープレゼン・1to1の準備・お礼文・お繋ぎ文など9本。AIがはじめての方向けの資料と動画5本つき。">
+<meta property="og:url" content="https://livemissionjapan.github.io/ishijima-1to1/howto.html">
+<meta property="og:image" content="https://livemissionjapan.github.io/ishijima-1to1/img/og-howto.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;600;700;800;900&amp;family=Noto+Serif+JP:wght@700;800&amp;family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet">
@@ -127,12 +135,55 @@ footer{padding:18px 0}
 .back{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important}}
+
+/* 2026-11-29 追加：はじめてのAI・1to1シートへの導線・共有 */
+.top-links{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.top-sheet{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;background:var(--navy);color:#fff;font-size:13px;font-weight:800;text-decoration:none}
+.ai-open{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.ai-open a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:#fff;font-size:13px;font-weight:700;text-decoration:none}
+.start{padding:44px 0 8px}
+.start-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.start h2{font-family:var(--serif);font-size:28px;line-height:1.6;margin:0}
+.start-tag{background:var(--gold);color:#fff;font-size:12px;font-weight:800;padding:3px 12px;border-radius:99px}
+.start-lead{color:var(--muted);margin:0 0 20px}
+.start-pdf{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;text-decoration:none;color:var(--ink);margin-bottom:18px}
+.start-pdf b{display:block;color:var(--navy);font-size:18px}
+.start-pdf small{color:var(--muted);font-size:13px}
+.start-pdf .go{margin-left:auto;white-space:nowrap;font-weight:800;color:var(--blue);font-size:14px}
+.pdf-ico{flex:none;width:52px;height:64px;border-radius:6px;background:#c8463b;color:#fff;font:800 14px/64px var(--sans);text-align:center}
+.videos{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.videos a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:var(--ink);height:100%}
+.videos a:hover{border-color:var(--blue)}
+.thumb,.v-body{display:block}
+.thumb{position:relative;aspect-ratio:16/9;background:#dfe8ef}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb::after{content:'';position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#000a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M9 7l9 5-9 5z'/%3E%3C/svg%3E") center/26px no-repeat}
+.v-body{padding:10px 12px 12px}
+.v-no{font:800 12px var(--disp,var(--sans));color:var(--gold)}
+.v-title{display:block;font-weight:800;color:var(--navy);font-size:15px;line-height:1.6}
+.v-sub{display:block;font-size:12px;color:var(--muted);line-height:1.6}
+.sheet-cta{margin:8px 0 48px;background:#fff;border:2px solid var(--navy);border-radius:14px;padding:26px 30px;display:flex;gap:24px;align-items:center}
+.sheet-cta img{width:84px;height:84px;object-fit:contain;flex:none}
+.sheet-cta h2{font-family:var(--serif);font-size:24px;line-height:1.6;margin:0 0 6px;color:var(--navy)}
+.sheet-cta p{margin:0;color:var(--muted);font-size:15px}
+.sheet-cta a.btn{margin-left:auto;flex:none;display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:99px;background:var(--navy);color:#fff;font-weight:800;text-decoration:none}
+.share{padding:46px 0;background:#fff;border-top:1px solid var(--line)}
+.share h2{font-family:var(--serif);font-size:26px;line-height:1.6;margin:0 0 6px}
+.share-lead{color:var(--muted);margin:0 0 18px}
+.share-btns{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+.share-btns a,.share-btns button{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;font-weight:800;font-size:15px;text-decoration:none;border:0}
+.b-line{background:#06c755;color:#fff}
+.b-copy{background:var(--sky);color:var(--navy);border:1px solid var(--line)!important}
+.b-native{background:var(--navy);color:#fff}
+.share-msg{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font:500 15px/1.9 var(--sans);margin:0 0 10px}
+@media(max-width:900px){.videos{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet-cta{flex-wrap:wrap}.sheet-cta a.btn{margin-left:0}}
+@media(max-width:560px){.videos{grid-template-columns:1fr}.start-pdf{flex-wrap:wrap}.start-pdf .go{margin-left:0}.top-sheet{display:none}.sheet-cta{padding:20px}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="index.html" aria-label="石島の1to1シートに戻る"><img src="img/lmj-logo.png" alt="LMJ" width="421" height="93"></a>
-  <a class="top-link" href="#contents">9つの場面から選ぶ</a>
+  <div class="top-links"><a class="top-link" href="#contents">9つの場面から選ぶ</a><a class="top-sheet" href="index.html" data-ev="go_sheet" data-where="header">石島の1to1シート</a></div>
 </div></header>
 <main>
 <section class="hero" aria-labelledby="page-title"><div class="wrap">
@@ -141,14 +192,27 @@ footer{padding:18px 0}
   <h2 class="steps-title">使い方（3ステップ）</h2>
   <ol class="steps">
     <li>使いたい場面の「コピーする」を押す</li>
-    <li>ChatGPTなどに貼り付ける</li>
+    <li>ChatGPTなどに貼り付ける<span class="ai-open"><a href="https://chatgpt.com/" target="_blank" rel="noopener" data-ev="open_ai" data-where="chatgpt">ChatGPT</a><a href="https://gemini.google.com/" target="_blank" rel="noopener" data-ev="open_ai" data-where="gemini">Gemini</a><a href="https://claude.ai/" target="_blank" rel="noopener" data-ev="open_ai" data-where="claude">Claude</a></span></li>
     <li>【　】を書き換えて送信し、AIの質問に3回ほど答える</li>
+  </ol>
+</div></section>
+<section class="start" id="start" aria-labelledby="start-title"><div class="wrap">
+  <div class="start-head"><h2 id="start-title">AIがはじめての方は、まずここから</h2><span class="start-tag">資料1つ＋動画5本</span></div>
+  <p class="start-lead">登録のしかたから、安全に使うための約束まで。資料をざっと読んで、動画を1から順に見れば、下の指示文がすぐ使えるようになります。</p>
+  <a class="start-pdf" href="https://drive.google.com/file/d/1CMynYKw9Ef6xptadHWeuZDp2slI6RV-y/view?usp=sharing" target="_blank" rel="noopener" data-ev="open_pdf" data-where="hajimete"><span class="pdf-ico">PDF</span><span><b>はじめてのAI（資料）</b><small>初心者向けの資料です。Googleドライブで開きます</small></span><span class="go">資料を開く →</span></a>
+  <ol class="videos">
+    <li><a href="https://youtu.be/Rrpx6xbb4PE" target="_blank" rel="noopener" data-ev="open_video" data-where="1"><span class="thumb"><img src="https://i.ytimg.com/vi/Rrpx6xbb4PE/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"></span><span class="v-body"><span class="v-no">動画1</span><span class="v-title">AIってなに？</span><span class="v-sub">まずは全体像</span></span></a></li>
+    <li><a href="https://youtu.be/YsCX1cq2D3Y" target="_blank" rel="noopener" data-ev="open_video" data-where="2"><span class="thumb"><img src="https://i.ytimg.com/vi/YsCX1cq2D3Y/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"></span><span class="v-body"><span class="v-no">動画2</span><span class="v-title">はじめる準備</span><span class="v-sub">登録のしかた</span></span></a></li>
+    <li><a href="https://youtu.be/DTZCf2Cb6ks" target="_blank" rel="noopener" data-ev="open_video" data-where="3"><span class="thumb"><img src="https://i.ytimg.com/vi/DTZCf2Cb6ks/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"></span><span class="v-body"><span class="v-no">動画3</span><span class="v-title">使ってみよう</span><span class="v-sub">最初の質問をしてみる</span></span></a></li>
+    <li><a href="https://youtu.be/dXkukjR3jPg" target="_blank" rel="noopener" data-ev="open_video" data-where="4"><span class="thumb"><img src="https://i.ytimg.com/vi/dXkukjR3jPg/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"></span><span class="v-body"><span class="v-no">動画4</span><span class="v-title">実際にできること50</span><span class="v-sub">仕事と暮らしの使いみち</span></span></a></li>
+    <li><a href="https://youtu.be/KEikz7VwrV8" target="_blank" rel="noopener" data-ev="open_video" data-where="5"><span class="thumb"><img src="https://i.ytimg.com/vi/KEikz7VwrV8/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"></span><span class="v-body"><span class="v-no">動画5</span><span class="v-title">これだけは守ること</span><span class="v-sub">安全に使うために</span></span></a></li>
   </ol>
 </div></section>
 <div class="wrap">
 <nav class="toc" id="contents" aria-labelledby="contents-title">
   <h2 id="contents-title">9つの場面から選ぶ</h2>
   <ul class="chips">
+    <li><a href="#start"><span class="chip-number">00</span><span>はじめてのAI（資料と動画5本）</span></a></li>
     <li><a href="#prompt-1"><span class="chip-number">01</span><span>ウィークリープレゼンの原稿</span></a></li>
     <li><a href="#prompt-2"><span class="chip-number">02</span><span>1to1の事前準備</span></a></li>
     <li><a href="#prompt-3"><span class="chip-number">03</span><span>1to1のお礼メッセージ</span></a></li>
@@ -170,7 +234,7 @@ footer{padding:18px 0}
   <p class="scene"><strong>使う場面：</strong>定例会の前に、40秒のプレゼン原稿を作るとき</p>
   <p class="scene"><strong>進み方：</strong>AIが3回に分けて質問してきます。答えるたびに深掘りされて、最後に仕上がります。</p>
   <div class="prompt-box">
-    <div class="prompt-toolbar"><span class="prompt-label">指示文</span><button class="copy" type="button" data-copy="text-1" aria-describedby="title-1">コピーする</button></div>
+    <div class="prompt-toolbar"><span class="prompt-label">指示文</span><button class="copy" type="button" data-copy="text-1" data-ev="copy_prompt" data-where="01" aria-describedby="title-1">コピーする</button></div>
     <pre class="prompt-text" id="text-1">あなたはBNIのウィークリープレゼン（1人40秒）の原稿づくりを手伝う壁打ち相手です。
 いきなり原稿を書かず、質問で私の頭の中にある「今週紹介してほしい人」を具体的にしてから書いてください。
 
@@ -215,7 +279,7 @@ footer{padding:18px 0}
   <p class="scene"><strong>使う場面：</strong>1to1の前日に、聞くことと紹介できそうな人を整理するとき</p>
   <p class="scene"><strong>進み方：</strong>AIが3回に分けて質問してきます。答えるたびに深掘りされて、最後に仕上がります。</p>
   <div class="prompt-box">
-    <div class="prompt-toolbar"><span class="prompt-label">指示文</span><button class="copy" type="button" data-copy="text-2" aria-describedby="title-2">コピーする</button></div>
+    <div class="prompt-toolbar"><span class="prompt-label">指示文</span><button class="copy" type="button" data-copy="text-2" data-ev="copy_prompt" data-where="02" aria-describedby="title-2">コピーする</button></div>
     <pre class="prompt-text" id="text-2">あなたはBNIの1to1（1対1の面談）の準備を手伝う壁打ち相手です。
 目的は、お互いのビジネスを深く理解して、紹介し合える関係をつくることです。売り込みはしません。
 いきなり質問リストを出さず、まず私と話して、この1to1で何を知りたいかをはっきりさせてください。
@@ -262,7 +326,7 @@ footer{padding:18px 0}
   <p class="scene"><strong>使う場面：</strong>1to1が終わったあと、Messengerなどでお礼を送るとき</p>
   <p class="scene"><strong>進み方：</strong>AIが3回に分けて質問してきます。答えるたびに深掘りされて、最後に仕上がります。</p>
   <div class="prompt-box">
-    <div class="prompt-toolbar"><span class="prompt-label">指示文</span><button class="copy" type="button" data-copy="text-3" aria-describedby="title-3">コピーする</button></div>
+    <div class="prompt-toolbar"><span class="prompt-label">指示文</span><button class="copy" type="button" data-copy="text-3" data-ev="copy_prompt" data-where="03" aria-describedby="title-3">コピーする</button></div>
     <pre class="prompt-text" id="text-3">1to1のお礼メッセージ（Messengerなどで送る短い文）を、一緒につくってください。
 いきなり文を書かず、私が一番伝えたいことを先に確かめてください。
 
@@ -308,7 +372,7 @@ footer{padding:18px 0}
   <p class="scene"><strong>使う場面：</strong>2人をつなぎたいとき。まず片方に打診し、OKが出たら3人のグループで紹介する</p>
   <p class="scene"><strong>進み方：</strong>AIが3回に分けて質問してきます。答えるたびに深掘りされて、最後に仕上がります。</p>
   <div class="prompt-box">
-    <div class="prompt-toolbar"><span class="prompt-label">指示文</span><button class="copy" type="button" data-copy="text-4" aria-describedby="title-4">コピーする</button></div>
+    <div class="prompt-toolbar"><span class="prompt-label">指示文</span><button class="copy" type="button" data-copy="text-4" data-ev="copy_prompt" data-where="04" aria-describedby="title-4">コピーする</button></div>
     <pre class="prompt-text" id="text-4">2人をつなぐための文章を、一緒につくってください。
 いきなり文を書かず、まず「本当につなぐ価値があるか」を私と確かめてください。
 可能性の低い紹介は、相手の時間を使わせるだけなので、根拠が弱いときははっきり言ってください。
@@ -365,7 +429,7 @@ footer{padding:18px 0}
   <p class="scene"><strong>使う場面：</strong>「誰を紹介してほしいか」を絞り直すとき</p>
   <p class="scene"><strong>進み方：</strong>AIが3回に分けて質問してきます。答えるたびに深掘りされて、最後に仕上がります。</p>
   <div class="prompt-box">
-    <div class="prompt-toolbar"><span class="prompt-label">指示文</span><button class="copy" type="button" data-copy="text-5" aria-describedby="title-5">コピーする</button></div>
+    <div class="prompt-toolbar"><span class="prompt-label">指示文</span><button class="copy" type="button" data-copy="text-5" data-ev="copy_prompt" data-where="05" aria-describedby="title-5">コピーする</button></div>
     <pre class="prompt-text" id="text-5">BNIで紹介をもらうための「依頼の仕方」を、一緒に考えてください。
 いきなり答えを出さず、私の一番良かったお客様の話から、共通点を掘り出してください。
 
@@ -414,7 +478,7 @@ footer{padding:18px 0}
   <p class="scene"><strong>使う場面：</strong>仕事をお願いした相手に、推薦の言葉を書くとき</p>
   <p class="scene"><strong>進み方：</strong>AIが3回に分けて質問してきます。答えるたびに深掘りされて、最後に仕上がります。</p>
   <div class="prompt-box">
-    <div class="prompt-toolbar"><span class="prompt-label">指示文</span><button class="copy" type="button" data-copy="text-6" aria-describedby="title-6">コピーする</button></div>
+    <div class="prompt-toolbar"><span class="prompt-label">指示文</span><button class="copy" type="button" data-copy="text-6" data-ev="copy_prompt" data-where="06" aria-describedby="title-6">コピーする</button></div>
     <pre class="prompt-text" id="text-6">仕事をお願いした相手への「推薦の言葉」を、一緒につくってください。
 いきなり文を書かず、その人の仕事ぶりが一番伝わる場面を、質問で一緒に見つけてください。
 
@@ -458,7 +522,7 @@ footer{padding:18px 0}
   <p class="scene"><strong>使う場面：</strong>自分の1to1シート（自己紹介ページ）の文章をつくるとき</p>
   <p class="scene"><strong>進み方：</strong>AIが3回に分けて質問してきます。答えるたびに深掘りされて、最後に仕上がります。</p>
   <div class="prompt-box">
-    <div class="prompt-toolbar"><span class="prompt-label">指示文</span><button class="copy" type="button" data-copy="text-7" aria-describedby="title-7">コピーする</button></div>
+    <div class="prompt-toolbar"><span class="prompt-label">指示文</span><button class="copy" type="button" data-copy="text-7" data-ev="copy_prompt" data-where="07" aria-describedby="title-7">コピーする</button></div>
     <pre class="prompt-text" id="text-7">BNIの1to1で相手に渡す「1to1シート」の文章を、一緒につくってください。
 いきなり全部を書かず、3回に分けて質問しながら、私の中身を掘り出してください。
 
@@ -512,7 +576,7 @@ footer{padding:18px 0}
   <p class="scene"><strong>使う場面：</strong>アドバンスド1to1（紹介のチャンスになる言葉・ニーズのサイン・引き出す質問など10項目）の答えを準備するとき</p>
   <p class="scene"><strong>進み方：</strong>AIが3回に分けて質問してきます。答えるたびに深掘りされて、最後に仕上がります。</p>
   <div class="prompt-box">
-    <div class="prompt-toolbar"><span class="prompt-label">指示文</span><button class="copy" type="button" data-copy="text-8" aria-describedby="title-8">コピーする</button></div>
+    <div class="prompt-toolbar"><span class="prompt-label">指示文</span><button class="copy" type="button" data-copy="text-8" data-ev="copy_prompt" data-where="08" aria-describedby="title-8">コピーする</button></div>
     <pre class="prompt-text" id="text-8">あなたはBNIの「アドバンスド1to1」の準備を手伝う壁打ち相手です。
 アドバンスド1to1では、相手から次の10項目を聞かれます。
 10項目を一度に埋めると浅くなるので、3つのまとまりに分けて、1回ずつ深掘りしてください。
@@ -573,7 +637,7 @@ footer{padding:18px 0}
   <p class="scene"><strong>使う場面：</strong>自分のカテゴリーと同じお客様を持つ業種を、たくさん洗い出したいとき</p>
   <p class="scene"><strong>進み方：</strong>AIが3回に分けて質問してきます。答えるたびに深掘りされて、最後に仕上がります。</p>
   <div class="prompt-box">
-    <div class="prompt-toolbar"><span class="prompt-label">指示文</span><button class="copy" type="button" data-copy="text-9" aria-describedby="title-9">コピーする</button></div>
+    <div class="prompt-toolbar"><span class="prompt-label">指示文</span><button class="copy" type="button" data-copy="text-9" data-ev="copy_prompt" data-where="09" aria-describedby="title-9">コピーする</button></div>
     <pre class="prompt-text" id="text-9">あなたはBNIのコンタクトサークル（同じお客様を持ち、仕事を取り合わない業種のつながり）を一緒に考える壁打ち相手です。
 業種の名前を並べるだけでなく、「お客様が、どんな順番で、どの業者と出会うか」から、紹介が自然に流れる相手を見つけたいです。
 
@@ -618,6 +682,11 @@ footer{padding:18px 0}
   <div class="card-bottom"><a class="toc-back" href="#contents">目次に戻る</a></div>
 </article>
 </div>
+<aside class="sheet-cta" aria-label="石島の1to1シート">
+  <img src="img/icons/sheet-profile.png" alt="" width="84" height="84" loading="lazy">
+  <div><h2>この指示文でつくった、石島の1to1シート</h2><p>飲食店専門の経理代行・石島亮太です。どんな方を紹介してほしいか、どう話を切り出せばいいかを1ページにまとめています。07と08の完成形として、ぜひ見てみてください。</p></div>
+  <a class="btn" href="index.html" data-ev="go_sheet" data-where="cta">1to1シートを見る</a>
+</aside>
 </div>
 <section class="making" aria-labelledby="making-title"><div class="wrap">
   <div class="making-heading"><img src="img/icons/voice-designer.png" alt="" width="78" height="78" loading="lazy"><h2 id="making-title">このシートは、こうやってつくりました</h2></div>
@@ -630,12 +699,25 @@ footer{padding:18px 0}
     <li>GitHub Pages で無料公開</li>
   </ol>
 </div></section>
+<section class="share" aria-labelledby="share-title"><div class="wrap">
+  <h2 id="share-title">役に立ったら、チャプターの仲間にも</h2>
+  <p class="share-lead">ご自由に使ってください。LINEやMessengerで、そのまま送れます。</p>
+  <div class="share-btns">
+    <a class="b-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Flivemissionjapan.github.io%2Fishijima-1to1%2Fhowto.html%3Futm_source%3Dline%26utm_medium%3Dshare" target="_blank" rel="noopener" data-ev="share" data-where="line">LINEで送る</a>
+    <button class="b-copy" type="button" data-copy="share-msg" data-ev="share" data-where="copy">紹介文をコピー</button>
+    <button class="b-native" type="button" id="native-share" hidden data-ev="share" data-where="native">スマホで共有</button>
+  </div>
+  <pre class="share-msg" id="share-msg">BNIで毎週使えるAIの指示文集です。
+コピーして貼るだけで、ウィークリープレゼンや1to1の準備を、AIと一緒にできます。
+AIがはじめての方向けの資料と動画もあります。
+https://livemissionjapan.github.io/ishijima-1to1/howto.html</pre>
+</div></section>
 <section class="contact" aria-label="お問い合わせ"><div class="wrap">
   <p>自分の1to1シートもつくってみたい方は、石島にひと声ください！</p>
-  <a class="facebook" href="https://www.facebook.com/ryota.challenger">Facebookでメッセージを送る</a>
+  <a class="facebook" href="https://www.facebook.com/ryota.challenger" data-ev="contact" data-where="facebook">Facebookでメッセージを送る</a>
 </div></section>
 </main>
-<footer><div class="wrap"><a class="back" href="index.html">石島の1to1シートに戻る</a></div></footer>
+<footer><div class="wrap"><a class="back" href="index.html" data-ev="go_sheet" data-where="footer">石島の1to1シートに戻る</a></div></footer>
 <div class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <script>
 (() => {
@@ -703,6 +785,33 @@ footer{padding:18px 0}
       }
     });
   });
+})();
+</script>
+<script>
+/* アクセス解析（GA4）。測定IDを入れると動き出す。空のあいだは何も送らない */
+(() => {
+  const GA_ID = '';
+  window.track = () => {};
+  if (GA_ID) {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+    window.track = (name, where) => gtag('event', name, { where: where || '' });
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-ev]');
+    if (el) window.track(el.dataset.ev, el.dataset.where);
+  });
+  const ns = document.getElementById('native-share');
+  if (ns && navigator.share) {
+    ns.hidden = false;
+    ns.addEventListener('click', () => navigator.share({ title: 'BNIで毎週使える、AIの指示文集', url: location.origin + location.pathname + '?utm_source=native&utm_medium=share' }).catch(() => {}));
+  }
 })();
 </script>
 </body>

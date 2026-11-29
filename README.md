@@ -34,3 +34,8 @@ python3 tools/make_pdf.py http://localhost:8765/index.html pdf/ishijima_1to1_she
 `build_1to1_doc.py` の末尾が Drive API で既存ドキュメントを上書きする。
 **2026-09-22 時点で `~/.clasprc.json` のリフレッシュトークンが失効しており実行できない**（`python3 tools/gtoken.py` が 400 を返す）。
 `clasp login` で再認証すれば復活する。トークンが無い間はスクリプトがHTML生成だけして正常終了するので、PDFは上記の手順で作れる。
+
+## アクセス解析（howto.html）
+
+GA4。`howto.html` 末尾のスクリプトの `GA_ID` に測定ID（G-…）を入れると動き出す（空のあいだは何も送らない）。
+イベント：copy_prompt（どの指示文をコピーしたか）／open_video／open_pdf／open_ai／go_sheet（1to1シートへ移った）／share／contact。where に番号や場所が入る。

@@ -1,0 +1,18 @@
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-V6GDSLFSZN"></script>
+<script>
+/* アクセス解析（GA4・合同会社LMJ／石島1to1シート） */
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-V6GDSLFSZN');
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-copy]');
+  if (c) gtag('event', 'copy_message', { where: c.dataset.copy });
+  const a = e.target.closest('a[href]');
+  if (!a) return;
+  const u = a.getAttribute('href');
+  if (u.includes('lin.ee')) gtag('event', 'line_click', { where: 'sheet' });
+  else if (u.includes('howto')) gtag('event', 'go_howto', { where: 'sheet' });
+});
+</script>
+</body>

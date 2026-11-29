@@ -11,5 +11,8 @@ sheets = open(os.path.join(R, 'tools', 'shikin_sheets.html'), encoding='utf-8').
 story2 = src[src.index('<!-- STORY 2 -->'):src.index('<footer>')]
 tail = src[src.index('<footer>'):]
 out = head + body + '\n' + sheets + story2.replace('class="tint"', '') + tail
+GA = open(os.path.join(R, 'tools', 'ga_snippet.html'), encoding='utf-8').read()  # アクセス解析
+assert out.count('</body>') == 1
+out = out.replace('</body>', GA)
 open(os.path.join(R, 'index.html'), 'w', encoding='utf-8').write(out)
 print('index.html', len(out))

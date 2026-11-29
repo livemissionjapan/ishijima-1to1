@@ -2,12 +2,14 @@
 
 公開URL: https://livemissionjapan.github.io/ishijima-1to1/
 
-- `index.html` … 本体（CSS/JS同梱・外部依存はGoogle Fontsのみ）
+- `index.html` … 本体＝資金繰り版（2026-11-29 本番化）。**直接編集しない**。`tools/shikin_body.html`（本文）・`tools/shikin_sheets.html`（1to1シート・GAINS）・`tools/shikin_extra.css` を直して `python3 tools/build_shikin.py` で組み立てる
+- `old.html` … 旧シート（経理代行版）。build の土台（CSS・ストーリー・フッター・スクリプト）として読むので消さない
+- `shikin.html` … 旧URL互換のリダイレクト
 - `img/` … 写真（元はGoogleドキュメント版1to1シートから書き出し・JPEG最適化済み）
 - `pdf/ishijima_1to1_sheet.pdf` … 略歴・GAINSシート（BNI公式書式）
 
 ## 更新手順
-1. `index.html` を編集（お繋ぎ文は `<pre class="msg" id="m-…">` の中身）
+1. `tools/shikin_*.html` を編集 → `python3 tools/build_shikin.py`（お繋ぎ文は `<pre class="msg" id="m-…">` の中身）
 2. `git commit` → `git push origin main` で数十秒後に公開反映
 3. お繋ぎ文の正本は `aminde-consulting-dashboards/bni/data.php` と `.claude/skills/bni-matching/SKILL.md`。**そちらを先に直してからここへ**
 

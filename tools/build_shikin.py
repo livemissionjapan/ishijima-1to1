@@ -1,8 +1,8 @@
-# 資金繰り版の1to1シート（shikin.html）を組み立てる。
-# 頭（CSS）・フッター・スクリプトは index.html から取り、本文は tools/shikin_body.html、1to1シート・GAINSは tools/shikin_sheets.html。
+# 1to1シート本番（index.html・資金繰り版）を組み立てる。2026-11-29 に資金繰り版を本番へ乗せ替え。
+# 頭（CSS）・フッター・スクリプトは旧シート old.html から取り、本文は tools/shikin_body.html、1to1シート・GAINSは tools/shikin_sheets.html。
 import os, re
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-src = open(os.path.join(R, 'index.html'), encoding='utf-8').read()
+src = open(os.path.join(R, 'old.html'), encoding='utf-8').read()
 body = open(os.path.join(R, 'tools', 'shikin_body.html'), encoding='utf-8').read()
 css = open(os.path.join(R, 'tools', 'shikin_extra.css'), encoding='utf-8').read()
 head = src[:src.index('</style>')] + css + src[src.index('</style>'):src.index('<header class="top">')]
@@ -11,5 +11,5 @@ sheets = open(os.path.join(R, 'tools', 'shikin_sheets.html'), encoding='utf-8').
 story2 = src[src.index('<!-- STORY 2 -->'):src.index('<footer>')]
 tail = src[src.index('<footer>'):]
 out = head + body + '\n' + sheets + story2.replace('class="tint"', '') + tail
-open(os.path.join(R, 'shikin.html'), 'w', encoding='utf-8').write(out)
-print('shikin.html', len(out))
+open(os.path.join(R, 'index.html'), 'w', encoding='utf-8').write(out)
+print('index.html', len(out))

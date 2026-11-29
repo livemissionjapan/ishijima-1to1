@@ -37,5 +37,5 @@ python3 tools/make_pdf.py http://localhost:8765/index.html pdf/ishijima_1to1_she
 
 ## アクセス解析（howto.html）
 
-GA4。`howto.html` 末尾のスクリプトの `GA_ID` に測定ID（G-…）を入れると動き出す（空のあいだは何も送らない）。
+GA4（アカウント「合同会社LMJ」／プロパティ「石島1to1シート」／測定ID G-V6GDSLFSZN・2026-11-29 開始）。`howto.html` は末尾のスクリプトの `GA_ID`、`index.html` は `tools/ga_snippet.html` を build で差し込む。index のイベント：copy_message（どのお繋ぎ文か）／line_click／go_howto。
 イベント：copy_prompt（どの指示文をコピーしたか）／open_video／open_pdf／open_ai／go_sheet（1to1シートへ移った）／share／contact。where に番号や場所が入る。

@@ -178,6 +178,16 @@ footer{padding:18px 0}
 .share-msg{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font:500 15px/1.9 var(--sans);margin:0 0 10px}
 @media(max-width:900px){.videos{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet-cta{flex-wrap:wrap}.sheet-cta a.btn{margin-left:0}}
 @media(max-width:560px){.videos{grid-template-columns:1fr}.start-pdf{flex-wrap:wrap}.start-pdf .go{margin-left:0}.top-sheet{display:none}.sheet-cta{padding:20px}}
+
+.pass{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 24px;padding:0;list-style:none}
+.pass li{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.pass b{display:block;color:var(--navy);font-size:15px;line-height:1.6;margin-bottom:4px}
+.pass span{display:block;font-size:13px;color:var(--muted);line-height:1.7}
+.pass a{font-size:13px;font-weight:700}
+.link-copy{background:none;border:0;padding:0 4px;color:var(--blue);font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.card-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.pass{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pass{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -268,7 +278,7 @@ footer{padding:18px 0}
 <span class="placeholder">【業種（カテゴリー）】</span>
 <span class="placeholder">【メモ】</span>（最近のお客様の話など。なければ空でOK）</pre>
   </div>
-  <div class="card-bottom"><a class="toc-back" href="#contents">目次に戻る</a></div>
+  <div class="card-bottom"><button class="link-copy" type="button" data-link="prompt-1" data-ev="share" data-where="link-01">この指示文だけ送る（リンクをコピー）</button><a class="toc-back" href="#contents">目次に戻る</a></div>
 </article>
 <article class="prompt-card" id="prompt-2" aria-labelledby="title-2">
   <div class="card-head">
@@ -315,7 +325,7 @@ footer{padding:18px 0}
 <span class="placeholder">【相手について分かっていること】</span>（ウィークリープレゼンで話していたこと、相手の1to1シートの内容など）
 <span class="placeholder">【私の業種】</span></pre>
   </div>
-  <div class="card-bottom"><a class="toc-back" href="#contents">目次に戻る</a></div>
+  <div class="card-bottom"><button class="link-copy" type="button" data-link="prompt-2" data-ev="share" data-where="link-02">この指示文だけ送る（リンクをコピー）</button><a class="toc-back" href="#contents">目次に戻る</a></div>
 </article>
 <article class="prompt-card" id="prompt-3" aria-labelledby="title-3">
   <div class="card-head">
@@ -361,7 +371,7 @@ footer{padding:18px 0}
 <span class="placeholder">【相手の名前】</span>
 <span class="placeholder">【1to1で話したこと】</span>（メモや文字起こしをそのまま貼ってOK）</pre>
   </div>
-  <div class="card-bottom"><a class="toc-back" href="#contents">目次に戻る</a></div>
+  <div class="card-bottom"><button class="link-copy" type="button" data-link="prompt-3" data-ev="share" data-where="link-03">この指示文だけ送る（リンクをコピー）</button><a class="toc-back" href="#contents">目次に戻る</a></div>
 </article>
 <article class="prompt-card" id="prompt-4" aria-labelledby="title-4">
   <div class="card-head">
@@ -418,7 +428,7 @@ footer{padding:18px 0}
 <span class="placeholder">【Bさんは、BNIのメンバーですか？】</span>（はい／いいえ）
 <span class="placeholder">【2人をつなぎたい理由】</span>（思っていることをそのまま。ふわっとしていてOK）</pre>
   </div>
-  <div class="card-bottom"><a class="toc-back" href="#contents">目次に戻る</a></div>
+  <div class="card-bottom"><button class="link-copy" type="button" data-link="prompt-4" data-ev="share" data-where="link-04">この指示文だけ送る（リンクをコピー）</button><a class="toc-back" href="#contents">目次に戻る</a></div>
 </article>
 <article class="prompt-card" id="prompt-5" aria-labelledby="title-5">
   <div class="card-head">
@@ -467,7 +477,7 @@ footer{padding:18px 0}
 <span class="placeholder">【私の業種】</span>
 <span class="placeholder">【メモ】</span>（なければ空でOK）</pre>
   </div>
-  <div class="card-bottom"><a class="toc-back" href="#contents">目次に戻る</a></div>
+  <div class="card-bottom"><button class="link-copy" type="button" data-link="prompt-5" data-ev="share" data-where="link-05">この指示文だけ送る（リンクをコピー）</button><a class="toc-back" href="#contents">目次に戻る</a></div>
 </article>
 <article class="prompt-card" id="prompt-6" aria-labelledby="title-6">
   <div class="card-head">
@@ -511,7 +521,7 @@ footer{padding:18px 0}
 <span class="placeholder">【推薦する相手の名前と業種】</span>
 <span class="placeholder">【お願いした内容】</span></pre>
   </div>
-  <div class="card-bottom"><a class="toc-back" href="#contents">目次に戻る</a></div>
+  <div class="card-bottom"><button class="link-copy" type="button" data-link="prompt-6" data-ev="share" data-where="link-06">この指示文だけ送る（リンクをコピー）</button><a class="toc-back" href="#contents">目次に戻る</a></div>
 </article>
 <article class="prompt-card" id="prompt-7" aria-labelledby="title-7">
   <div class="card-head">
@@ -565,7 +575,7 @@ footer{padding:18px 0}
 
 <span class="placeholder">【材料】</span>（1to1やウィークリープレゼンの文字起こし、今の自己紹介、お客様の声など。なければ空でOK）</pre>
   </div>
-  <div class="card-bottom"><a class="toc-back" href="#contents">目次に戻る</a></div>
+  <div class="card-bottom"><button class="link-copy" type="button" data-link="prompt-7" data-ev="share" data-where="link-07">この指示文だけ送る（リンクをコピー）</button><a class="toc-back" href="#contents">目次に戻る</a></div>
 </article>
 <article class="prompt-card" id="prompt-8" aria-labelledby="title-8">
   <div class="card-head">
@@ -626,7 +636,7 @@ footer{padding:18px 0}
 <span class="placeholder">【私の仕事】</span>（例：飲食店専門の経理代行）
 <span class="placeholder">【材料】</span>（今の自己紹介、1to1シート、ウィークリープレゼンの原稿など。なければ空でOK）</pre>
   </div>
-  <div class="card-bottom"><a class="toc-back" href="#contents">目次に戻る</a></div>
+  <div class="card-bottom"><button class="link-copy" type="button" data-link="prompt-8" data-ev="share" data-where="link-08">この指示文だけ送る（リンクをコピー）</button><a class="toc-back" href="#contents">目次に戻る</a></div>
 </article>
 <article class="prompt-card" id="prompt-9" aria-labelledby="title-9">
   <div class="card-head">
@@ -679,7 +689,7 @@ footer{padding:18px 0}
 <span class="placeholder">【地域】</span>（例：茨城・栃木・群馬）
 <span class="placeholder">【今チャプターにいる業種】</span>（分かる範囲で。なければ空でOK）</pre>
   </div>
-  <div class="card-bottom"><a class="toc-back" href="#contents">目次に戻る</a></div>
+  <div class="card-bottom"><button class="link-copy" type="button" data-link="prompt-9" data-ev="share" data-where="link-09">この指示文だけ送る（リンクをコピー）</button><a class="toc-back" href="#contents">目次に戻る</a></div>
 </article>
 </div>
 <aside class="sheet-cta" aria-label="石島の1to1シート">
@@ -700,8 +710,14 @@ footer{padding:18px 0}
   </ol>
 </div></section>
 <section class="share" aria-labelledby="share-title"><div class="wrap">
-  <h2 id="share-title">役に立ったら、チャプターの仲間にも</h2>
-  <p class="share-lead">ご自由に使ってください。LINEやMessengerで、そのまま送れます。</p>
+  <h2 id="share-title">役に立ったら、仲間にも渡してください</h2>
+  <p class="share-lead">どのチャプターの方も、ご自由に使ってください。転送も歓迎です。こんなときに渡すと喜ばれます。</p>
+  <ul class="pass">
+    <li><b>新しく入ったメンバーに</b><span>最初の1to1やウィークリープレゼンの準備に。はじめてのAIの動画もあります</span><a href="#start">はじめてのAIへ</a></li>
+    <li><b>1to1の相手に</b><span>1to1の前に送っておくと、お互いに準備してから話せます</span><a href="#prompt-2">02 1to1の事前準備へ</a></li>
+    <li><b>紹介をもらえずに悩んでいる仲間に</b><span>金の卵と合図の言葉を、AIと一緒に掘り下げられます</span><a href="#prompt-5">05 金の卵へ</a></li>
+    <li><b>ほかのチャプターの知り合いに</b><span>チャプターを問わず、そのまま使えます。転送も自由です</span><a href="#prompt-9">09 コンタクトサークルへ</a></li>
+  </ul>
   <div class="share-btns">
     <a class="b-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Flivemissionjapan.github.io%2Fishijima-1to1%2Fhowto.html%3Futm_source%3Dline%26utm_medium%3Dshare" target="_blank" rel="noopener" data-ev="share" data-where="line">LINEで送る</a>
     <button class="b-copy" type="button" data-copy="share-msg" data-ev="share" data-where="copy">紹介文をコピー</button>
@@ -807,6 +823,11 @@ https://livemissionjapan.github.io/ishijima-1to1/howto.html</pre>
     const el = e.target.closest('[data-ev]');
     if (el) window.track(el.dataset.ev, el.dataset.where);
   });
+  document.querySelectorAll('[data-link]').forEach(b => b.addEventListener('click', async () => {
+    const url = location.origin + location.pathname + '#' + b.dataset.link;
+    try { await navigator.clipboard.writeText(url); } catch { prompt('このリンクをコピーしてください', url); return; }
+    const t = b.textContent; b.textContent = 'リンクをコピーしました'; setTimeout(() => { b.textContent = t; }, 2400);
+  }));
   const ns = document.getElementById('native-share');
   if (ns && navigator.share) {
     ns.hidden = false;

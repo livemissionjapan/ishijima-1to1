@@ -804,6 +804,47 @@ figure{margin:0}
 .yn-go::before{content:'↓ ';color:var(--gold)}
 .comeback li{font-family:var(--serif);font-size:16px}
 @media(max-width:760px){.yn-row{grid-template-columns:1fr}.free,.strong{padding:20px 18px}}
+/* トークフロー（フローチャート） */
+.steps5{list-style:none;padding:0;margin:0 0 28px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.steps5 li{background:var(--navy);color:#fff;text-align:center;padding:12px 6px;font-size:14px;font-weight:600;line-height:1.5;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%)}
+.steps5 li:first-child{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%)}
+.steps5 li:nth-child(3),.steps5 li:nth-child(4){background:var(--gold)}
+.steps5 li:last-child{background:var(--cash-red)}
+.steps5 b{display:block;font-family:var(--disp);font-size:18px}
+.steps5 small{display:block;font-size:11px;font-weight:500;opacity:.9}
+.fc{display:grid;gap:0;margin:0 0 40px}
+.fc-node{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:16px 20px}
+.fc-node.q{border-radius:12px}
+.fc-node.hot{border-color:var(--gold);background:#fff8e6}
+.fc-tag{display:inline-block;background:var(--navy);color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;padding:2px 10px;border-radius:99px;margin:0 0 8px}
+.fc-node.hot .fc-tag{background:var(--gold)}
+.fc-say{font-family:var(--serif);font-size:clamp(16px,1.8vw,19px);color:var(--navy);line-height:1.8;margin:0}
+.fc-note{font-size:12.5px;color:var(--muted);margin:6px 0 0;line-height:1.8}
+.fc-down{height:26px;position:relative}
+.fc-down::before{content:'';position:absolute;left:50%;top:0;bottom:6px;border-left:2px solid var(--navy)}
+.fc-down::after{content:'';position:absolute;left:calc(50% - 6px);bottom:-6px;border:6px solid transparent;border-top-color:var(--navy)}
+.fc-branch{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.fc-branch>div{position:relative;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.7}
+.fc-branch b{display:block;font-size:14px}
+.fc-stop{background:#eef1f3;color:var(--muted)}
+.fc-stop b{color:var(--ink)}
+.fc-stop::before{content:'ここで終わり';position:absolute;top:-9px;right:10px;background:#7d8b94;color:#fff;font:700 10px/1 var(--disp);padding:4px 7px;border-radius:99px}
+.fc-go{background:var(--sky);color:var(--navy)}
+.fc-go::before{content:'次へ ↓';position:absolute;top:-9px;right:10px;background:var(--blue);color:#fff;font:700 10px/1 var(--disp);padding:4px 7px;border-radius:99px}
+.fc-go.hot{background:#fff1cc}
+.fc-go.hot::before{background:var(--gold)}
+.fc-stop.warm{background:#fbe9e6;color:var(--cash-red)}
+.fc-stop.warm b{color:var(--cash-red)}
+.fc-stop.warm::before{content:'→ 5';background:var(--cash-red)}
+.kaeshi{border:2px solid var(--cash-red);border-radius:14px;padding:22px 24px;background:#fff}
+.kaeshi .fc-tag{background:var(--cash-red)}
+.kaeshi h3{margin:0 0 16px}
+.kaeshi-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.kaeshi-3>div{background:var(--paper);border-radius:10px;padding:16px}
+.k-n{font-weight:700;color:var(--cash-red);margin:0 0 6px;font-size:14px}
+.k-say{font-family:var(--serif);font-size:16px;color:var(--navy);line-height:1.8;margin:0}
+.kaeshi-end{margin:16px 0 0;font-size:14px}
+@media(max-width:760px){.steps5{grid-template-columns:1fr;gap:4px}.steps5 li,.steps5 li:first-child{clip-path:none;border-radius:8px;text-align:left;padding:8px 14px}.steps5 b{display:inline;margin-right:8px}.steps5 small{display:inline;margin-left:8px}.fc-branch,.kaeshi-3{grid-template-columns:1fr}.kaeshi{padding:18px 16px}}
 </style>
 </head>
 <body>
@@ -954,19 +995,38 @@ figure{margin:0}
     </div>
     <div class="signal rv">
       <p class="en">Talk Flow</p>
-      <h3>社長に会ったら、この順番で聞いてみてください</h3>
-      <div class="yn">
-        <div class="yn-q"><span>Q1</span>「忙しそうですね。ちなみに、現金って増えてますか？」</div>
-        <div class="yn-row"><p class="yn-side">「増えてるよ」→「すごいですね！」で大丈夫です</p><p class="yn-go">「増えてないんだよね」</p></div>
-        <div class="yn-q"><span>Q2</span>「お金の管理って、どうされてます？資金繰り表って作ってますか？」</div>
-        <div class="yn-row"><p class="yn-side">「作ってるよ」→「さすがですね！」で大丈夫です</p><p class="yn-go">「作ってない」（ほとんどの社長がこちらです）</p></div>
-        <div class="yn-q"><span>Q3</span>「じゃあ、予定納税がいつ来るかとか、次の消費税がいくらぐらいかって、分かってます？」</div>
-        <div class="yn-row"><p class="yn-side">「分かってるよ」→「すごいですね社長！」と褒めて、次のお店の話を聞いてみてください。乗ってこなければ、そのままで大丈夫です</p><p class="yn-go">「分からないな」→ <b>それが合図です</b></p></div>
+      <h3>社長に会ったら、この流れで話してみてください</h3>
+      <ol class="steps5">
+        <li><b>1</b>アプローチ<small>心を開く</small></li>
+        <li><b>2</b>ヒアリング<small>困りごとを引き出す</small></li>
+        <li><b>3</b>プレゼン<small>石島を一言で</small></li>
+        <li><b>4</b>クロージング<small>繋いでいいか聞く</small></li>
+        <li><b>5</b>切り返し<small>断られたら</small></li>
+      </ol>
+      <div class="fc">
+        <div class="fc-node"><span class="fc-tag">1 アプローチ</span><p class="fc-say">「最近どうですか？忙しそうですね」</p><p class="fc-note">まずはねぎらうところから。お金の話は、いきなりしなくて大丈夫です</p></div>
+        <div class="fc-down"></div>
+        <div class="fc-node q"><span class="fc-tag">2 ヒアリング　Q1</span><p class="fc-say">「ちなみに、現金って増えてますか？」</p></div>
+        <div class="fc-branch"><div class="fc-stop"><b>増えてるよ</b>「すごいですね！」で終わりでOK</div><div class="fc-go"><b>増えてないんだよね</b>次の質問へ</div></div>
+        <div class="fc-node q"><span class="fc-tag">2 ヒアリング　Q2</span><p class="fc-say">「お金の管理って、どうされてます？資金繰り表って作ってますか？」</p></div>
+        <div class="fc-branch"><div class="fc-stop"><b>作ってるよ</b>「さすがですね！」で終わりでOK</div><div class="fc-go"><b>作ってない</b>ほとんどの社長がこちら</div></div>
+        <div class="fc-node q"><span class="fc-tag">2 ヒアリング　Q3</span><p class="fc-say">「予定納税がいつ来るかとか、次の消費税がいくらぐらいかって、分かってます？」</p></div>
+        <div class="fc-branch"><div class="fc-stop"><b>分かってるよ</b>「すごいですね社長！」と褒めて、今日はここまで</div><div class="fc-go hot"><b>分からないな</b>これが合図です</div></div>
+        <div class="fc-node hot"><span class="fc-tag">3 プレゼン</span><p class="fc-say">「飲食店に特化していて、飲食店でマネジメントの経験もあって、採用やFL、店長の教育まで相談できる石島さんという人がいるんです。資金繰り表の作成も、無料で相談に乗ってくれます」</p></div>
+        <div class="fc-down"></div>
+        <div class="fc-node hot"><span class="fc-tag">4 クロージング</span><p class="fc-say">「一度、お繋ぎしてもいいですか？話を聞いてみて合わなければ、断ってもらって大丈夫なので」</p><p class="fc-note">「断っても大丈夫」を先に添えると、社長が気軽に会えます</p></div>
+        <div class="fc-branch"><div class="fc-go hot"><b>いいよ</b>下のお繋ぎ文で、石島につないでください</div><div class="fc-stop warm"><b>いや、いいよ</b>5 切り返しへ</div></div>
       </div>
-      <h3>そのときの、つなぐ一言</h3>
-      <p class="q q2">「飲食店に特化していて、飲食店でマネジメントの経験もあって、採用やFL、店長の教育まで相談できる石島さんという人がいるんです。資金繰り表の作成も、無料で相談に乗ってくれます。一度お繋ぎしてもいいですか？」</p>
-      <h3>「いや、いいよ」と返されたら</h3>
-      <ul class="clean comeback"><li>「予定納税がいつ来るか、ドキドキしながら経営するのって嫌じゃないですか？」</li><li>「安定して経営できたほうが、よくないですか？」</li><li>「相談は無料なので、1回話だけでも聞いてみたらどうですか？」</li></ul>
+      <div class="kaeshi">
+        <p class="fc-tag">5 切り返し</p>
+        <h3>「いや、いいよ」と返されたら、この3つの順番で</h3>
+        <div class="kaeshi-3">
+          <div><p class="k-n">① 共感する</p><p class="k-say">「ですよね。毎日お店で手一杯ですもんね」</p><p class="fc-note">まずは最後まで聞いて、気持ちを受け止める</p></div>
+          <div><p class="k-n">② すぐには引き下がらない</p><p class="k-say">「ただ、予定納税の通知が急に来て、慌てる社長が多いらしいんですよ」</p><p class="fc-note">「そうですか」で終わらせず、困りごとをもう一度だけ思い出してもらう</p></div>
+          <div><p class="k-n">③ 良さを伝えて終わる</p><p class="k-say">「相談は無料なので、1回、話だけでも聞いてみたらどうですか？」</p><p class="fc-note">最後は必ず、会うと得することで締める</p></div>
+        </div>
+        <p class="kaeshi-end">それでも「いいよ」なら、<b>そのまま置いておいてください</b>。経理の人が辞めたときや、次のお店を決めたときに、思い出してもらえれば十分です。</p>
+      </div>
     </div>
   </div>
 </section>

@@ -146,3 +146,28 @@ figure{margin:0}
 .k-say{font-family:var(--serif);font-size:16px;color:var(--navy);line-height:1.8;margin:0}
 .kaeshi-end{margin:16px 0 0;font-size:14px}
 @media(max-width:760px){.steps5{grid-template-columns:1fr;gap:4px}.steps5 li,.steps5 li:first-child{clip-path:none;border-radius:8px;text-align:left;padding:8px 14px}.steps5 b{display:inline;margin-right:8px}.steps5 small{display:inline;margin-left:8px}.fc-branch,.kaeshi-3{grid-template-columns:1fr}.kaeshi{padding:18px 16px}}
+/* トークフロー2：全分岐と切り返し */
+.vow{background:var(--navy);color:#fff;border-radius:14px;padding:20px 24px;margin:0 0 28px}
+.vow-h{font-family:var(--serif);font-size:20px;color:#f2c46d;margin:0 0 8px}
+.vow ol{margin:0;padding-left:1.4em}
+.vow li{font-size:14px;line-height:1.9;margin:4px 0}
+.vow b{color:#fff}
+.ans{display:grid;gap:6px;margin:12px 0 22px;padding-left:22px;position:relative}
+.ans::before{content:'';position:absolute;left:8px;top:-12px;bottom:0;border-left:2px dashed var(--gold)}
+.ans-row{display:grid;grid-template-columns:minmax(140px,.9fr) minmax(0,2.2fr) minmax(120px,.9fr);gap:10px;align-items:center;background:#fff;border-radius:10px;padding:10px 14px;border:1px solid var(--line)}
+.ans-row.go{border-color:var(--blue);background:var(--sky)}
+.ans-row.hot{border-color:var(--gold);background:#fff8e6}
+.ans-a{margin:0;font-weight:700;font-size:13.5px;color:var(--navy)}
+.ans-k{margin:0;font-family:var(--serif);font-size:15px;color:var(--ink);line-height:1.8}
+.ans-n{margin:0;font-size:12px;font-weight:700;color:var(--blue)}
+.ans-row.hot .ans-n{color:var(--gold)}
+.obj{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:14px}
+.obj th{background:var(--cash-red);color:#fff;text-align:left;padding:8px 12px;font-size:13px}
+.obj td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top;line-height:1.8}
+.obj td:first-child{font-weight:700;color:var(--navy);width:30%}
+.obj td:last-child{font-family:var(--serif);font-size:15px}
+.last{background:#fff8e6;border-radius:10px;padding:16px 18px}
+.last-h{font-weight:700;color:var(--navy);margin:0 0 6px}
+@media(max-width:760px){.ans{padding-left:14px}.ans::before{left:3px}.ans-row{grid-template-columns:1fr;gap:4px}.obj thead{display:none}.obj tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}.obj td{display:block;border:0;padding:2px 0;width:auto!important}.vow{padding:18px 16px}}
+.kaeshi-lead{font-size:14px;margin:0 0 14px}
+.obj-note{display:block;font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:4px}

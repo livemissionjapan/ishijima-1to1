@@ -845,6 +845,31 @@ figure{margin:0}
 .k-say{font-family:var(--serif);font-size:16px;color:var(--navy);line-height:1.8;margin:0}
 .kaeshi-end{margin:16px 0 0;font-size:14px}
 @media(max-width:760px){.steps5{grid-template-columns:1fr;gap:4px}.steps5 li,.steps5 li:first-child{clip-path:none;border-radius:8px;text-align:left;padding:8px 14px}.steps5 b{display:inline;margin-right:8px}.steps5 small{display:inline;margin-left:8px}.fc-branch,.kaeshi-3{grid-template-columns:1fr}.kaeshi{padding:18px 16px}}
+/* トークフロー2：全分岐と切り返し */
+.vow{background:var(--navy);color:#fff;border-radius:14px;padding:20px 24px;margin:0 0 28px}
+.vow-h{font-family:var(--serif);font-size:20px;color:#f2c46d;margin:0 0 8px}
+.vow ol{margin:0;padding-left:1.4em}
+.vow li{font-size:14px;line-height:1.9;margin:4px 0}
+.vow b{color:#fff}
+.ans{display:grid;gap:6px;margin:12px 0 22px;padding-left:22px;position:relative}
+.ans::before{content:'';position:absolute;left:8px;top:-12px;bottom:0;border-left:2px dashed var(--gold)}
+.ans-row{display:grid;grid-template-columns:minmax(140px,.9fr) minmax(0,2.2fr) minmax(120px,.9fr);gap:10px;align-items:center;background:#fff;border-radius:10px;padding:10px 14px;border:1px solid var(--line)}
+.ans-row.go{border-color:var(--blue);background:var(--sky)}
+.ans-row.hot{border-color:var(--gold);background:#fff8e6}
+.ans-a{margin:0;font-weight:700;font-size:13.5px;color:var(--navy)}
+.ans-k{margin:0;font-family:var(--serif);font-size:15px;color:var(--ink);line-height:1.8}
+.ans-n{margin:0;font-size:12px;font-weight:700;color:var(--blue)}
+.ans-row.hot .ans-n{color:var(--gold)}
+.obj{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:14px}
+.obj th{background:var(--cash-red);color:#fff;text-align:left;padding:8px 12px;font-size:13px}
+.obj td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top;line-height:1.8}
+.obj td:first-child{font-weight:700;color:var(--navy);width:30%}
+.obj td:last-child{font-family:var(--serif);font-size:15px}
+.last{background:#fff8e6;border-radius:10px;padding:16px 18px}
+.last-h{font-weight:700;color:var(--navy);margin:0 0 6px}
+@media(max-width:760px){.ans{padding-left:14px}.ans::before{left:3px}.ans-row{grid-template-columns:1fr;gap:4px}.obj thead{display:none}.obj tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}.obj td{display:block;border:0;padding:2px 0;width:auto!important}.vow{padding:18px 16px}}
+.kaeshi-lead{font-size:14px;margin:0 0 14px}
+.obj-note{display:block;font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:4px}
 </style>
 </head>
 <body>
@@ -1003,29 +1028,79 @@ figure{margin:0}
         <li><b>4</b>クロージング<small>繋いでいいか聞く</small></li>
         <li><b>5</b>切り返し<small>断られたら</small></li>
       </ol>
-      <div class="fc">
-        <div class="fc-node"><span class="fc-tag">1 アプローチ</span><p class="fc-say">「最近どうですか？忙しそうですね」</p><p class="fc-note">まずはねぎらうところから。お金の話は、いきなりしなくて大丈夫です</p></div>
-        <div class="fc-down"></div>
-        <div class="fc-node q"><span class="fc-tag">2 ヒアリング　Q1</span><p class="fc-say">「ちなみに、現金って増えてますか？」</p></div>
-        <div class="fc-branch"><div class="fc-stop"><b>増えてるよ</b>「すごいですね！」で終わりでOK</div><div class="fc-go"><b>増えてないんだよね</b>次の質問へ</div></div>
-        <div class="fc-node q"><span class="fc-tag">2 ヒアリング　Q2</span><p class="fc-say">「お金の管理って、どうされてます？資金繰り表って作ってますか？」</p></div>
-        <div class="fc-branch"><div class="fc-stop"><b>作ってるよ</b>「さすがですね！」で終わりでOK</div><div class="fc-go"><b>作ってない</b>ほとんどの社長がこちら</div></div>
-        <div class="fc-node q"><span class="fc-tag">2 ヒアリング　Q3</span><p class="fc-say">「予定納税がいつ来るかとか、次の消費税がいくらぐらいかって、分かってます？」</p></div>
-        <div class="fc-branch"><div class="fc-stop"><b>分かってるよ</b>「すごいですね社長！」と褒めて、今日はここまで</div><div class="fc-go hot"><b>分からないな</b>これが合図です</div></div>
-        <div class="fc-node hot"><span class="fc-tag">3 プレゼン</span><p class="fc-say">「飲食店に特化していて、飲食店でマネジメントの経験もあって、採用やFL、店長の教育まで相談できる石島さんという人がいるんです。資金繰り表の作成も、無料で相談に乗ってくれます」</p></div>
-        <div class="fc-down"></div>
-        <div class="fc-node hot"><span class="fc-tag">4 クロージング</span><p class="fc-say">「一度、お繋ぎしてもいいですか？話を聞いてみて合わなければ、断ってもらって大丈夫なので」</p><p class="fc-note">「断っても大丈夫」を先に添えると、社長が気軽に会えます</p></div>
-        <div class="fc-branch"><div class="fc-go hot"><b>いいよ</b>下のお繋ぎ文で、石島につないでください</div><div class="fc-stop warm"><b>いや、いいよ</b>5 切り返しへ</div></div>
+      <div class="vow">
+        <p class="vow-h">引き下がらない、3つの約束</p>
+        <ol>
+          <li><b>どんな答えでも、次の一言につなぐ。</b>「そうなんですね」で終わらせない</li>
+          <li><b>断られたら、共感する → 理由を聞く → 良さを伝えて終わる。</b>この順番で2回までは粘る</li>
+          <li><b>最後は、必ず次の約束をつくる。</b>「石島さんから一度連絡してもいいですか？」</li>
+        </ol>
       </div>
+
+      <div class="fc">
+        <div class="fc-node"><span class="fc-tag">1 アプローチ</span><p class="fc-say">「いつもお客さん入ってますね！」「スタッフさん、気持ちいい接客ですね」→「最近、忙しそうですね」</p><p class="fc-note">まずは褒める・同意する・反応するの3つで心を開いてもらいます。<b>褒めるのは2回</b>（1回だと「いやいや」で終わるため）。お金の話は、いきなりしなくて大丈夫です</p></div>
+        <div class="fc-down"></div>
+
+        <div class="fc-node q"><span class="fc-tag">2 ヒアリング　Q1</span><p class="fc-say">「ちなみに、現金って増えてますか？」</p></div>
+        <div class="ans">
+          <div class="ans-row go"><p class="ans-a">「増えてないんだよね」</p><p class="ans-k">「やっぱりそうですか。忙しいのに残らないって、よく聞きます」</p><p class="ans-n">→ Q2へ</p></div>
+          <div class="ans-row hot"><p class="ans-a">「通帳、ちゃんと見てないな」</p><p class="ans-k">「それ、すごく多いらしいですよ。黒字でも、現金が尽きると倒産するそうで」</p><p class="ans-n">→ 3 プレゼンへ</p></div>
+          <div class="ans-row"><p class="ans-a">「売上は上がってるんだけどね」</p><p class="ans-k">「売上が上がってるのに残らない、が一番多いパターンらしいですよ。借入の返済は経費にならないので、帳簿は黒字でも現金が減るんだそうです」</p><p class="ans-n">→ Q2へ</p></div>
+          <div class="ans-row"><p class="ans-a">「増えてるよ」</p><p class="ans-k">「すごい！そのお金、次のお店や設備に使う予定ってあるんですか？」</p><p class="ans-n">→ 出店の話なら 3 プレゼンへ／それ以外は Q3へ</p></div>
+          <div class="ans-row"><p class="ans-a">「そういう話はちょっと…」</p><p class="ans-k">「すみません！知り合いの飲食店の社長さんたちが、みんな同じことで悩んでいたので、つい」</p><p class="ans-n">→ 1 アプローチに戻って雑談。次に会ったとき Q1から</p></div>
+        </div>
+
+        <div class="fc-node q"><span class="fc-tag">2 ヒアリング　Q2</span><p class="fc-say">「お金の管理って、どうされてます？資金繰り表って作ってますか？」</p></div>
+        <div class="ans">
+          <div class="ans-row go"><p class="ans-a">「作ってない」</p><p class="ans-k">「ですよね。飲食店の社長で作ってる人、ほとんどいないらしいです」</p><p class="ans-n">→ Q3へ</p></div>
+          <div class="ans-row"><p class="ans-a">「資金繰り表って何？」</p><p class="ans-k">「お金がいつ入って、いつ出て、月末にいくら残るかを、1年先まで書いた表です。来年の春にいくらあるか、今わかるんですよ」</p><p class="ans-n">→ Q3へ</p></div>
+          <div class="ans-row"><p class="ans-a">「税理士がやってくれてる」</p><p class="ans-k">「税理士さんの試算表は“これまで”の数字で、資金繰り表は“これから”の数字なんですって。両方あると強いらしいですよ」</p><p class="ans-n">→ Q3へ</p></div>
+          <div class="ans-row"><p class="ans-a">「通帳を見れば分かる」</p><p class="ans-k">「今の残高は分かりますよね。じゃあ、半年後の残高はどうですか？」</p><p class="ans-n">→ Q3へ</p></div>
+          <div class="ans-row"><p class="ans-a">「頭の中に入ってる」</p><p class="ans-k">「すごい！でも社長に何かあったら、誰も分からないですよね。1枚の表にしておくと、奥さんや店長さんも安心です」</p><p class="ans-n">→ 3 プレゼンへ</p></div>
+          <div class="ans-row"><p class="ans-a">「作ってるよ」</p><p class="ans-k">「さすがです！それって1年先まで見えてます？毎月、更新されてます？」</p><p class="ans-n">→ 作りっぱなし・半年先までなら 3 プレゼンへ／完璧なら Q3へ</p></div>
+        </div>
+
+        <div class="fc-node q"><span class="fc-tag">2 ヒアリング　Q3</span><p class="fc-say">「予定納税がいつ来るかとか、次の消費税がいくらぐらいかって、分かってます？」</p></div>
+        <div class="ans">
+          <div class="ans-row hot"><p class="ans-a">「分からないな」</p><p class="ans-k">「それ、通知が急に来て慌てる社長が多いらしいんですよ」</p><p class="ans-n">→ 3 プレゼンへ（これが合図）</p></div>
+          <div class="ans-row"><p class="ans-a">「予定納税って何？」</p><p class="ans-k">「前の年の税金が多いと、次の年の分を前払いで求められるんです。ある日、納付書が届いて慌てる社長が多いんですよ」</p><p class="ans-n">→ 3 プレゼンへ</p></div>
+          <div class="ans-row"><p class="ans-a">「税理士に任せてる」</p><p class="ans-k">「税理士さんから金額を聞けるのって、だいたい決算のあとなんですよね。その前に分かっていたら、慌てずに準備できますよね」</p><p class="ans-n">→ 3 プレゼンへ</p></div>
+          <div class="ans-row"><p class="ans-a">「分かってるよ」</p><p class="ans-k">「すごいですね社長！そこまで把握している方、初めて聞きました。じゃあ、次のお店を出すときの資金計画も、もう立ってるんですか？」</p><p class="ans-n">→ 出店・融資の話から 3 プレゼンへ</p></div>
+        </div>
+
+        <div class="fc-node hot"><span class="fc-tag">3 プレゼン</span><p class="fc-say">「飲食店に特化していて、飲食店でマネジメントの経験もあって、採用やFL、店長の教育まで相談できる石島さんという人がいるんです。資金繰り表の作成も、無料で相談に乗ってくれます。<b>だから社長も、予定納税や次のお店のお金で慌てなくて済みますよ</b>」</p><p class="fc-note">「石島さんがやること」で終わらせず、「だから社長はこうなる」まで言い切ります</p></div>
+        <div class="fc-down"></div>
+        <div class="fc-node hot"><span class="fc-tag">4 クロージング</span><p class="fc-say">「一度、石島さんの話を聞いてみてください。話を聞いて合わなければ、断ってもらって大丈夫です。石島さんから連絡してもらうなら、LINEとお電話、どちらがいいですか？」</p><p class="fc-note">「どうしますか？」と相手に委ねると、話が止まります。<b>会う前提で、連絡の方法を選んでもらう</b>のがコツです。「断っても大丈夫」を先に添えると、社長が気軽に会えます。決まったら、下のお繋ぎ文で石島につないでください</p></div>
+      </div>
+
       <div class="kaeshi">
         <p class="fc-tag">5 切り返し</p>
-        <h3>「いや、いいよ」と返されたら、この3つの順番で</h3>
-        <div class="kaeshi-3">
-          <div><p class="k-n">① 共感する</p><p class="k-say">「ですよね。毎日お店で手一杯ですもんね」</p><p class="fc-note">まずは最後まで聞いて、気持ちを受け止める</p></div>
-          <div><p class="k-n">② すぐには引き下がらない</p><p class="k-say">「ただ、予定納税の通知が急に来て、慌てる社長が多いらしいんですよ」</p><p class="fc-note">「そうですか」で終わらせず、困りごとをもう一度だけ思い出してもらう</p></div>
-          <div><p class="k-n">③ 良さを伝えて終わる</p><p class="k-say">「相談は無料なので、1回、話だけでも聞いてみたらどうですか？」</p><p class="fc-note">最後は必ず、会うと得することで締める</p></div>
+        <h3>断られたら、まず共感 → 理由を聞く → 良さを伝えて終わる</h3>
+        <p class="kaeshi-lead">「考えておくよ」の中身は、ほとんどが<b>お金／誰かに相談したい／ほかも見たい／今じゃない</b>の4つです。8割は本音ではなく「今は逃げたい」なので、笑顔で受け止めてから、どれなのかを聞いてください。</p>
+        <table class="obj">
+          <thead><tr><th>社長の断り文句</th><th>切り返しの一言</th></tr></thead>
+          <tbody>
+            <tr><td>「今はいいかな」「忙しくて」</td><td>「ですよね、毎日お店で手一杯ですもんね。オンラインで、相談は無料なので、お店が落ち着いた時間で大丈夫ですよ」</td></tr>
+            <tr><td>「考えておくよ」</td><td>「そうですよね、分かります！ちなみに、どこが引っかかってます？」→ 理由を聞いて、この表の該当する行へ</td></tr>
+            <tr><td>「奥さん（税理士）に相談してから」</td><td>「もちろんです！それなら、奥さんも一緒に話を聞いてもらうのが一番早いですよ。お二人で聞ける日にしましょう」</td></tr>
+            <tr><td>「ほかの所も見てみたい」</td><td>「ぜひ比べてください！飲食店に特化していて、現場のマネジメントまで分かる経理の人は、なかなかいないと思いますよ。比べる1つに入れてみてください」</td></tr>
+            <tr><td>「もう少し先でいいかな」</td><td>「その“先”って、次のお店を出すときですか？出す前に表で試しておくと、出すかどうかを早く決められるらしいですよ」</td></tr>
+            <tr><td>「お金かかるんでしょ」「高そう」</td><td>「えっ、相談は無料なんですよ！作るかどうかは、話を聞いてから決めていいそうです」<br><span class="obj-note">「高いですよね」とは言わない（同意すると、本当に高いことになってしまうため）</span></td></tr>
+            <tr><td>「税理士がいるから」</td><td>「税理士さんは、そのままで大丈夫なんです。石島さんは、税理士さんの手前の毎日のお金の流れを見る人です」</td></tr>
+            <tr><td>「経理は奥さんがやってるから」</td><td>「奥さんの負担も軽くなるかもしれないですね。社長と奥さん、お二人で一度話を聞いてみませんか？」</td></tr>
+            <tr><td>「知らない人に数字は見せたくない」</td><td>「分かります。私が信頼している人なので、そこは安心してください。最初は数字を見せなくても、話を聞くだけで大丈夫です」</td></tr>
+            <tr><td>「うちは小さいから」</td><td>「1店舗からで大丈夫です。小さいお店ほど、1回の大きな支払いの影響が大きいらしいですよ」</td></tr>
+            <tr><td>「茨城でしょ？遠いよ」</td><td>「やり取りは全部オンラインで完結するそうです」</td></tr>
+            <tr><td>「前に頼んで、うまくいかなかった」</td><td>「何があったんですか？」→ 聞いたうえで「石島さんは元ラーメン店のエリアマネージャーで、お店の現場が分かる人なんです」</td></tr>
+            <tr><td>「節税してくれるの？」</td><td>「節税の裏ワザというより、税金をいつ・いくら払うかを先に見えるようにする人です。慌てないで済むのが一番の得だと思います」</td></tr>
+            <tr><td>「うちは大丈夫だよ」</td><td>「さすがです！大丈夫なうちに1年先を見ておくと、次のお店も早く決められるらしいですよ」</td></tr>
+          </tbody>
+        </table>
+        <div class="last">
+          <p class="last-h">それでも「いいよ」と言われたら、最後に次の約束だけつくる</p>
+          <p class="k-say">「分かりました！じゃあ、決算や予定納税の時期になったら、また聞いてもいいですか？」</p>
+          <p class="fc-note">その時期に、もう一度Q1から聞いてみてください。経理の人が辞めたとき、次のお店を決めたときも、声をかけるタイミングです</p>
         </div>
-        <p class="kaeshi-end">それでも「いいよ」なら、<b>そのまま置いておいてください</b>。経理の人が辞めたときや、次のお店を決めたときに、思い出してもらえれば十分です。</p>
       </div>
     </div>
   </div>

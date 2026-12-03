@@ -5,11 +5,14 @@ import re
 TABS = [  # (パネルid, タブ名, 入れるセクション)
     ('refer',    '紹介する',          ['goose', 'help', 'referral', 'not']),
     ('profile',  '1to1＋GAINS',       ['sheets']),
-    ('why',      'なぜ？',            ['origin', 'story2']),
+    ('why',      'なぜ？',            ['origin', 'story2', 'values']),
     ('service',  'サービス',          ['cash', 'what', 'case']),
     ('advanced', 'アドバンスド1to1',  ['adv1to1']),
     ('level2',   '1to1のレベル2',     ['lv2']),
+    ('mandala',  'マンダラチャート',  ['mandala']),
 ]
+
+DEEP = ('values', 'adv1to1', 'lv2', 'mandala')  # tools/shikin_deep.html から入れるセクション
 
 REFER_TOC = '''<nav class="ptoc rv" aria-label="紹介するの目次"><a href="#goose">金のガチョウ<small>紹介元になる方</small></a><a href="#help">金の卵<small>紹介したい社長</small></a><a href="#referral">お繋ぎ文<small>そのまま送れます</small></a><a href="#not">望ましくない紹介<small>先にご確認を</small></a></nav>'''
 
@@ -23,10 +26,10 @@ def tabify(out, deep):
         out = out[:m.start()] + out[m.end():]
     for _, _, ids in TABS:
         for sid in ids:
-            if sid in ('adv1to1', 'lv2'):
+            if sid in DEEP:
                 continue
             cut(sid)
-    for sid in ('adv1to1', 'lv2'):
+    for sid in DEEP:
         m = re.search(r'(?:<!-- [^>]*-->\s*)?<section id="%s"[^>]*>.*?</section>' % sid, deep, re.S)
         assert m, sid
         blocks[sid] = m.group(0).strip()

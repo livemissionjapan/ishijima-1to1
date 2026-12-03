@@ -1034,6 +1034,19 @@ p.pending::before{content:'準備中';display:inline-block;font-size:11px;font-w
 @media(max-width:760px){.mtabs-in{padding:0 12px}.mt{min-height:48px;padding:0 12px}.mpanel>section{padding:56px 0}.mpanel>section:first-child{padding-top:36px}.ptoc{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:36px}.qa>li{grid-template-columns:40px minmax(0,1fr);gap:10px;padding:20px 0}.qn{font-size:18px}.qa h3{font-size:15px}.say li{font-size:15px}.phrase,.top10{padding:16px}}
 
 .top .nav{display:none}  /* ナビはタブバーに集約（2026-12-04） */
+/* 重複の案内・大切にしていること・マンダラチャート（2026-12-04） */
+.qa p.see{font-size:14px;color:var(--muted);margin-top:4px}
+.qa p.see a{font-weight:700}
+.vals{margin:0;border-top:1px solid var(--line)}
+.vals dt{font-size:13px;font-weight:700;color:var(--orange);letter-spacing:.06em;padding-top:20px}
+.vals dd{margin:6px 0 0;padding-bottom:20px;border-bottom:1px solid var(--line);line-height:2;font-size:16px}
+.vals dd b{font-family:var(--serif);font-size:19px;color:var(--navy)}
+.mandala{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:560px;margin:0 auto}
+.mc{aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid var(--line);border-radius:10px;background:#fff;padding:8px;font-size:15px;line-height:1.6;color:var(--navy)}
+.mc.core{background:#fff3b0;border:2px solid #d9b100;font-weight:700;font-size:17px}
+.mc.core small{display:block;font-size:11px;font-weight:700;color:#9a7b00;margin-bottom:4px;letter-spacing:.08em}
+.mc.pending-cell{color:#9aa6ad;font-size:12px;background:var(--paper)}
+@media(max-width:560px){.mc{font-size:12px}.mc.core{font-size:13px}}
 </style>
 </head>
 <body>
@@ -1042,7 +1055,7 @@ p.pending::before{content:'準備中';display:inline-block;font-size:11px;font-w
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#"><img class="brand-logo" src="img/lmj-logo.png" width="421" height="93" alt="LMJ"><b>石島 亮太</b><small>飲食店専門の経理代行</small></a>
-    <nav class="nav" aria-label="ページ内ナビゲーション"><a href="#quick">30秒で</a><a href="#refer">紹介する</a><a href="#profile">1to1＋GAINS</a><a href="#why">なぜ？</a><a href="#service">サービス</a><a href="#advanced">アドバンスド1to1</a><a href="#level2">1to1のレベル2</a></nav>
+    <nav class="nav" aria-label="ページ内ナビゲーション"><a href="#quick">30秒で</a><a href="#refer">紹介する</a><a href="#profile">1to1＋GAINS</a><a href="#why">なぜ？</a><a href="#service">サービス</a><a href="#advanced">アドバンスド1to1</a><a href="#level2">1to1のレベル2</a><a href="#mandala">マンダラチャート</a></nav>
     <a class="top-cta" href="#referral">お繋ぎ文をコピー</a>
   </div>
 </header>
@@ -1111,7 +1124,7 @@ p.pending::before{content:'準備中';display:inline-block;font-size:11px;font-w
   </div>
 </section>
 <!-- MAIN TABS -->
-<div id="tabs-anchor" aria-hidden="true"></div><div class="mtabs" id="tabs"><div class="mtabs-in" role="tablist" aria-label="ページの切り替え"><a class="mt" role="tab" href="#refer" id="mt-refer" aria-controls="refer" aria-selected="true">紹介する</a><a class="mt" role="tab" href="#profile" id="mt-profile" aria-controls="profile" aria-selected="false">1to1＋GAINS</a><a class="mt" role="tab" href="#why" id="mt-why" aria-controls="why" aria-selected="false">なぜ？</a><a class="mt" role="tab" href="#service" id="mt-service" aria-controls="service" aria-selected="false">サービス</a><a class="mt" role="tab" href="#advanced" id="mt-advanced" aria-controls="advanced" aria-selected="false">アドバンスド1to1</a><a class="mt" role="tab" href="#level2" id="mt-level2" aria-controls="level2" aria-selected="false">1to1のレベル2</a></div></div>
+<div id="tabs-anchor" aria-hidden="true"></div><div class="mtabs" id="tabs"><div class="mtabs-in" role="tablist" aria-label="ページの切り替え"><a class="mt" role="tab" href="#refer" id="mt-refer" aria-controls="refer" aria-selected="true">紹介する</a><a class="mt" role="tab" href="#profile" id="mt-profile" aria-controls="profile" aria-selected="false">1to1＋GAINS</a><a class="mt" role="tab" href="#why" id="mt-why" aria-controls="why" aria-selected="false">なぜ？</a><a class="mt" role="tab" href="#service" id="mt-service" aria-controls="service" aria-selected="false">サービス</a><a class="mt" role="tab" href="#advanced" id="mt-advanced" aria-controls="advanced" aria-selected="false">アドバンスド1to1</a><a class="mt" role="tab" href="#level2" id="mt-level2" aria-controls="level2" aria-selected="false">1to1のレベル2</a><a class="mt" role="tab" href="#mandala" id="mt-mandala" aria-controls="mandala" aria-selected="false">マンダラチャート</a></div></div>
 <div class="mpanel on" id="refer" role="tabpanel" aria-labelledby="mt-refer">
 <!-- GOOSE -->
 <section id="goose">
@@ -1430,10 +1443,10 @@ https://livemissionjapan.github.io/ishijima-1to1/
 <!-- SHEETS -->
 <section id="sheets" class="dark">
   <div class="wrap">
-    <div class="sec-head rv illustrated"><img class="section-icon" src="img/icons/accounting-ai.png" width="384" height="384" loading="lazy" alt="経歴と実績をまとめた帳簿のイラスト"><p class="en">1to1 Sheet &amp; GAINS</p><h2>1to1シート・GAINSシート</h2><p>BNIの公式書式に沿った内容を、そのままご覧いただけます。</p></div>
+    <div class="sec-head rv illustrated"><img class="section-icon" src="img/icons/accounting-ai.png" width="384" height="384" loading="lazy" alt="経歴と実績をまとめた帳簿のイラスト"><p class="en">1to1 Sheet &amp; GAINS</p><h2>1to1シート・GAINSシート</h2><p>BNIの公式の項目（メンバー略歴シート・G.A.I.N.S.ワークシート）のとおりに載せています。</p></div>
 
     <div class="sheet on rv" id="s-prof">
-      <h3>基本情報<img class="sheet-heading-icon" src="img/icons/sheet-profile.png" width="384" height="384" loading="lazy" alt="名刺とクリップボード"></h3>
+      <h3>メンバー略歴シート<img class="sheet-heading-icon" src="img/icons/sheet-profile.png" width="384" height="384" loading="lazy" alt="名刺とクリップボード"></h3>
       <table class="prof">
         <tr><th scope="row">所属リージョン</th><td>横浜セントラルリージョン</td></tr>
         <tr><th scope="row">所属チャプター</th><td>Trustチャプター（ディレクター：三宅 健一さん）</td></tr>
@@ -1444,51 +1457,57 @@ https://livemissionjapan.github.io/ishijima-1to1/
       </table>
       <h3>ビジネスについて</h3>
       <table class="prof">
-        <tr><th scope="row">事業</th><td>① <b>経理代行</b>（合同会社LMJ）― 本業。飲食店に特化<br>② <b>AI研修</b> ― 趣味が講じて、いまは上場企業の部署にも入っています</td></tr>
-        <tr><th scope="row">所在地</th><td>茨城県筑西市 ／ 対応範囲はオンラインで全国</td></tr>
+        <tr><th scope="row">事業名</th><td>① <b>経理代行</b>（合同会社LMJ）― 本業。飲食店に特化<br>② <b>AI研修</b> ― 趣味が講じて、いまは上場企業の部署にも入っています</td></tr>
         <tr><th scope="row">専門分野</th><td>飲食店の経理・総務の代行と、資金繰り・財務の相談</td></tr>
+        <tr><th scope="row">所在地</th><td>茨城県筑西市 ／ 対応範囲はオンラインで全国</td></tr>
         <tr><th scope="row">経験年数</th><td>2016年10月に開業し、<b>11年目</b>に入りました<br>2022年に法人成り（合同会社LMJ）。現在<b>5期目</b>です</td></tr>
+        <tr><th scope="row">過去に経験した職業</th><td>ラーメン店のエリアマネージャー、飲食企業の経理部門、ガソリンスタンド、パチンコ店ほか。ほぼサービス業ばかり<b>20職種ほど</b>です</td></tr>
       </table>
       <h3>個人的な情報</h3>
       <table class="prof">
-        <tr><th scope="row">家族</th><td>妻・長男（11歳・小5）・長女（8歳・小3）の4人家族です。<br><br>妻は、飲食店専門のデザイン会社のチーフデザイナーです。</td></tr>
-        <tr><th scope="row">出身・居住</th><td>滋賀県高島市 出身<br>茨城県筑西市 在住（関東歴13年）<br><br>高島市は、福井県の手前の雪国です。<br>百貨店の「高島屋」の名前は、この高島市に由来しています。<br><br>今の筑西市は、雪がほとんど降りません。<br>今年のお正月に子どもたちを連れて帰ったら、大の字で雪にダイブして大喜び。<br>こういうところの出身でよかったなと思いました。</td></tr>
-        <tr><th scope="row">人生の目標</th><td><b>「誰かの支えになり、『出会えてよかった』と思われる人になる。」</b></td></tr>
+        <tr><th scope="row">配偶者</th><td>あり。妻は、飲食店専門のデザイン会社のチーフデザイナーです。</td></tr>
+        <tr><th scope="row">その他の家族</th><td>長男（11歳・小5）・長女（8歳・小3）</td></tr>
+        <tr><th scope="row">ペット</th><td><p class="pending">準備中です</p></td></tr>
         <tr><th scope="row">趣味</th><td><b>AI</b>：一番楽しい趣味です。子どもと一緒にゲームを作るなど、<b>子どもとのコミュニケーションの道具</b>にもなっています<br><br><b>ゲーム</b>：高校生のころは、新作の発売日になると3時間目から登校していました。今はドラゴンクエストのリメイク版を、長男と一緒に遊んでいます。龍が如くも好きです<br><br><b>車</b>：イニシャルD世代で、スポーツカーが好きです。次はミニクーパーを狙っています</td></tr>
+        <tr><th scope="row">その他の関心事</th><td><p class="pending">準備中です</p></td></tr>
+        <tr><th scope="row">出身地</th><td>滋賀県高島市<br><br>高島市は、福井県の手前の雪国です。<br>百貨店の「高島屋」の名前は、この高島市に由来しています。<br><br>今の筑西市は、雪がほとんど降りません。<br>今年のお正月に子どもたちを連れて帰ったら、大の字で雪にダイブして大喜び。<br>こういうところの出身でよかったなと思いました。</td></tr>
+        <tr><th scope="row">居住地</th><td>茨城県筑西市</td></tr>
+        <tr><th scope="row">居住年数</th><td>関東に住んで13年です</td></tr>
       </table>
       <div class="photos photos2">
         <figure><img loading="lazy" src="img/family.jpg" alt="石島家の4人家族"><figcaption>4人家族です</figcaption></figure>
         <figure><img loading="lazy" src="img/mini-cooper.jpg" alt="ミニクーパー"><figcaption>次に狙っているミニクーパー</figcaption></figure>
       </div>
+      <h3>その他</h3>
+      <table class="prof">
+        <tr><th scope="row">私の強い願望は</th><td><p>社員さんやスタッフさんが<b>「この会社で働けてよかった」</b>と感じられる会社にすること。「自分の人生にこの会社が必要だ」と感じてもらえたら100点！</p></td></tr>
+        <tr><th scope="row">誰も知らない私</th><td><p>実は、<b>人の話を深く聞くのが苦手</b>です。<br>実家の寿司屋で、酔ったお客さんにニコニコうなずくだけで会話が成り立ってしまい、それに慣れてしまいました。<br>だからBNIは、<b>自分を育てる場</b>だと思って参加しています！</p></td></tr>
+        <tr><th scope="row">私の成功の鍵は</th><td><p>まずは<b>人としての在り方</b>。お客様に喜ばれ、満足していただくことを積み重ねる。<b>最大の報酬は「次のお仕事の受注」</b>だと思っています。</p></td></tr>
+      </table>
     </div>
 
     <div class="sheet on" id="s-gains">
-      <h3>GAINSシート<img class="sheet-heading-icon" src="img/icons/sheet-goals.png" width="384" height="384" loading="lazy" alt="目標の旗"></h3>
+      <h3>G.A.I.N.S.ワークシート<img class="sheet-heading-icon" src="img/icons/sheet-goals.png" width="384" height="384" loading="lazy" alt="目標の旗"></h3>
       <table class="gains"><tbody>
-      <tr class="gains-row"><th scope="row"><div class="gains-label"><img class="gains-icon" src="img/icons/sheet-goals.png" width="384" height="384" loading="lazy" alt="階段の先に立つ目標の旗"><div class="k"><span>Goals</span><small>目標</small></div></div></th><td><ul class="clean">
+      <tr class="gains-row" id="g-goals"><th scope="row"><div class="gains-label"><img class="gains-icon" src="img/icons/sheet-goals.png" width="384" height="384" loading="lazy" alt="階段の先に立つ目標の旗"><div class="k"><span>Goals</span><small>目標</small></div></div></th><td><ul class="clean">
         <li>BNI経由で年間売上 +1,000万円（2028年4月末まで）<br><b>進捗20%（現在200万円）</b></li>
         <li>社員の平均年収600万円！</li>
         <li>60歳で売上50億円！</li>
 </ul></td></tr>
-      <tr class="gains-row"><th scope="row"><div class="gains-label"><img class="gains-icon" src="img/icons/referral-trophy.png" width="384" height="384" loading="lazy" alt="実績を表すトロフィー"><div class="k"><span>Accomplish<wbr>ments</span><small>実績</small></div></div></th><td><ul class="clean">
+      <tr class="gains-row" id="g-acc"><th scope="row"><div class="gains-label"><img class="gains-icon" src="img/icons/referral-trophy.png" width="384" height="384" loading="lazy" alt="実績を表すトロフィー"><div class="k"><span>Accomplish<wbr>ments</span><small>実績</small></div></div></th><td><ul class="clean">
         <li>事業歴11年目／顧客26社／社員3名・パート2名・外注2名の体制</li>
         <li><b>BNI：2026年5月に入会し、同年10月に100点メンバー</b>になりました。現在は、Trustチャプター第9期の<b>書記兼会計</b>を務めています</li>
         <li>飲食13店舗・スタッフ179名の会社 ― 経理担当の退職をきっかけに、<b>経理・総務をまるごと</b>巻き取り。<b>7店舗から13店舗に増える間、本社の経理担当はゼロ人のまま</b>。書類の開封からFAXの処理まで全て弊社で行っています</li>
         <li>ラーメンチェーン 直営20店舗・スタッフ200名＋FC国内外20店舗 ― 経理代行に加えて、<b>資金繰りと財務の相談</b>まで</li>
 </ul></td></tr>
-      <tr class="gains-row"><th scope="row"><div class="gains-label"><img class="gains-icon" src="img/icons/gains-interests.png" width="384" height="384" loading="lazy" alt="興味を表す電球"><div class="k"><span>Interests</span><small>興味</small></div></div></th><td><ul class="clean">
+      <tr class="gains-row" id="g-int"><th scope="row"><div class="gains-label"><img class="gains-icon" src="img/icons/gains-interests.png" width="384" height="384" loading="lazy" alt="興味を表す電球"><div class="k"><span>Interests</span><small>興味</small></div></div></th><td><ul class="clean">
         <li>組織化 ― 社長が現場から抜けるための仕組みづくり。<b>代表がプレイングマネージャー</b>をやっているのは、ものすごい価値の損失だと思っています。守りは弊社が持つので、社長には価値を届けることに時間を使ってほしい</li></ul></td></tr>
-      <tr class="gains-row"><th scope="row"><div class="gains-label"><img class="gains-icon" src="img/icons/gains-networks.png" width="384" height="384" loading="lazy" alt="つながりを表す3人のネットワーク"><div class="k"><span>Networks</span><small>人脈</small></div></div></th><td><ul class="clean">
+      <tr class="gains-row" id="g-net"><th scope="row"><div class="gains-label"><img class="gains-icon" src="img/icons/gains-networks.png" width="384" height="384" loading="lazy" alt="つながりを表す3人のネットワーク"><div class="k"><span>Networks</span><small>人脈</small></div></div></th><td><ul class="clean">
         <li>飲食店・ラーメン店の経営者ネットワーク ― 前職からのつながり</li>
         <li>つくばライオンズクラブ ／ BNI Trustチャプター<br><a class="book-link" href="https://drive.google.com/drive/folders/117PgxelW7J7H0ZNAOU5A_2YL2JhWsIDm" target="_blank" rel="noopener">Trustのメンバーブックを開く <span aria-hidden="true">→</span></a></li></ul></td></tr>
-      <tr class="gains-row"><th scope="row"><div class="gains-label"><img class="gains-icon" src="img/icons/gains-skills.png" width="384" height="384" loading="lazy" alt="実務のスキルを表す工具と鉛筆"><div class="k"><span>Skills</span><small>スキル</small></div></div></th><td><ul class="clean">
+      <tr class="gains-row" id="g-skills"><th scope="row"><div class="gains-label"><img class="gains-icon" src="img/icons/gains-skills.png" width="384" height="384" loading="lazy" alt="実務のスキルを表す工具と鉛筆"><div class="k"><span>Skills</span><small>スキル</small></div></div></th><td><ul class="clean">
         <li>日商簿記1級</li>
         <li>ITが苦手なパートさんも、AIで実務を回せるまで育てました。いまは全員がAIで仕事をしています！</li></ul></td></tr>
-      <tr class="gains-row"><th scope="row"><div class="gains-label"><img class="gains-icon" src="img/icons/gains-wish.png" width="384" height="384" loading="lazy" alt="スタッフの幸せを願うハートと両手"><div class="k"><span>Wish</span><small>強い願望</small></div></div></th><td><p>社員さんやスタッフさんが<b>「この会社で働けてよかった」</b>と感じられる会社にすること。「自分の人生にこの会社が必要だ」と感じてもらえたら100点！</p></td></tr>
-      <tr class="gains-row"><th scope="row"><div class="gains-label"><img class="gains-icon" src="img/icons/listening.png" width="384" height="384" loading="lazy" alt="耳と会話の吹き出し"><div class="k"><span>Secret</span><small>誰も知らない私</small></div></div></th><td><p>実は、<b>人の話を深く聞くのが苦手</b>です。<br>実家の寿司屋で、酔ったお客さんにニコニコうなずくだけで会話が成り立ってしまい、それに慣れてしまいました。<br>だからBNIは、<b>自分を育てる場</b>だと思って参加しています！</p></td></tr>
-      <tr class="gains-row"><th scope="row"><div class="gains-label"><img class="gains-icon" src="img/icons/message.png" width="384" height="384" loading="lazy" alt="信頼をつなぐメッセージ"><div class="k"><span>Key</span><small>私の成功の鍵</small></div></div></th><td><p>まずは<b>人としての在り方</b>。お客様に喜ばれ、満足していただくことを積み重ねる。<b>最大の報酬は「次のお仕事の受注」</b>だと思っています。</p></td></tr>
-      <tr class="gains-row"><th scope="row"><div class="gains-label"><img class="gains-icon" src="img/icons/gains-wish.png" width="384" height="384" loading="lazy" alt="大切にしている言葉"><div class="k"><span>Words</span><small>大切にしている言葉</small></div></div></th><td>
-        <p><b>「共に学び、共に成長し、共に克つ」</b><br>成長していきたい会社さんやスタッフさんと、一緒に仕事をしたい。私自身が、この言葉を体現する人でありたいと思っています。</p></td></tr>
       </tbody></table>
     </div>
   </div>
@@ -1514,6 +1533,16 @@ https://livemissionjapan.github.io/ishijima-1to1/
     <div class="rv story2-body">
     <p>一度、会社を急に大きくしようとして人を傷つけたことがあります。お金の失敗は取り返せても、人の心は元に戻りません。だから社員さんにも「この会社で働けてよかった」と思ってもらえる会社をつくると決めています。</p>
     </div>
+  </div>
+</section>
+<!-- VALUES（公式の略歴シートに項目が無いので「なぜ？」へ） -->
+<section id="values">
+  <div class="narrow">
+    <div class="sec-head rv"><p class="en">Values</p><h2>大切にしていること</h2></div>
+    <dl class="vals rv">
+      <dt>人生の目標</dt><dd><b>「誰かの支えになり、『出会えてよかった』と思われる人になる。」</b></dd>
+      <dt>大切にしている言葉</dt><dd><b>「共に学び、共に成長し、共に克つ」</b><br>成長していきたい会社さんやスタッフさんと、一緒に仕事をしたい。私自身が、この言葉を体現する人でありたいと思っています。</dd>
+    </dl>
   </div>
 </section>
 </div>
@@ -1598,21 +1627,19 @@ https://livemissionjapan.github.io/ishijima-1to1/
 <!-- ADVANCED -->
 <section id="adv1to1">
   <div class="narrow">
-    <div class="sec-head rv"><p class="en">Advanced 1to1</p><h2>アドバンスド1to1</h2><p>アドバンスド1to1で、10の質問に石島が答えた記録です。</p></div>
+    <div class="sec-head rv"><p class="en">Advanced 1to1</p><h2>アドバンスド1to1</h2><p>アドバンスド1to1の10の質問に、石島が答えた記録です。ほかのタブと同じ答えになる質問は、書いてある場所へご案内しています。</p></div>
     <ol class="qa">
-      <li class="rv"><span class="qn">01</span><div><h3>このビジネスを始めたきっかけは？</h3><p>寿司店を営む両親を助けたいという思いが原点です。高校で簿記を学び、社会人になってから日商簿記1級を独学で取りました。飲食店のエリアマネージャーを4年間経験して、原価や人件費の管理に面白さを感じました。飲食企業の経理部門を経て、税理士の先生の勧めで独立しました。</p></div></li>
-      <li class="rv"><span class="qn">02</span><div><h3>紹介のチャンスになる会話や言葉は？</h3><ul class="say"><li>「2店舗目・3店舗目を出したい」</li><li>「経理の担当者が辞めたいと言っている」</li><li>「経理を任せている奥さんが疲れている」</li></ul></div></li>
-      <li class="rv"><span class="qn">03</span><div><h3>見た目や状況から分かるニーズのサインは？</h3><p>社長や経理の方が疲れている、経理が滞っている、といった様子です。ただ、見た目だけでは判断しにくいので、02の言葉が出たときを合図にしてください。</p></div></li>
-      <li class="rv"><span class="qn">04</span><div><h3>潜在ニーズを引き出す質問は？</h3><ul class="say"><li>「忙しそうですが、現金は増えていますか？」</li><li>「資金繰り表は作っていますか？」</li><li>「予定納税の時期や、次の消費税の支払額は分かっていますか？」</li></ul></div></li>
-      <li class="rv"><span class="qn">05</span><div><h3>夢のクライアントは？</h3><p>地方で<b>4〜5店舗</b>を展開する<b>ラーメンチェーン</b>のオーナーです。社長と近い距離で支えられる規模が理想です。</p></div></li>
-      <li class="rv"><span class="qn">06</span><div><h3>お客様のどんな問題を解決しますか？</h3><p>お金と情報の流れを整理して、経理を代行します。契約書や履歴書などの電子化も手伝い、経理の人を採用・教育する負担を軽くします。</p></div></li>
-      <li class="rv"><span class="qn">07</span><div><h3>紹介につながる、まだチャプターにいない職業は？</h3><p>飲食店の経営コンサルタント／看板・販促物を作るデザイン会社</p></div></li>
-      <li class="rv"><span class="qn">08</span><div><h3>競合との違い・最大の特徴は？</h3><p><b>飲食店に特化</b>していることと、<b>現場マネジメントの経験</b>です。経理だけでなく、採用、FL（食材費・人件費）の管理、店長教育の相談にも乗れます。</p></div></li>
-      <li class="rv"><span class="qn">09</span><div><h3>理想のターゲット市場は？</h3><p>30〜50代の男性経営者、創業10年以下、特にラーメン店。北関東（栃木・群馬・茨城）が理想です。</p></div></li>
-      <li class="rv"><span class="qn">10</span><div><h3>受け取りたくない紹介は？</h3><p>メインのお客様が飲食店ではない方との浅い紹介と、趣味だけでつながる紹介です。くわしくは<a href="#not">望ましくないリファーラル</a>にまとめています。</p></div></li>
+      <li class="rv" id="adv-01"><span class="qn">01</span><div><h3>このビジネスを始めたきっかけは？</h3><p>寿司店を営む両親を助けたいという思いが原点です。高校で簿記を学び、社会人になってから日商簿記1級を独学で取りました。飲食店のエリアマネージャーを4年間経験して、原価や人件費の管理に面白さを感じました。飲食企業の経理部門を経て、税理士の先生の勧めで独立しました。</p><p class="see">原点の話は <a href="#origin">なぜ？</a> にも書いています</p></div></li>
+      <li class="rv" id="adv-02"><span class="qn">02</span><div><h3>紹介のチャンスになる会話や言葉は？</h3><p class="see">→ <a href="#lv2-07">1to1のレベル2の07</a>にまとめています</p></div></li>
+      <li class="rv" id="adv-03"><span class="qn">03</span><div><h3>見た目や状況から分かるニーズのサインは？</h3><p>社長や経理の方が疲れている、経理が滞っている、といった様子です。ただ、見た目だけでは判断しにくいので、言葉が出たときを合図にしてください。</p></div></li>
+      <li class="rv" id="adv-04"><span class="qn">04</span><div><h3>潜在ニーズを引き出す質問は？</h3><ul class="say"><li>「忙しそうですが、現金は増えていますか？」</li><li>「資金繰り表は作っていますか？」</li><li>「予定納税の時期や、次の消費税の支払額は分かっていますか？」</li></ul></div></li>
+      <li class="rv" id="adv-05"><span class="qn">05</span><div><h3>夢のクライアントは？</h3><p class="see">→ <a href="#help">紹介するの「金の卵」</a>に書いています（地方で4〜5店舗のラーメン屋さん）</p></div></li>
+      <li class="rv" id="adv-06"><span class="qn">06</span><div><h3>お客様のどんな問題を解決しますか？</h3><p>お金と情報の流れを整理して、経理を代行します。契約書や履歴書などの電子化も手伝い、経理の人を採用・教育する負担を軽くします。</p></div></li>
+      <li class="rv" id="adv-07"><span class="qn">07</span><div><h3>紹介につながる、まだチャプターにいない職業は？</h3><p class="see">→ <a href="#lv2-05">1to1のレベル2の05</a>と同じです</p></div></li>
+      <li class="rv" id="adv-08"><span class="qn">08</span><div><h3>競合との違い・最大の特徴は？</h3><p class="see">→ <a href="#lv2-03">1to1のレベル2の03</a>と同じです</p></div></li>
+      <li class="rv" id="adv-09"><span class="qn">09</span><div><h3>理想のターゲット市場は？</h3><p class="see">→ <a href="#help">紹介するの「金の卵」</a>に書いています</p></div></li>
+      <li class="rv" id="adv-10"><span class="qn">10</span><div><h3>受け取りたくない紹介は？</h3><p class="see">→ <a href="#not">望ましくないリファーラル</a>にまとめています</p></div></li>
     </ol>
-    <div class="phrase rv"><p class="phrase-h">1to1の相手が考えてくださった紹介フレーズ</p><p class="phrase-m">「飲食店の現場マネジメントの経験があって、経理だけでなく、採用やFL管理、店長教育にも詳しい石島さんという方がいます。資金繰り表の作成について無料で相談できますが、おつなぎしましょうか？」</p></div>
-    <p class="deep-note">1to1の相手がまとめてくださった記録をもとに、石島が言葉を整えています。</p>
   </div>
 </section>
 </div>
@@ -1622,23 +1649,42 @@ https://livemissionjapan.github.io/ishijima-1to1/
   <div class="narrow">
     <div class="sec-head rv"><p class="en">1to1 Level 2</p><h2>1to1のレベル2<span class="sub">1to1 個別ミーティングシート</span></h2><p>BNIの1to1研修レベル2の公式シートに、石島が答えています。質問の文言は公式シートのままです。</p></div>
     <ol class="qa">
-      <li class="rv"><span class="qn">01</span><div><h3>あなたのビジネスにおける目標を教えてください。</h3><p><b>BNI経由で年間売上+1,000万円</b>（2028年4月末まで）。いまは200万円で、進捗20%です。会社としては、社員の平均年収600万円、60歳で売上50億円を目指しています。</p></div></li>
-      <li class="rv"><span class="qn">02</span><div><h3>これまでにその目標に向けて達成してきたことはなんですか？</h3><p>事業歴11年目、顧客26社。飲食13店舗の会社で経理・総務をまるごと引き受け、<b>7店舗から13店舗に増える間、本社の経理担当はゼロ人のまま</b>です。BNIでは2026年5月に入会し、10月に100点メンバーになりました。</p></div></li>
-      <li class="rv"><span class="qn">03</span><div><h3>あなたの会社の強みはなんですか？</h3><p>飲食店に特化していること。元ラーメン店のエリアマネージャーとして、現場を知っていること。そして、資金繰り表で<b>1年先の現金</b>を社長に見せられることです。</p></div></li>
-      <li class="rv"><span class="qn">04</span><div><h3>あなたのクライアントの中で、ベスト3はどんな会社又は人ですか？</h3><ul class="dots"><li>飲食13店舗・スタッフ179名の会社。経理・総務をまるごと</li><li>ラーメンチェーン（直営20店舗・FC国内外20店舗）。経理代行に加えて、資金繰りと財務の相談まで</li><li class="pending">3社目は準備中です</li></ul></div></li>
-      <li class="rv"><span class="qn">05</span><div><h3>あなたのコンタクトサークルに属する専門分野で、まだチャプターにメンバーとしていないのはどの専門分野の方ですか？</h3><p>飲食店の経営コンサルタント／看板・販促物を作るデザイン会社</p></div></li>
-      <li class="rv"><span class="qn">06</span><div><h3>あなたは自分のウィークリープレゼンテーションに満足していますか？</h3><p class="pending">準備中です</p></div></li>
-      <li class="rv"><span class="qn">07</span><div><h3>私があなたへのリファーラルチャンスに気付くための『聞き逃してはならないフレーズ』は何ですか？</h3><ul class="say"><li>「忙しいのに、お金が残らない」</li><li>「2店舗目・3店舗目を出したい」</li><li>「経理の担当者が辞めたいと言っている」</li></ul></div></li>
-      <li class="rv"><span class="qn">08</span><div><h3>あなたの商品やサービスを人が真剣に検討しているか否かを見分けるには、どうすればいいですか？</h3><p class="pending">準備中です</p></div></li>
-      <li class="rv"><span class="qn">09</span><div><h3>あなたにとって望ましくないリファーラルとはどんなものですか？</h3><p>メインのお客様が飲食店ではない方、建設・建築業の会社、奥様やご担当者だけとの面談などです。くわしくは<a href="#not">望ましくないリファーラル</a>にまとめています。</p></div></li>
-      <li class="rv"><span class="qn">10</span><div><h3>他に何か私があなたの力になれそうなことはなんですか？</h3><p class="pending">準備中です</p></div></li>
+      <li class="rv" id="lv2-01"><span class="qn">01</span><div><h3>あなたのビジネスにおける目標を教えてください。</h3><p class="see">→ <a href="#g-goals">G.A.I.N.S.ワークシートのGoals</a>と同じです</p></div></li>
+      <li class="rv" id="lv2-02"><span class="qn">02</span><div><h3>これまでにその目標に向けて達成してきたことはなんですか？</h3><p class="see">→ <a href="#g-acc">G.A.I.N.S.ワークシートのAccomplishments</a>と同じです</p></div></li>
+      <li class="rv" id="lv2-03"><span class="qn">03</span><div><h3>あなたの会社の強みはなんですか？</h3><p><b>飲食店に特化</b>していることと、<b>現場マネジメントの経験</b>です。経理だけでなく、採用、FL（食材費・人件費）の管理、店長教育の相談にも乗れます。</p></div></li>
+      <li class="rv" id="lv2-04"><span class="qn">04</span><div><h3>あなたのクライアントの中で、ベスト3はどんな会社又は人ですか？</h3><ul class="dots"><li>飲食13店舗・スタッフ179名の会社。経理・総務をまるごと</li><li>ラーメンチェーン（直営20店舗・FC国内外20店舗）。経理代行に加えて、資金繰りと財務の相談まで</li><li class="pending">3社目は準備中です</li></ul></div></li>
+      <li class="rv" id="lv2-05"><span class="qn">05</span><div><h3>あなたのコンタクトサークルに属する専門分野で、まだチャプターにメンバーとしていないのはどの専門分野の方ですか？</h3><p>飲食店の経営コンサルタント／看板・販促物を作るデザイン会社</p></div></li>
+      <li class="rv" id="lv2-06"><span class="qn">06</span><div><h3>あなたは自分のウィークリープレゼンテーションに満足していますか？（はい又はいいえ）<br>もし「いいえ」の場合、手助けやアイデアが必要ですか？</h3><p class="pending">準備中です</p></div></li>
+      <li class="rv" id="lv2-07"><span class="qn">07</span><div><h3>私があなたへのリファーラルチャンスに気付くための『聞き逃してはならないフレーズ』は何ですか？</h3><ul class="say"><li>「忙しいのに、お金が残らない」</li><li>「2店舗目・3店舗目を出したい」</li><li>「経理の担当者が辞めたいと言っている」</li><li>「経理を任せている奥さんが疲れている」</li></ul></div></li>
+      <li class="rv" id="lv2-08"><span class="qn">08</span><div><h3>あなたの商品やサービスを人が真剣に検討しているか否かを見分けるには、どうすればいいですか？</h3><p>上のフレーズが出たら、一歩だけ踏み込んでみてください。「それ、いま一番困っているのは何ですか？」</p><ul class="dots"><li>痛みを具体的に話し始める。「担当が今月末で辞める」など、期限や固有名詞が出てくる</li><li>「いくらで、どこまでやってくれるの？」と、価格や範囲を聞いてくる</li><li>社長本人が「自分の時間を経営に使いたい」と言っている</li></ul><p>「便利そうだね」「今度話を聞かせて」で終わり、日程の話にならないときは、まだ情報収集の段階です。無理に繋がなくて大丈夫です。</p></div></li>
+      <li class="rv" id="lv2-09"><span class="qn">09</span><div><h3>あなたにとって望ましくないリファーラルとはどんなものですか？</h3><p class="see">→ <a href="#not">望ましくないリファーラル</a>にまとめています</p></div></li>
+      <li class="rv" id="lv2-10"><span class="qn">10</span><div><h3>他に何か私があなたの力になれそうなことはなんですか？</h3><p class="pending">準備中です</p></div></li>
     </ol>
     <div class="top10 rv">
       <h3>直近10件の顧客リスト</h3>
-      <p>守秘義務があるため、会社名ではなく「どんな会社か」で載せます。</p>
-      <p class="pending">準備中です</p>
+      <p>守秘義務があるため、会社名ではなく、お客様に共通する特徴で載せています。</p>
+      <ul class="dots">
+        <li>飲食を中心に、1店舗から複数店舗まで</li>
+        <li>社長か、社長の奥さんが経理を抱えている</li>
+        <li>社長が現場に出ていて、数字を見る時間が取れていない</li>
+        <li>税理士はいるが、記帳や日々の処理は自社でやっている</li>
+        <li>事務が属人化していて、その人が抜けると止まる</li>
+        <li>拡大意欲がある（これからもっと事務が増える）</li>
+      </ul>
     </div>
-    <p class="deep-note">GAINSシートと重なる項目は、<a href="#sheets">1to1＋GAINS</a>のタブにくわしく書いています。</p>
+  </div>
+</section>
+</div>
+<div class="mpanel" id="mandala" role="tabpanel" aria-labelledby="mt-mandala">
+<!-- MANDALA -->
+<section id="mandala">
+  <div class="narrow">
+    <div class="sec-head rv"><p class="en">Mandala Chart</p><h2>マンダラチャート<span class="sub">コンタクトサークル</span></h2><p>真ん中が石島のカテゴリーです。まわりの8マスは、いま石島が書いているところです。</p></div>
+    <div class="mandala rv" role="table" aria-label="マンダラチャート">
+      <div class="mc pending-cell">準備中</div><div class="mc pending-cell">準備中</div><div class="mc pending-cell">準備中</div>
+      <div class="mc pending-cell">準備中</div><div class="mc core"><small>金のタマゴ</small>飲食店専門の<br>経理代行</div><div class="mc pending-cell">準備中</div>
+      <div class="mc pending-cell">準備中</div><div class="mc pending-cell">準備中</div><div class="mc pending-cell">準備中</div>
+    </div>
   </div>
 </section>
 </div>
@@ -1749,7 +1795,7 @@ function pad(){var h=top?top.offsetHeight:0;document.documentElement.style.setPr
 pad();addEventListener('resize',pad);
 function activate(pid,ev){
   var changed=false;
-  mts.forEach(function(t){var on=t.getAttribute('aria-controls')===pid;if(on&&t.getAttribute('aria-selected')!=='true')changed=true;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;if(on&&t.scrollIntoView&&bar.scrollWidth>bar.clientWidth){var b=bar.querySelector('.mtabs-in');b.scrollLeft=t.offsetLeft-(b.clientWidth-t.offsetWidth)/2}});
+  mts.forEach(function(t){var on=t.getAttribute('aria-controls')===pid;if(on&&t.getAttribute('aria-selected')!=='true')changed=true;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;var b=bar.querySelector('.mtabs-in');if(on&&b.scrollWidth>b.clientWidth){b.scrollLeft=t.offsetLeft-b.offsetLeft-(b.clientWidth-t.offsetWidth)/2}});
   document.querySelectorAll('.mpanel').forEach(function(p){p.classList.toggle('on',p.id===pid)});
   if(changed){dispatchEvent(new Event('resize'));if(window.gtag)gtag('event','tab_view',{tab:pid,how:ev||'click'})}
 }

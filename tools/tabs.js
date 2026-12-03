@@ -8,7 +8,7 @@ function pad(){var h=top?top.offsetHeight:0;document.documentElement.style.setPr
 pad();addEventListener('resize',pad);
 function activate(pid,ev){
   var changed=false;
-  mts.forEach(function(t){var on=t.getAttribute('aria-controls')===pid;if(on&&t.getAttribute('aria-selected')!=='true')changed=true;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;if(on&&t.scrollIntoView&&bar.scrollWidth>bar.clientWidth){var b=bar.querySelector('.mtabs-in');b.scrollLeft=t.offsetLeft-(b.clientWidth-t.offsetWidth)/2}});
+  mts.forEach(function(t){var on=t.getAttribute('aria-controls')===pid;if(on&&t.getAttribute('aria-selected')!=='true')changed=true;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;var b=bar.querySelector('.mtabs-in');if(on&&b.scrollWidth>b.clientWidth){b.scrollLeft=t.offsetLeft-b.offsetLeft-(b.clientWidth-t.offsetWidth)/2}});
   document.querySelectorAll('.mpanel').forEach(function(p){p.classList.toggle('on',p.id===pid)});
   if(changed){dispatchEvent(new Event('resize'));if(window.gtag)gtag('event','tab_view',{tab:pid,how:ev||'click'})}
 }

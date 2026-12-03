@@ -993,6 +993,47 @@ details.more .signal{margin-top:0;padding:8px 22px 24px}
 .must-m b{color:var(--orange);border-bottom:3px solid var(--orange)}
 .must-s{font-size:14px;color:var(--ink);line-height:1.9;margin:0;text-align:left;max-width:680px;margin-inline:auto}
 @media(max-width:560px){.must{padding:16px}}
+
+/* ===== 6つのタブ（2026-12-04） ===== */
+.mtabs{position:sticky;top:var(--hh,72px);z-index:25;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);box-shadow:0 6px 18px #16344d0d}
+.mtabs-in{max-width:1180px;margin:0 auto;display:flex;justify-content:center;gap:4px;padding:0 24px;overflow-x:auto;scrollbar-width:none}
+.mtabs-in::-webkit-scrollbar{display:none}
+.mt{flex:0 0 auto;display:flex;align-items:center;min-height:52px;padding:0 18px;font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s,background .2s}
+.mt:hover{color:var(--navy)}
+.mt[aria-selected="true"]{color:var(--navy);font-weight:700;border-bottom-color:var(--navy);background:var(--sky)}
+.mt:focus-visible{outline:2px solid var(--blue);outline-offset:-4px}
+.mpanel{display:none}
+.mpanel.on{display:block}
+.mpanel>section{padding:72px 0}
+.mpanel>section:first-child{padding-top:48px}
+/* 紹介するタブの目次 */
+.ptoc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 48px}
+.ptoc a{display:block;border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--navy);font-weight:700;font-size:15px;background:#fff}
+.ptoc a small{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:2px}
+.ptoc a:hover{border-color:var(--navy)}
+/* アドバンスド1to1・レベル2 */
+.qa{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.qa>li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:24px 0;border-bottom:1px solid var(--line)}
+.qn{font-family:var(--disp);font-weight:700;font-size:22px;color:var(--orange);line-height:1.4}
+.qa h3{font-size:17px;line-height:1.7;margin:0 0 8px}
+.qa p{margin:0;line-height:1.95}
+.say{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.say li{background:var(--paper);border-left:3px solid var(--orange);padding:10px 14px;font-family:var(--serif);font-size:16px;color:var(--navy)}
+.dots{margin:0;padding-left:1.2em;line-height:1.95}
+.pending{color:var(--muted);font-size:14px}
+p.pending::before,li.pending::marker{content:''}
+p.pending::before{content:'準備中';display:inline-block;font-size:11px;font-weight:700;color:#fff;background:#9aa6ad;border-radius:99px;padding:1px 10px;margin-right:8px;vertical-align:1px}
+.phrase{margin:40px 0 0;border:2px solid var(--navy);border-radius:12px;padding:20px 24px;background:#fff}
+.phrase-h{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--orange);letter-spacing:.06em}
+.phrase-m{margin:0;font-family:var(--serif);font-size:17px;line-height:2;color:var(--navy)}
+.top10{margin:40px 0 0;background:var(--paper);border-radius:12px;padding:22px 24px}
+.top10 h3{margin:0 0 6px;font-size:17px}
+.top10 p{margin:0 0 6px;font-size:14px}
+.deep-note{margin:24px 0 0;font-size:13px;color:var(--muted)}
+@media(max-width:980px){.mt{padding:0 14px;font-size:13px}.mtabs-in{justify-content:flex-start}}
+@media(max-width:760px){.mtabs-in{padding:0 12px}.mt{min-height:48px;padding:0 12px}.mpanel>section{padding:56px 0}.mpanel>section:first-child{padding-top:36px}.ptoc{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:36px}.qa>li{grid-template-columns:40px minmax(0,1fr);gap:10px;padding:20px 0}.qn{font-size:18px}.qa h3{font-size:15px}.say li{font-size:15px}.phrase,.top10{padding:16px}}
+
+.top .nav{display:none}  /* ナビはタブバーに集約（2026-12-04） */
 </style>
 </head>
 <body>
@@ -1001,7 +1042,7 @@ details.more .signal{margin-top:0;padding:8px 22px 24px}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#"><img class="brand-logo" src="img/lmj-logo.png" width="421" height="93" alt="LMJ"><b>石島 亮太</b><small>飲食店専門の経理代行</small></a>
-    <nav class="nav" aria-label="ページ内ナビゲーション"><a href="#quick">30秒で</a><a href="#origin">Why</a><a href="#cash">黒字でも倒産する</a><a href="#what">資金繰り表</a><a href="#goose">金のガチョウ</a><a href="#help">金の卵</a><a href="#referral">お繋ぎ文</a><a href="#sheets">1to1・GAINS</a></nav>
+    <nav class="nav" aria-label="ページ内ナビゲーション"><a href="#quick">30秒で</a><a href="#refer">紹介する</a><a href="#profile">1to1＋GAINS</a><a href="#why">なぜ？</a><a href="#service">サービス</a><a href="#advanced">アドバンスド1to1</a><a href="#level2">1to1のレベル2</a></nav>
     <a class="top-cta" href="#referral">お繋ぎ文をコピー</a>
   </div>
 </header>
@@ -1069,101 +1110,12 @@ details.more .signal{margin-top:0;padding:8px 22px 24px}
     </div>
   </div>
 </section>
-
-<!-- WHY -->
-<section id="origin" class="story tint">
-  <div class="narrow">
-    <div class="sec-head rv"><img class="section-icon" src="img/icons/restaurant.png" width="384" height="384" loading="lazy" alt="実家の寿司屋をイメージした店"><p class="en">Why</p><h2>私が、この仕事をしている理由</h2></div>
-    <div class="rv">
-    <p>実家は、滋賀の小さなお寿司屋さんでした。父が握り、母が経理。毎年2月になると、母がレシートの山と格闘していました。</p>
-    <p>母を助けたくて、高校で簿記を勉強し、高校2年生のときに実家の確定申告を自分で作って提出しました。</p>
-    <div class="pull">飲食店の社長に、<br>現金が増えていく未来を見せる。<br><span class="pull-s">レシートの山を片付けて、母を楽にしたい。あれが、今の仕事の原点です。</span></div>
-    <p>ガソリンスタンド、ラーメン店のエリアマネージャーを経て、31歳ではじめて経理の実務に触れました。転機は「経理担当が突然辞めた会社」に助っ人で入ったこと。現場の相談が全部集まるようになり、顧問税理士の先生に背中を押されて独立しました。</p>
-    </div>
-  </div>
-</section>
-
-<!-- CASH -->
-<section id="cash">
-  <div class="wrap">
-    <div class="sec-head rv"><p class="en">Why Cash Flow</p><h2>会社は、赤字では倒産しません。<br>現金がなくなると、倒産します。</h2><p>黒字でも、現金がなくなれば倒産します。だから、うちの会社が一番大事にしているのが資金繰り表です。</p></div>
-
-    <div class="quiz rv">
-      <p class="quiz-q">閉店した飲食店のうち、開業から1年もたずに閉めたお店は？</p>
-      <p class="quiz-a"><b>30<small>%</small></b><span>閉店したお店の3割は、1年ももちませんでした</span></p>
-      <p class="note">出典：シンクロ・フード（飲食店ドットコム）「開店1年未満で閉店しやすい業態は？」2026年1月。2016〜2025年の造作譲渡情報4,596件。ラーメン30.0%・カフェ30.7%</p>
-    </div>
-
-    <h3 class="rv">黒字なのに、現金が減っていく</h3>
-    <p class="rv">たとえば、利益が毎月30万円出ているお店。でも、お店を出すときに借りたお金を、毎月40万円ずつ返しています。借金の返済は経費にならないので、帳簿の上では30万円の黒字のままです。</p>
-    <div class="ledger rv">
-      <div class="lg-col">
-        <figure><img loading="lazy" src="img/shikin/s08.jpg" alt="帳簿を見て笑顔の店主"></figure>
-        <p class="lg-h">帳簿の上</p>
-        <div class="lg-row plus"><span>利益</span><b>＋30万円</b></div>
-        <div class="lg-row muted"><span>借入の返済</span><b>経費にならない</b></div>
-        <div class="lg-total plus"><span>毎月</span><b>黒字 30万円</b></div>
-      </div>
-      <div class="lg-col">
-        <figure><img loading="lazy" src="img/shikin/s09.jpg" alt="空の財布を見て困る店主"></figure>
-        <p class="lg-h">手元の現金</p>
-        <div class="lg-row plus"><span>入ってくる</span><b>＋30万円</b></div>
-        <div class="lg-row minus"><span>出ていく（返済）</span><b>−40万円</b></div>
-        <div class="lg-total minus"><span>毎月</span><b>現金 −10万円</b></div>
-      </div>
-    </div>
-    <p class="rv">帳簿は黒字。でも、現金は毎月10万円ずつ減っていく。このまま続けると、ある日、支払いができなくなります。<b>これが、黒字倒産です。</b></p>
-    <div class="answer rv">
-      <figure><img loading="lazy" src="img/shikin/s17.jpg" alt="1年先までの資金繰り表を店主とスタッフと一緒に見る"></figure>
-      <div><p class="en">So</p><h3>だから、資金繰り表。</h3><p>現金が、いつ、いくらに増えるのか。<b>未来を確認できる表</b>です。飲食店の社長に、現金が増えていく未来を見せる。それが、うちの会社の仕事です。</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- WHAT -->
-<section id="what">
-  <div class="wrap">
-    <div class="sec-head rv"><p class="en">What</p><h2>資金繰り表を、1年分つくります</h2><p>決算をお願いしている税理士の先生は、そのままで大丈夫です。</p></div>
-    <div class="free rv"><p class="free-tag">まずはここから</p><p class="free-m">資金繰り表の<b>作成のご相談は、無料</b>です</p><p class="free-s">お店のお金の出入りをお聞きして、今どんな状態か、表にすると何が見えるかをお話しします。<br>ご相談いただいた方には、<b>弊社で使っている資金繰り表のフォーマットをプレゼント</b>します。</p>
-      <div class="line-cta"><img src="img/shikin/line-qr.png" width="140" height="140" alt="石島のLINEのQRコード"><div><p class="line-h">LINEで<b>「資金繰り」</b>と送るだけ</p><p class="line-s">そのまま無料相談の流れにご案内します。</p><a class="line-btn" href="https://lin.ee/rr5h8CF" target="_blank" rel="noopener">LINEで無料相談する</a></div></div></div>
-    <ol class="steps rv">
-      <li><span>1</span><b>聞き取る</b>ミーティングで、お店のお金の出入りをお聞きします</li>
-      <li><span>2</span><b>つくる</b>1年分の資金繰り表をつくります。借りたお金の返済や、税金の支払いも先に入れておきます</li>
-      <li><span>3</span><b>説明する</b>「この数字だから、いつ、何をすればいいか」まで、ちゃんとご説明します</li>
-    </ol>
-    <div class="price rv">
-      <p class="price-h">料金</p>
-      <div class="price-row"><p class="price-l">ご相談<small>オンラインでお話しします。資金繰り表のフォーマットを差し上げます</small></p><p class="price-v"><b>無料</b></p></div>
-      <div class="price-row"><p class="price-l">資金繰り表 1年分の作成とご説明<small>作るかどうかは、ご相談のあとに決めていただけます</small></p><p class="price-v"><b>55,000</b>円<small>（税込）</small></p></div>
-    </div>
-    <div class="promise rv">
-      <p class="promise-h">ご紹介くださった方への、3つのお約束</p>
-      <ol>
-        <li><b>無理な営業はしません。</b>合わなければ、ご相談だけで終わりにします</li>
-        <li><b>結果は、必ずご報告します。</b>お相手とお話ししたあと、どうなったかをお伝えします</li>
-        <li><b>税理士の先生は、そのままで大丈夫です。</b>決算をお願いしている先生との関係は変わりません</li>
-      </ol>
-    </div>
-    <div class="strong rv"><p class="en">Strength</p><h3>経理のほかに、お店の経営も相談できます</h3><p>飲食店に特化していて、私自身にラーメン店のエリアマネージャーとして現場をマネジメントしてきた経験があります。だから、<b>採用</b>のこと、<b>FL（食材費と人件費）のコントロール</b>、<b>店長さんの教育</b>まで、そのままご相談いただけます。</p></div>
-  </div>
-</section>
-
-<!-- CASE -->
-<section id="case" class="tint">
-  <div class="wrap">
-    <div class="sec-head rv"><p class="en">Case</p><h2>7店舗の会社で、起きたこと</h2><p>忙しいのに、お金が増えている実感がない。そこからのお話です。</p></div>
-    <div class="timeline rv">
-      <div class="tl"><p class="tl-tag before">Before</p><h3>この先のお金が、誰にも見えない</h3><ul class="clean"><li>お店は7店舗。お客さんも入って、毎日忙しい</li><li>社長の右腕のマネージャーさんが、夜の23時まで本社で数字を確認</li><li>月の数字がまとまるのは半月後。来月いくら残るかは、分からないまま</li></ul></div>
-      <div class="tl"><p class="tl-tag process">Process</p><h3>数字を集めて、毎月1枚の表に</h3><ul class="clean"><li>事務員さんの退職をきっかけに、会計ソフトの入力からお引き受け</li><li>お店の数字の確認、請求書の整理、業者さんとのやり取りまで巻き取り</li><li>1年先までの資金繰り表を、毎月1回お出しして更新</li></ul></div>
-      <div class="tl"><p class="tl-tag after">After</p><h3>決める前に、答えが見える</h3><ul class="clean"><li>月末の支払いや、税金の時期の不安が消えた</li><li>半年先の不足が今わかるので、慌てる前に銀行へ相談できる</li><li>出店・融資・昇給を、表の上で試してから決められる</li></ul></div>
-    </div>
-    <div class="case-voice rv"><p class="voice">「経営の判断が、やりやすくなった」</p><p class="case-num">7<small>店舗</small>→ 13<small>店舗</small></p><p class="note">社長からいただいた言葉です。1店舗のお店でも、同じように1年分の表をつくります。</p></div>
-  </div>
-</section>
-
+<!-- MAIN TABS -->
+<div id="tabs-anchor" aria-hidden="true"></div><div class="mtabs" id="tabs"><div class="mtabs-in" role="tablist" aria-label="ページの切り替え"><a class="mt" role="tab" href="#refer" id="mt-refer" aria-controls="refer" aria-selected="true">紹介する</a><a class="mt" role="tab" href="#profile" id="mt-profile" aria-controls="profile" aria-selected="false">1to1＋GAINS</a><a class="mt" role="tab" href="#why" id="mt-why" aria-controls="why" aria-selected="false">なぜ？</a><a class="mt" role="tab" href="#service" id="mt-service" aria-controls="service" aria-selected="false">サービス</a><a class="mt" role="tab" href="#advanced" id="mt-advanced" aria-controls="advanced" aria-selected="false">アドバンスド1to1</a><a class="mt" role="tab" href="#level2" id="mt-level2" aria-controls="level2" aria-selected="false">1to1のレベル2</a></div></div>
+<div class="mpanel on" id="refer" role="tabpanel" aria-labelledby="mt-refer">
 <!-- GOOSE -->
 <section id="goose">
-  <div class="wrap">
+  <div class="wrap"><nav class="ptoc rv" aria-label="紹介するの目次"><a href="#goose">金のガチョウ<small>紹介元になる方</small></a><a href="#help">金の卵<small>紹介したい社長</small></a><a href="#referral">お繋ぎ文<small>そのまま送れます</small></a><a href="#not">望ましくない紹介<small>先にご確認を</small></a></nav>
     <div class="sec-head rv"><img class="section-icon" src="img/icons/golden-goose.png" width="384" height="384" loading="lazy" alt="金の卵を生むガチョウ"><p class="en">Referral Sources</p><h2>金のガチョウ<span class="sub">一番ご紹介いただきたい方</span></h2><p>毎月のように飲食店の社長と会っていて、お店のお金の話を、社長から一番先に聞く方たちです。</p></div>
     <div class="must rv"><p class="must-h">条件はひとつだけ</p><p class="must-m">お客様の中心が、<b>飲食店</b>であること</p><p class="must-s">同じ看板屋さん・コンサルタントでも、お客様の多くが飲食店でなければ、話が前に進みにくいです。業種よりも、<b>「メインのお客様が飲食店かどうか」</b>で選んでいただけるとうれしいです。</p></div>
     <div class="goose2">
@@ -1180,7 +1132,6 @@ details.more .signal{margin-top:0;padding:8px 22px 24px}
     </div>
   </div>
 </section>
-
 <!-- EGG -->
 <section id="help" class="tint">
   <div class="narrow">
@@ -1348,7 +1299,6 @@ details.more .signal{margin-top:0;padding:8px 22px 24px}
     </details>
   </div>
 </section>
-
 <!-- REFERRAL COPY -->
 <section id="referral">
   <div class="narrow">
@@ -1462,7 +1412,6 @@ https://livemissionjapan.github.io/ishijima-1to1/
     </div>
   </div>
 </section>
-
 <!-- NOT -->
 <section id="not" class="tint">
   <div class="narrow">
@@ -1476,7 +1425,8 @@ https://livemissionjapan.github.io/ishijima-1to1/
     </div>
   </div>
 </section>
-
+</div>
+<div class="mpanel" id="profile" role="tabpanel" aria-labelledby="mt-profile">
 <!-- SHEETS -->
 <section id="sheets" class="dark">
   <div class="wrap">
@@ -1543,10 +1493,20 @@ https://livemissionjapan.github.io/ishijima-1to1/
     </div>
   </div>
 </section>
-
-
-
-
+</div>
+<div class="mpanel" id="why" role="tabpanel" aria-labelledby="mt-why">
+<!-- WHY -->
+<section id="origin" class="story tint">
+  <div class="narrow">
+    <div class="sec-head rv"><img class="section-icon" src="img/icons/restaurant.png" width="384" height="384" loading="lazy" alt="実家の寿司屋をイメージした店"><p class="en">Why</p><h2>私が、この仕事をしている理由</h2></div>
+    <div class="rv">
+    <p>実家は、滋賀の小さなお寿司屋さんでした。父が握り、母が経理。毎年2月になると、母がレシートの山と格闘していました。</p>
+    <p>母を助けたくて、高校で簿記を勉強し、高校2年生のときに実家の確定申告を自分で作って提出しました。</p>
+    <div class="pull">飲食店の社長に、<br>現金が増えていく未来を見せる。<br><span class="pull-s">レシートの山を片付けて、母を楽にしたい。あれが、今の仕事の原点です。</span></div>
+    <p>ガソリンスタンド、ラーメン店のエリアマネージャーを経て、31歳ではじめて経理の実務に触れました。転機は「経理担当が突然辞めた会社」に助っ人で入ったこと。現場の相談が全部集まるようになり、顧問税理士の先生に背中を押されて独立しました。</p>
+    </div>
+  </div>
+</section>
 <!-- STORY 2 -->
 <section id="story2" >
   <div class="narrow">
@@ -1556,6 +1516,132 @@ https://livemissionjapan.github.io/ishijima-1to1/
     </div>
   </div>
 </section>
+</div>
+<div class="mpanel" id="service" role="tabpanel" aria-labelledby="mt-service">
+<!-- CASH -->
+<section id="cash">
+  <div class="wrap">
+    <div class="sec-head rv"><p class="en">Why Cash Flow</p><h2>会社は、赤字では倒産しません。<br>現金がなくなると、倒産します。</h2><p>黒字でも、現金がなくなれば倒産します。だから、うちの会社が一番大事にしているのが資金繰り表です。</p></div>
+
+    <div class="quiz rv">
+      <p class="quiz-q">閉店した飲食店のうち、開業から1年もたずに閉めたお店は？</p>
+      <p class="quiz-a"><b>30<small>%</small></b><span>閉店したお店の3割は、1年ももちませんでした</span></p>
+      <p class="note">出典：シンクロ・フード（飲食店ドットコム）「開店1年未満で閉店しやすい業態は？」2026年1月。2016〜2025年の造作譲渡情報4,596件。ラーメン30.0%・カフェ30.7%</p>
+    </div>
+
+    <h3 class="rv">黒字なのに、現金が減っていく</h3>
+    <p class="rv">たとえば、利益が毎月30万円出ているお店。でも、お店を出すときに借りたお金を、毎月40万円ずつ返しています。借金の返済は経費にならないので、帳簿の上では30万円の黒字のままです。</p>
+    <div class="ledger rv">
+      <div class="lg-col">
+        <figure><img loading="lazy" src="img/shikin/s08.jpg" alt="帳簿を見て笑顔の店主"></figure>
+        <p class="lg-h">帳簿の上</p>
+        <div class="lg-row plus"><span>利益</span><b>＋30万円</b></div>
+        <div class="lg-row muted"><span>借入の返済</span><b>経費にならない</b></div>
+        <div class="lg-total plus"><span>毎月</span><b>黒字 30万円</b></div>
+      </div>
+      <div class="lg-col">
+        <figure><img loading="lazy" src="img/shikin/s09.jpg" alt="空の財布を見て困る店主"></figure>
+        <p class="lg-h">手元の現金</p>
+        <div class="lg-row plus"><span>入ってくる</span><b>＋30万円</b></div>
+        <div class="lg-row minus"><span>出ていく（返済）</span><b>−40万円</b></div>
+        <div class="lg-total minus"><span>毎月</span><b>現金 −10万円</b></div>
+      </div>
+    </div>
+    <p class="rv">帳簿は黒字。でも、現金は毎月10万円ずつ減っていく。このまま続けると、ある日、支払いができなくなります。<b>これが、黒字倒産です。</b></p>
+    <div class="answer rv">
+      <figure><img loading="lazy" src="img/shikin/s17.jpg" alt="1年先までの資金繰り表を店主とスタッフと一緒に見る"></figure>
+      <div><p class="en">So</p><h3>だから、資金繰り表。</h3><p>現金が、いつ、いくらに増えるのか。<b>未来を確認できる表</b>です。飲食店の社長に、現金が増えていく未来を見せる。それが、うちの会社の仕事です。</p></div>
+    </div>
+  </div>
+</section>
+<!-- WHAT -->
+<section id="what">
+  <div class="wrap">
+    <div class="sec-head rv"><p class="en">What</p><h2>資金繰り表を、1年分つくります</h2><p>決算をお願いしている税理士の先生は、そのままで大丈夫です。</p></div>
+    <div class="free rv"><p class="free-tag">まずはここから</p><p class="free-m">資金繰り表の<b>作成のご相談は、無料</b>です</p><p class="free-s">お店のお金の出入りをお聞きして、今どんな状態か、表にすると何が見えるかをお話しします。<br>ご相談いただいた方には、<b>弊社で使っている資金繰り表のフォーマットをプレゼント</b>します。</p>
+      <div class="line-cta"><img src="img/shikin/line-qr.png" width="140" height="140" alt="石島のLINEのQRコード"><div><p class="line-h">LINEで<b>「資金繰り」</b>と送るだけ</p><p class="line-s">そのまま無料相談の流れにご案内します。</p><a class="line-btn" href="https://lin.ee/rr5h8CF" target="_blank" rel="noopener">LINEで無料相談する</a></div></div></div>
+    <ol class="steps rv">
+      <li><span>1</span><b>聞き取る</b>ミーティングで、お店のお金の出入りをお聞きします</li>
+      <li><span>2</span><b>つくる</b>1年分の資金繰り表をつくります。借りたお金の返済や、税金の支払いも先に入れておきます</li>
+      <li><span>3</span><b>説明する</b>「この数字だから、いつ、何をすればいいか」まで、ちゃんとご説明します</li>
+    </ol>
+    <div class="price rv">
+      <p class="price-h">料金</p>
+      <div class="price-row"><p class="price-l">ご相談<small>オンラインでお話しします。資金繰り表のフォーマットを差し上げます</small></p><p class="price-v"><b>無料</b></p></div>
+      <div class="price-row"><p class="price-l">資金繰り表 1年分の作成とご説明<small>作るかどうかは、ご相談のあとに決めていただけます</small></p><p class="price-v"><b>55,000</b>円<small>（税込）</small></p></div>
+    </div>
+    <div class="promise rv">
+      <p class="promise-h">ご紹介くださった方への、3つのお約束</p>
+      <ol>
+        <li><b>無理な営業はしません。</b>合わなければ、ご相談だけで終わりにします</li>
+        <li><b>結果は、必ずご報告します。</b>お相手とお話ししたあと、どうなったかをお伝えします</li>
+        <li><b>税理士の先生は、そのままで大丈夫です。</b>決算をお願いしている先生との関係は変わりません</li>
+      </ol>
+    </div>
+    <div class="strong rv"><p class="en">Strength</p><h3>経理のほかに、お店の経営も相談できます</h3><p>飲食店に特化していて、私自身にラーメン店のエリアマネージャーとして現場をマネジメントしてきた経験があります。だから、<b>採用</b>のこと、<b>FL（食材費と人件費）のコントロール</b>、<b>店長さんの教育</b>まで、そのままご相談いただけます。</p></div>
+  </div>
+</section>
+<!-- CASE -->
+<section id="case" class="tint">
+  <div class="wrap">
+    <div class="sec-head rv"><p class="en">Case</p><h2>7店舗の会社で、起きたこと</h2><p>忙しいのに、お金が増えている実感がない。そこからのお話です。</p></div>
+    <div class="timeline rv">
+      <div class="tl"><p class="tl-tag before">Before</p><h3>この先のお金が、誰にも見えない</h3><ul class="clean"><li>お店は7店舗。お客さんも入って、毎日忙しい</li><li>社長の右腕のマネージャーさんが、夜の23時まで本社で数字を確認</li><li>月の数字がまとまるのは半月後。来月いくら残るかは、分からないまま</li></ul></div>
+      <div class="tl"><p class="tl-tag process">Process</p><h3>数字を集めて、毎月1枚の表に</h3><ul class="clean"><li>事務員さんの退職をきっかけに、会計ソフトの入力からお引き受け</li><li>お店の数字の確認、請求書の整理、業者さんとのやり取りまで巻き取り</li><li>1年先までの資金繰り表を、毎月1回お出しして更新</li></ul></div>
+      <div class="tl"><p class="tl-tag after">After</p><h3>決める前に、答えが見える</h3><ul class="clean"><li>月末の支払いや、税金の時期の不安が消えた</li><li>半年先の不足が今わかるので、慌てる前に銀行へ相談できる</li><li>出店・融資・昇給を、表の上で試してから決められる</li></ul></div>
+    </div>
+    <div class="case-voice rv"><p class="voice">「経営の判断が、やりやすくなった」</p><p class="case-num">7<small>店舗</small>→ 13<small>店舗</small></p><p class="note">社長からいただいた言葉です。1店舗のお店でも、同じように1年分の表をつくります。</p></div>
+  </div>
+</section>
+</div>
+<div class="mpanel" id="advanced" role="tabpanel" aria-labelledby="mt-advanced">
+<!-- ADVANCED -->
+<section id="adv1to1">
+  <div class="narrow">
+    <div class="sec-head rv"><p class="en">Advanced 1to1</p><h2>小宮さんとのアドバンスド1to1</h2><p>株式会社WEBRIESの小宮さんと行った、アドバンスド1to1の記録です。10の質問に、石島が答えました。</p></div>
+    <ol class="qa">
+      <li class="rv"><span class="qn">01</span><div><h3>このビジネスを始めたきっかけは？</h3><p>寿司店を営む両親を助けたいという思いが原点です。高校で簿記を学び、社会人になってから日商簿記1級を独学で取りました。飲食店のエリアマネージャーを4年間経験して、原価や人件費の管理に面白さを感じました。飲食企業の経理部門を経て、税理士の先生の勧めで独立しました。</p></div></li>
+      <li class="rv"><span class="qn">02</span><div><h3>紹介のチャンスになる会話や言葉は？</h3><ul class="say"><li>「2店舗目・3店舗目を出したい」</li><li>「経理の担当者が辞めたいと言っている」</li><li>「経理を任せている奥さんが疲れている」</li></ul></div></li>
+      <li class="rv"><span class="qn">03</span><div><h3>見た目や状況から分かるニーズのサインは？</h3><p>社長や経理の方が疲れている、経理が滞っている、といった様子です。ただ、見た目だけでは判断しにくいので、02の言葉が出たときを合図にしてください。</p></div></li>
+      <li class="rv"><span class="qn">04</span><div><h3>潜在ニーズを引き出す質問は？</h3><ul class="say"><li>「忙しそうですが、現金は増えていますか？」</li><li>「資金繰り表は作っていますか？」</li><li>「予定納税の時期や、次の消費税の支払額は分かっていますか？」</li></ul></div></li>
+      <li class="rv"><span class="qn">05</span><div><h3>夢のクライアントは？</h3><p>地方で<b>4〜5店舗</b>を展開する<b>ラーメンチェーン</b>のオーナーです。社長と近い距離で支えられる規模が理想です。</p></div></li>
+      <li class="rv"><span class="qn">06</span><div><h3>お客様のどんな問題を解決しますか？</h3><p>お金と情報の流れを整理して、経理を代行します。契約書や履歴書などの電子化も手伝い、経理の人を採用・教育する負担を軽くします。</p></div></li>
+      <li class="rv"><span class="qn">07</span><div><h3>紹介につながる、まだチャプターにいない職業は？</h3><p>飲食店の経営コンサルタント／看板・販促物を作るデザイン会社</p></div></li>
+      <li class="rv"><span class="qn">08</span><div><h3>競合との違い・最大の特徴は？</h3><p><b>飲食店に特化</b>していることと、<b>現場マネジメントの経験</b>です。経理だけでなく、採用、FL（食材費・人件費）の管理、店長教育の相談にも乗れます。</p></div></li>
+      <li class="rv"><span class="qn">09</span><div><h3>理想のターゲット市場は？</h3><p>30〜50代の男性経営者、創業10年以下、特にラーメン店。北関東（栃木・群馬・茨城）が理想です。</p></div></li>
+      <li class="rv"><span class="qn">10</span><div><h3>受け取りたくない紹介は？</h3><p>メインのお客様が飲食店ではない方との浅い紹介と、趣味だけでつながる紹介です。くわしくは<a href="#not">望ましくないリファーラル</a>にまとめています。</p></div></li>
+    </ol>
+    <div class="phrase rv"><p class="phrase-h">小宮さんが考えてくださった紹介フレーズ</p><p class="phrase-m">「飲食店の現場マネジメントの経験があって、経理だけでなく、採用やFL管理、店長教育にも詳しい石島さんという方がいます。資金繰り表の作成について無料で相談できますが、おつなぎしましょうか？」</p></div>
+    <p class="deep-note">小宮さんがまとめてくださった記録をもとに、石島が言葉を整えています。</p>
+  </div>
+</section>
+</div>
+<div class="mpanel" id="level2" role="tabpanel" aria-labelledby="mt-level2">
+<!-- LEVEL 2 -->
+<section id="lv2">
+  <div class="narrow">
+    <div class="sec-head rv"><p class="en">1to1 Level 2</p><h2>1to1のレベル2<span class="sub">1to1 個別ミーティングシート</span></h2><p>BNIの1to1研修レベル2の公式シートに、石島が答えています。質問の文言は公式シートのままです。</p></div>
+    <ol class="qa">
+      <li class="rv"><span class="qn">01</span><div><h3>あなたのビジネスにおける目標を教えてください。</h3><p><b>BNI経由で年間売上+1,000万円</b>（2028年4月末まで）。いまは200万円で、進捗20%です。会社としては、社員の平均年収600万円、60歳で売上50億円を目指しています。</p></div></li>
+      <li class="rv"><span class="qn">02</span><div><h3>これまでにその目標に向けて達成してきたことはなんですか？</h3><p>事業歴11年目、顧客26社。飲食13店舗の会社で経理・総務をまるごと引き受け、<b>7店舗から13店舗に増える間、本社の経理担当はゼロ人のまま</b>です。BNIでは2026年5月に入会し、10月に100点メンバーになりました。</p></div></li>
+      <li class="rv"><span class="qn">03</span><div><h3>あなたの会社の強みはなんですか？</h3><p>飲食店に特化していること。元ラーメン店のエリアマネージャーとして、現場を知っていること。そして、資金繰り表で<b>1年先の現金</b>を社長に見せられることです。</p></div></li>
+      <li class="rv"><span class="qn">04</span><div><h3>あなたのクライアントの中で、ベスト3はどんな会社又は人ですか？</h3><ul class="dots"><li>飲食13店舗・スタッフ179名の会社。経理・総務をまるごと</li><li>ラーメンチェーン（直営20店舗・FC国内外20店舗）。経理代行に加えて、資金繰りと財務の相談まで</li><li class="pending">3社目は準備中です</li></ul></div></li>
+      <li class="rv"><span class="qn">05</span><div><h3>あなたのコンタクトサークルに属する専門分野で、まだチャプターにメンバーとしていないのはどの専門分野の方ですか？</h3><p>飲食店の経営コンサルタント／看板・販促物を作るデザイン会社</p></div></li>
+      <li class="rv"><span class="qn">06</span><div><h3>あなたは自分のウィークリープレゼンテーションに満足していますか？</h3><p class="pending">準備中です</p></div></li>
+      <li class="rv"><span class="qn">07</span><div><h3>私があなたへのリファーラルチャンスに気付くための『聞き逃してはならないフレーズ』は何ですか？</h3><ul class="say"><li>「忙しいのに、お金が残らない」</li><li>「2店舗目・3店舗目を出したい」</li><li>「経理の担当者が辞めたいと言っている」</li></ul></div></li>
+      <li class="rv"><span class="qn">08</span><div><h3>あなたの商品やサービスを人が真剣に検討しているか否かを見分けるには、どうすればいいですか？</h3><p class="pending">準備中です</p></div></li>
+      <li class="rv"><span class="qn">09</span><div><h3>あなたにとって望ましくないリファーラルとはどんなものですか？</h3><p>メインのお客様が飲食店ではない方、建設・建築業の会社、奥様やご担当者だけとの面談などです。くわしくは<a href="#not">望ましくないリファーラル</a>にまとめています。</p></div></li>
+      <li class="rv"><span class="qn">10</span><div><h3>他に何か私があなたの力になれそうなことはなんですか？</h3><p class="pending">準備中です</p></div></li>
+    </ol>
+    <div class="top10 rv">
+      <h3>直近10件の顧客リスト</h3>
+      <p>守秘義務があるため、会社名ではなく「どんな会社か」で載せます。</p>
+      <p class="pending">準備中です</p>
+    </div>
+    <p class="deep-note">GAINSシートと重なる項目は、<a href="#sheets">1to1＋GAINS</a>のタブにくわしく書いています。</p>
+  </div>
+</section>
+</div>
 
 
 <footer>
@@ -1650,6 +1736,42 @@ document.querySelectorAll('.copy').forEach(function(b){var reset;
     reset=setTimeout(function(){b.textContent='コピーする';b.classList.remove('done')},2200)
   })
 });
+})();
+</script>
+<script>
+/* 6つのタブ（2026-12-04）。#goose などのリンクで来たら、所属タブを開いてから移動する */
+(function(){
+'use strict';
+var mts=Array.prototype.slice.call(document.querySelectorAll('.mt'));
+var bar=document.getElementById('tabs');var top=document.querySelector('.top');
+if(!mts.length||!bar)return;
+function pad(){var h=top?top.offsetHeight:0;document.documentElement.style.setProperty('--hh',h+'px');document.documentElement.style.scrollPaddingTop=(h+bar.offsetHeight+12)+'px'}
+pad();addEventListener('resize',pad);
+function activate(pid,ev){
+  var changed=false;
+  mts.forEach(function(t){var on=t.getAttribute('aria-controls')===pid;if(on&&t.getAttribute('aria-selected')!=='true')changed=true;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;if(on&&t.scrollIntoView&&bar.scrollWidth>bar.clientWidth){var b=bar.querySelector('.mtabs-in');b.scrollLeft=t.offsetLeft-(b.clientWidth-t.offsetWidth)/2}});
+  document.querySelectorAll('.mpanel').forEach(function(p){p.classList.toggle('on',p.id===pid)});
+  if(changed){dispatchEvent(new Event('resize'));if(window.gtag)gtag('event','tab_view',{tab:pid,how:ev||'click'})}
+}
+function panelOf(id){var el=document.getElementById(id);if(!el)return null;var p=el.classList.contains('mpanel')?el:el.closest('.mpanel');return p?{p:p,el:el}:null}
+var anc=document.getElementById('tabs-anchor');
+function toBar(){var y=anc.getBoundingClientRect().top+scrollY-(top?top.offsetHeight:0);if(scrollY>y)scrollTo({top:y,behavior:'auto'})}
+function route(hash,ev){
+  if(!hash||hash.length<2)return false;var id;try{id=decodeURIComponent(hash.slice(1))}catch(e){return false}
+  var r=panelOf(id);if(!r)return false;activate(r.p.id,ev);
+  if(r.el===r.p){toBar()}else{r.el.scrollIntoView({block:'start'})}
+  return true
+}
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+  var h=a.getAttribute('href');var r=panelOf(decodeURIComponent(h.slice(1)));if(!r)return;
+  e.preventDefault();history.pushState(null,'',h);route(h,a.classList.contains('mt')?'tab':'link');
+});
+mts.forEach(function(t,i){t.addEventListener('keydown',function(e){var j=i;
+  if(e.key==='ArrowRight')j=(i+1)%mts.length;else if(e.key==='ArrowLeft')j=(i+mts.length-1)%mts.length;else return;
+  e.preventDefault();mts[j].focus();mts[j].click()})});
+addEventListener('popstate',function(){if(!route(location.hash,'back'))activate('refer','back')});
+if(location.hash)setTimeout(function(){route(location.hash,'load')},0);
 })();
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-V6GDSLFSZN"></script>

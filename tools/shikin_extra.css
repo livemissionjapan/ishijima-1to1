@@ -294,3 +294,44 @@ details.more .signal{margin-top:0;padding:8px 22px 24px}
 .must-m b{color:var(--orange);border-bottom:3px solid var(--orange)}
 .must-s{font-size:14px;color:var(--ink);line-height:1.9;margin:0;text-align:left;max-width:680px;margin-inline:auto}
 @media(max-width:560px){.must{padding:16px}}
+
+/* ===== 6つのタブ（2026-12-04） ===== */
+.mtabs{position:sticky;top:var(--hh,72px);z-index:25;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);box-shadow:0 6px 18px #16344d0d}
+.mtabs-in{max-width:1180px;margin:0 auto;display:flex;justify-content:center;gap:4px;padding:0 24px;overflow-x:auto;scrollbar-width:none}
+.mtabs-in::-webkit-scrollbar{display:none}
+.mt{flex:0 0 auto;display:flex;align-items:center;min-height:52px;padding:0 18px;font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s,background .2s}
+.mt:hover{color:var(--navy)}
+.mt[aria-selected="true"]{color:var(--navy);font-weight:700;border-bottom-color:var(--navy);background:var(--sky)}
+.mt:focus-visible{outline:2px solid var(--blue);outline-offset:-4px}
+.mpanel{display:none}
+.mpanel.on{display:block}
+.mpanel>section{padding:72px 0}
+.mpanel>section:first-child{padding-top:48px}
+/* 紹介するタブの目次 */
+.ptoc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 48px}
+.ptoc a{display:block;border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--navy);font-weight:700;font-size:15px;background:#fff}
+.ptoc a small{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:2px}
+.ptoc a:hover{border-color:var(--navy)}
+/* アドバンスド1to1・レベル2 */
+.qa{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.qa>li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:24px 0;border-bottom:1px solid var(--line)}
+.qn{font-family:var(--disp);font-weight:700;font-size:22px;color:var(--orange);line-height:1.4}
+.qa h3{font-size:17px;line-height:1.7;margin:0 0 8px}
+.qa p{margin:0;line-height:1.95}
+.say{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.say li{background:var(--paper);border-left:3px solid var(--orange);padding:10px 14px;font-family:var(--serif);font-size:16px;color:var(--navy)}
+.dots{margin:0;padding-left:1.2em;line-height:1.95}
+.pending{color:var(--muted);font-size:14px}
+p.pending::before,li.pending::marker{content:''}
+p.pending::before{content:'準備中';display:inline-block;font-size:11px;font-weight:700;color:#fff;background:#9aa6ad;border-radius:99px;padding:1px 10px;margin-right:8px;vertical-align:1px}
+.phrase{margin:40px 0 0;border:2px solid var(--navy);border-radius:12px;padding:20px 24px;background:#fff}
+.phrase-h{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--orange);letter-spacing:.06em}
+.phrase-m{margin:0;font-family:var(--serif);font-size:17px;line-height:2;color:var(--navy)}
+.top10{margin:40px 0 0;background:var(--paper);border-radius:12px;padding:22px 24px}
+.top10 h3{margin:0 0 6px;font-size:17px}
+.top10 p{margin:0 0 6px;font-size:14px}
+.deep-note{margin:24px 0 0;font-size:13px;color:var(--muted)}
+@media(max-width:980px){.mt{padding:0 14px;font-size:13px}.mtabs-in{justify-content:flex-start}}
+@media(max-width:760px){.mtabs-in{padding:0 12px}.mt{min-height:48px;padding:0 12px}.mpanel>section{padding:56px 0}.mpanel>section:first-child{padding-top:36px}.ptoc{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:36px}.qa>li{grid-template-columns:40px minmax(0,1fr);gap:10px;padding:20px 0}.qn{font-size:18px}.qa h3{font-size:15px}.say li{font-size:15px}.phrase,.top10{padding:16px}}
+
+.top .nav{display:none}  /* ナビはタブバーに集約（2026-12-04） */

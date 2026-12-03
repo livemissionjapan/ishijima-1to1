@@ -11,6 +11,12 @@ sheets = open(os.path.join(R, 'tools', 'shikin_sheets.html'), encoding='utf-8').
 story2 = src[src.index('<!-- STORY 2 -->'):src.index('<footer>')]
 tail = src[src.index('<footer>'):]
 out = head + body + '\n' + sheets + story2.replace('class="tint"', '') + tail
+import sys; sys.path.insert(0, os.path.join(R, 'tools'))
+from tabify import tabify  # 6つのタブに組み替え（2026-12-04）
+out = tabify(out, open(os.path.join(R, 'tools', 'shikin_deep.html'), encoding='utf-8').read())
+TABJS = open(os.path.join(R, 'tools', 'tabs.js'), encoding='utf-8').read()
+assert out.count('</body>') == 1
+out = out.replace('</body>', '<script>\n' + TABJS + '</script>\n</body>')
 GA = open(os.path.join(R, 'tools', 'ga_snippet.html'), encoding='utf-8').read()  # アクセス解析
 assert out.count('</body>') == 1
 out = out.replace('</body>', GA)

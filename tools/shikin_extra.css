@@ -286,3 +286,11 @@ details.more>summary small{display:block;font-size:13px;color:var(--muted);margi
 details.more .signal{margin-top:0;padding:8px 22px 24px}
 #quick .narrow{display:block}
 @media(max-width:760px){.q3,.near-l{grid-template-columns:1fr}.near,.promise{padding:20px 18px}.price{padding:16px 18px}.price-row{flex-direction:column;align-items:flex-start;gap:4px}details.more .signal{padding:8px 12px 18px}}
+
+/* 金のガチョウの必須条件 */
+.must{border:2px solid var(--orange);background:#fff7f2;border-radius:12px;padding:20px 24px;margin:0 0 36px;text-align:center}
+.must-h{display:inline-block;background:var(--orange);color:#fff;font-size:13px;font-weight:700;letter-spacing:.1em;padding:4px 14px;border-radius:99px;margin:0 0 10px}
+.must-m{font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);color:var(--navy);margin:0 0 8px;line-height:1.6}
+.must-m b{color:var(--orange);border-bottom:3px solid var(--orange)}
+.must-s{font-size:14px;color:var(--ink);line-height:1.9;margin:0;text-align:left;max-width:680px;margin-inline:auto}
+@media(max-width:560px){.must{padding:16px}}

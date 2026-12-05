@@ -3,18 +3,18 @@
 import re
 
 TABS = [  # (パネルid, タブ名, 入れるセクション)
-    ('refer',    '紹介する',          ['goose', 'help', 'referral', 'not']),
+    ('refer',    '紹介する',          ['help', 'goose', 'referral', 'not']),  # 2026-12-05 卵とガチョウを入れ替え
     ('profile',  '1to1＋GAINS',       ['sheets']),
-    ('why',      'なぜ？',            ['origin', 'story2', 'values']),
-    ('service',  'サービス',          ['cash', 'what', 'case']),
+    ('why',      'なぜ？',            ['origin']),  # マイストーリー・大切にしていることは 2026-12-05 に削除
+    ('service',  'サービス',          ['cash', 'what', 'case', 'academy']),
     ('advanced', 'アドバンスド1to1',  ['adv1to1']),
-    ('level2',   '1to1のレベル2',     ['lv2']),
+    ('level2',   '1to1レベル2',       ['lv2']),
     ('mandala',  'マンダラチャート',  ['mandala']),
 ]
 
-DEEP = ('values', 'adv1to1', 'lv2', 'mandala')  # tools/shikin_deep.html から入れるセクション
+DEEP = ('adv1to1', 'lv2', 'mandala')  # tools/shikin_deep.html から入れるセクション
 
-REFER_TOC = '''<nav class="ptoc rv" aria-label="紹介するの目次"><a href="#goose">金のガチョウ<small>紹介元になる方</small></a><a href="#help">金の卵<small>紹介したい社長</small></a><a href="#referral">お繋ぎ文<small>そのまま送れます</small></a><a href="#not">望ましくない紹介<small>先にご確認を</small></a></nav>'''
+REFER_TOC = '''<nav class="ptoc rv" aria-label="紹介するの目次"><a href="#help">金の卵<small>紹介したい社長</small></a><a href="#goose">金のガチョウ<small>紹介元になる方</small></a><a href="#referral">お繋ぎ文<small>そのまま送れます</small></a><a href="#not">望ましくない紹介<small>先にご確認を</small></a></nav>'''
 
 def tabify(out, deep):
     blocks = {}
@@ -51,14 +51,15 @@ def tabify(out, deep):
             inner = inner.replace('<div class="wrap">', '<div class="wrap">' + REFER_TOC, 1)
         panels.append('<div class="mpanel%s" id="%s" role="tabpanel" aria-labelledby="mt-%s">\n%s\n</div>'
                       % (' on' if i == 0 else '', pid, pid, inner))
-    tabs_html = ('\n<!-- MAIN TABS -->\n<div id="tabs-anchor" aria-hidden="true"></div><div class="mtabs" id="tabs"><div class="mtabs-in" role="tablist" aria-label="ページの切り替え">%s</div></div>\n%s\n'
-                 % (bar, '\n'.join(panels)))
-    q = out.index('<section id="quick"')
-    qe = out.index('</section>', q) + len('</section>')
-    out = out[:qe] + tabs_html + out[qe:]
+    # メニューは一番上（ヘッダーの直下）。中身はヒーローと数字の下（2026-12-05 石島指定）
+    menu = '\n<!-- MAIN TABS -->\n<div class="mtabs" id="tabs"><div class="mtabs-in" role="tablist" aria-label="ページの切り替え">%s</div></div>\n' % bar
+    h = out.index('</header>') + len('</header>')
+    out = out[:h] + menu + out[h:]
+    assert out.count('<!-- PANELS -->') == 1
+    out = out.replace('<!-- PANELS -->', '<div id="tabs-anchor" aria-hidden="true"></div>\n' + '\n'.join(panels))
 
     # ヘッダーのナビをタブへ
     out = re.sub(r'<nav class="nav" aria-label="ページ内ナビゲーション">.*?</nav>',
-                 '<nav class="nav" aria-label="ページ内ナビゲーション"><a href="#quick">30秒で</a>' +
+                 '<nav class="nav" aria-label="ページ内ナビゲーション">' +
                  ''.join('<a href="#%s">%s</a>' % (pid, name) for pid, name, _ in TABS) + '</nav>', out, count=1, flags=re.S)
     return out

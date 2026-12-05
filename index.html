@@ -1047,6 +1047,27 @@ p.pending::before{content:'準備中';display:inline-block;font-size:11px;font-w
 .mc.core small{display:block;font-size:11px;font-weight:700;color:#9a7b00;margin-bottom:4px;letter-spacing:.08em}
 .mc.pending-cell{color:#9aa6ad;font-size:12px;background:var(--paper)}
 @media(max-width:560px){.mc{font-size:12px}.mc.core{font-size:13px}}
+/* 2026-12-05 石島FB：金の卵の話し方・数字アカデミー・マンダラの印 */
+.talk{margin:40px 0 28px;padding:28px 30px;border:2px solid var(--navy);border-radius:14px;background:#fff}
+.talk .en{margin:0 0 4px}
+.talk h3{font-family:var(--serif);font-size:clamp(20px,2.2vw,26px);font-weight:500;color:var(--navy);margin:0 0 18px}
+.talk-l{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.talk-l li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}
+.talk-l li>span{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.talk-l li.hot>span{background:var(--cash-red)}
+.talk-l b{display:block;color:var(--navy);margin:4px 0 4px}
+.talk-l p{margin:0;font-size:15px;line-height:1.8}
+.talk-l .say1{background:var(--paper);border-radius:10px;padding:10px 14px;color:var(--ink)}
+.talk-l li.hot .say1{background:#fff3ee}
+.talk .note{margin:16px 0 0}
+.acad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px;align-items:start;margin:0 0 28px}
+.acad figure{margin:0}
+.acad img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 14px 34px #3a2a1418}
+.acad figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:center}
+.mc.pick{border:2px solid var(--cash-red)}
+.mandala-note{max-width:560px;margin:14px auto 0;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
+.pick-dot{flex:0 0 auto;width:14px;height:14px;border:2px solid var(--cash-red);border-radius:4px;margin-top:3px}
+@media(max-width:760px){.talk{padding:20px 16px}.acad{grid-template-columns:1fr}.acad-q{max-width:300px;margin:0 auto}}
 </style>
 </head>
 <body>
@@ -1055,10 +1076,13 @@ p.pending::before{content:'準備中';display:inline-block;font-size:11px;font-w
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#"><img class="brand-logo" src="img/lmj-logo.png" width="421" height="93" alt="LMJ"><b>石島 亮太</b><small>飲食店専門の経理代行</small></a>
-    <nav class="nav" aria-label="ページ内ナビゲーション"><a href="#quick">30秒で</a><a href="#refer">紹介する</a><a href="#profile">1to1＋GAINS</a><a href="#why">なぜ？</a><a href="#service">サービス</a><a href="#advanced">アドバンスド1to1</a><a href="#level2">1to1のレベル2</a><a href="#mandala">マンダラチャート</a></nav>
+    <nav class="nav" aria-label="ページ内ナビゲーション"><a href="#refer">紹介する</a><a href="#profile">1to1＋GAINS</a><a href="#why">なぜ？</a><a href="#service">サービス</a><a href="#advanced">アドバンスド1to1</a><a href="#level2">1to1レベル2</a><a href="#mandala">マンダラチャート</a></nav>
     <a class="top-cta" href="#referral">お繋ぎ文をコピー</a>
   </div>
 </header>
+<!-- MAIN TABS -->
+<div class="mtabs" id="tabs"><div class="mtabs-in" role="tablist" aria-label="ページの切り替え"><a class="mt" role="tab" href="#refer" id="mt-refer" aria-controls="refer" aria-selected="true">紹介する</a><a class="mt" role="tab" href="#profile" id="mt-profile" aria-controls="profile" aria-selected="false">1to1＋GAINS</a><a class="mt" role="tab" href="#why" id="mt-why" aria-controls="why" aria-selected="false">なぜ？</a><a class="mt" role="tab" href="#service" id="mt-service" aria-controls="service" aria-selected="false">サービス</a><a class="mt" role="tab" href="#advanced" id="mt-advanced" aria-controls="advanced" aria-selected="false">アドバンスド1to1</a><a class="mt" role="tab" href="#level2" id="mt-level2" aria-controls="level2" aria-selected="false">1to1レベル2</a><a class="mt" role="tab" href="#mandala" id="mt-mandala" aria-controls="mandala" aria-selected="false">マンダラチャート</a></div></div>
+
 
 <aside class="making-banner">
   <div class="wrap">
@@ -1098,55 +1122,10 @@ p.pending::before{content:'準備中';display:inline-block;font-size:11px;font-w
   </div>
 </div>
 
-<!-- QUICK -->
-<section id="quick">
-  <div class="narrow">
-    <div class="sec-head rv"><p class="en">In 30 Seconds</p><h2>30秒でわかる、ご紹介のしかた</h2><p>覚えていただくのは、この3つだけです。</p></div>
-    <ol class="q3 rv">
-      <li><span>1</span><b>思い浮かべる</b>飲食店の社長さん。1店舗からOKです。行きつけのお店の大将でも大丈夫です</li>
-      <li><span>2</span><b>1つだけ聞く</b><em>「最近、現金って増えてますか？」</em></li>
-      <li class="hot"><span>3</span><b>合図が出たら、送る</b><em>「忙しいのに、お金が残らないんだよね」</em>この一言が合図です。お繋ぎ文をそのまま送ってください</li>
-    </ol>
-    <div class="q-rest rv">
-      <p><b>説明も、説得も要りません。</b>そこから先は、石島の仕事です。合図が出なければ、何もしなくて大丈夫です。お相手との関係を、いちばん大切にしてください。</p>
-      <a class="btn btn-orange" href="#referral">お繋ぎ文をそのまま送る <span class="ar">→</span></a>
-    </div>
-    <div class="near rv">
-      <h3>こんな方、身近にいませんか</h3>
-      <ul class="near-l">
-        <li><b>行きつけのお店</b>の大将・店長さん</li>
-        <li><b>同級生・親戚・ご近所</b>で、飲食店をしている方</li>
-        <li><b>ご自分のお客様</b>の中にいる、飲食店の社長</li>
-        <li><b>お客様に飲食店が多い方</b>（酒屋さん、おしぼりや厨房機器の営業さん、求人広告・店舗の不動産・保険の担当の方など）</li>
-      </ul>
-      <p class="note">お住まいの地域は問いません。やり取りは、全部オンラインでできます。</p>
-    </div>
-  </div>
-</section>
-<!-- MAIN TABS -->
-<div id="tabs-anchor" aria-hidden="true"></div><div class="mtabs" id="tabs"><div class="mtabs-in" role="tablist" aria-label="ページの切り替え"><a class="mt" role="tab" href="#refer" id="mt-refer" aria-controls="refer" aria-selected="true">紹介する</a><a class="mt" role="tab" href="#profile" id="mt-profile" aria-controls="profile" aria-selected="false">1to1＋GAINS</a><a class="mt" role="tab" href="#why" id="mt-why" aria-controls="why" aria-selected="false">なぜ？</a><a class="mt" role="tab" href="#service" id="mt-service" aria-controls="service" aria-selected="false">サービス</a><a class="mt" role="tab" href="#advanced" id="mt-advanced" aria-controls="advanced" aria-selected="false">アドバンスド1to1</a><a class="mt" role="tab" href="#level2" id="mt-level2" aria-controls="level2" aria-selected="false">1to1のレベル2</a><a class="mt" role="tab" href="#mandala" id="mt-mandala" aria-controls="mandala" aria-selected="false">マンダラチャート</a></div></div>
+<div id="tabs-anchor" aria-hidden="true"></div>
 <div class="mpanel on" id="refer" role="tabpanel" aria-labelledby="mt-refer">
-<!-- GOOSE -->
-<section id="goose">
-  <div class="wrap"><nav class="ptoc rv" aria-label="紹介するの目次"><a href="#goose">金のガチョウ<small>紹介元になる方</small></a><a href="#help">金の卵<small>紹介したい社長</small></a><a href="#referral">お繋ぎ文<small>そのまま送れます</small></a><a href="#not">望ましくない紹介<small>先にご確認を</small></a></nav>
-    <div class="sec-head rv"><img class="section-icon" src="img/icons/golden-goose.png" width="384" height="384" loading="lazy" alt="金の卵を生むガチョウ"><p class="en">Referral Sources</p><h2>金のガチョウ<span class="sub">一番ご紹介いただきたい方</span></h2><p>毎月のように飲食店の社長と会っていて、お店のお金の話を、社長から一番先に聞く方たちです。</p></div>
-    <div class="must rv"><p class="must-h">条件はひとつだけ</p><p class="must-m">お客様の中心が、<b>飲食店</b>であること</p><p class="must-s">同じ看板屋さん・コンサルタントでも、お客様の多くが飲食店でなければ、話が前に進みにくいです。業種よりも、<b>「メインのお客様が飲食店かどうか」</b>で選んでいただけるとうれしいです。</p></div>
-    <div class="goose2">
-      <figure class="rv"><img loading="lazy" src="img/shikin/s26.jpg" alt="飲食店の販促をする人と、野菜を持った食材卸の営業さん"></figure>
-      <div>
-        <div class="goose-c rv"><span class="gn">1</span><h3>飲食店の看板・チラシ・ホームページ・インスタを作っている方</h3><p class="note">販促の入口・お客様の中心が飲食店の方</p><p>お店の集客を一緒に考える中で、<b>「忙しいのに、お金が残らない」</b>という本音を聞いている方です。</p></div>
-        <div class="goose-c rv d1"><span class="gn">2</span><h3>飲食店に卸している、食材卸の営業さん</h3><p class="note">毎週お店に顔を出す人・卸先の中心が飲食店の方</p><p>複数店舗の社長と、<b>日常的に会って</b>いる方です。地域は問いません。<b>茨城・栃木・群馬</b>の飲食店に卸している方だと、特にうれしいです。</p></div>
-        <div class="goose-c rv d2"><span class="gn">3</span><h3>飲食店の経営コンサルタント</h3><p class="note">数字の相談を受ける人・飲食店専門の方</p><p>売上や集客の相談を受ける中で、<b>「お金の見通しが立たない」</b>という声にいちばん近くで触れている方です。</p></div>
-      </div>
-    </div>
-    <div class="mutual rv">
-      <figure><img loading="lazy" src="img/shikin/s28.jpg" alt="社長と販促の人、食材卸の営業さんが握手する"></figure>
-      <div><h3>ご紹介くださった方にも、いいことがあります</h3><p>お店のお金が増えれば、<b>チラシにも、食材にも、ちゃんとお金を使える</b>ようになります。次のお店が出れば、ご紹介くださった方のお仕事も増えます。</p></div>
-    </div>
-  </div>
-</section>
 <!-- EGG -->
-<section id="help" class="tint">
+<section id="help">
   <div class="narrow">
     <div class="sec-head rv"><p class="en">Who I Help</p><h2>金の卵<span class="sub">直接お会いしたい方</span></h2></div>
     <div class="egg rv">
@@ -1159,8 +1138,19 @@ p.pending::before{content:'準備中';display:inline-block;font-size:11px;font-w
       <div class="dream"><p class="dream-h">いちばん力になれるのは</p><p class="dream-m">地方で<b>4〜5店舗</b>を出している<b>ラーメン屋さん</b></p><p class="dream-s">社長と近い距離でお話しできる規模です。30〜50代の男性経営者・創業10年以下・<b>北関東（茨城・栃木・群馬）</b>なら、なおうれしいです。</p></div>
       <div class="warn"><b>お繋ぎいただきたいのは、社長ご本人です。</b><br>奥様やご担当者だけとお会いしても、決めるのは社長なので前に進みません。</div>
     </div>
+    <div class="talk rv">
+      <p class="en">How to Talk</p>
+      <h3>社長に会ったら、こう話してみてください</h3>
+      <ol class="talk-l">
+        <li><span>1</span><div><b>聞く</b><p class="say1">「社長くらいになると、やっぱり資金繰り表って作っていますか？」</p></div></li>
+        <li><span>2</span><div><b>合図を待つ</b><p>「作ってないよ」「資金繰り表って何？」「通帳は残高しか見てない」と返ってきたら、紹介のチャンスです</p></div></li>
+        <li><span>3</span><div><b>ひと言そえる</b><p class="say1">「最近、つぶれる飲食店が多いですよね。共通点は、資金繰り表を作っていないことなんだそうです。予定納税がいつ来るか分からないまま、現金がなくなってしまうんです」</p></div></li>
+        <li class="hot"><span>4</span><div><b>繋いでいいか聞く</b><p class="say1">「ラーメン店のエリアマネージャーをしていた、石島さんという方がいます。今は独立して、資金繰り表の作り方を無料で相談に乗ってくれます。よければお繋ぎしますが、いかがですか？」</p></div></li>
+      </ol>
+      <p class="note">合図が出なければ、何もしなくて大丈夫です。お相手との関係を、いちばん大切にしてください。</p>
+    </div>
     <details class="more rv">
-    <summary><span class="more-tag">任意</span><span class="more-t">社長ともう少し話せる方へ：会話の流れと、断られたときの返し方</span><small>読まなくても、ご紹介はできます。上の「30秒」だけで十分です</small></summary>
+    <summary><span class="more-tag">任意</span><span class="more-t">社長ともう少し話せる方へ：会話の流れと、断られたときの返し方</span><small>読まなくても、ご紹介はできます。上の4つだけで十分です</small></summary>
     <div class="signal">
       <p class="en">Talk Flow</p>
       <h3>社長に会ったら、この流れで話してみてください</h3>
@@ -1312,6 +1302,25 @@ p.pending::before{content:'準備中';display:inline-block;font-size:11px;font-w
     </details>
   </div>
 </section>
+<!-- GOOSE -->
+<section id="goose" class="tint">
+  <div class="wrap"><nav class="ptoc rv" aria-label="紹介するの目次"><a href="#help">金の卵<small>紹介したい社長</small></a><a href="#goose">金のガチョウ<small>紹介元になる方</small></a><a href="#referral">お繋ぎ文<small>そのまま送れます</small></a><a href="#not">望ましくない紹介<small>先にご確認を</small></a></nav>
+    <div class="sec-head rv"><img class="section-icon" src="img/icons/golden-goose.png" width="384" height="384" loading="lazy" alt="金の卵を生むガチョウ"><p class="en">Referral Sources</p><h2>金のガチョウ<span class="sub">一番ご紹介いただきたい方</span></h2><p>毎月のように飲食店の社長と会っていて、お店のお金の話を、社長から一番先に聞く方たちです。</p></div>
+    <div class="must rv"><p class="must-h">ここだけ確認してください</p><p class="must-m">ふだんのお客様の<b>ほとんどが、飲食店</b>の方</p><p class="must-s">看板屋さん・コンサルタント・卸の営業さんなど、お仕事は問いません。<b>毎日やり取りしているお客様が、ほとんど飲食店かどうか</b>で選んでください。飲食店のお客様が一部だけの方だと、社長に会う機会が少なく、話が前に進みにくいためです。</p></div>
+    <div class="goose2">
+      <figure class="rv"><img loading="lazy" src="img/shikin/s26.jpg" alt="飲食店の販促をする人と、野菜を持った食材卸の営業さん"></figure>
+      <div>
+        <div class="goose-c rv"><span class="gn">1</span><h3>飲食店の看板・チラシ・ホームページ・インスタを作っている方</h3><p class="note">販促の入口・お客様の中心が飲食店の方</p><p>お店の集客を一緒に考える中で、<b>「忙しいのに、お金が残らない」</b>という本音を聞いている方です。</p></div>
+        <div class="goose-c rv d1"><span class="gn">2</span><h3>飲食店に卸している、食材卸の営業さん</h3><p class="note">毎週お店に顔を出す人・卸先の中心が飲食店の方</p><p>複数店舗の社長と、<b>日常的に会って</b>いる方です。地域は問いません。<b>茨城・栃木・群馬</b>の飲食店に卸している方だと、特にうれしいです。</p></div>
+        <div class="goose-c rv d2"><span class="gn">3</span><h3>飲食店の経営コンサルタント</h3><p class="note">数字の相談を受ける人・飲食店専門の方</p><p>売上や集客の相談を受ける中で、<b>「お金の見通しが立たない」</b>という声にいちばん近くで触れている方です。</p></div>
+      </div>
+    </div>
+    <div class="mutual rv">
+      <figure><img loading="lazy" src="img/shikin/s28.jpg" alt="社長と販促の人、食材卸の営業さんが握手する"></figure>
+      <div><h3>ご紹介くださった方にも、いいことがあります</h3><p>お店のお金が増えれば、<b>チラシにも、食材にも、ちゃんとお金を使える</b>ようになります。次のお店が出れば、ご紹介くださった方のお仕事も増えます。</p></div>
+    </div>
+  </div>
+</section>
 <!-- REFERRAL COPY -->
 <section id="referral">
   <div class="narrow">
@@ -1340,21 +1349,13 @@ p.pending::before{content:'準備中';display:inline-block;font-size:11px;font-w
 
 いつもお世話になっております。
 
-先日、お店はずっと忙しいとお聞きしました。
-忙しいわりに、お金が増えている実感がないと、この先が不安になりますよね。
-
+先日お話しした、お店のお金のことです。
 私の知り合いに、石島さんという飲食店専門の経理代行の方がいます。
-もともとラーメン屋さんのエリアマネージャーで、採用やFL、店長の教育まで相談できる方です。
-お店のお金の出入りを聞き取って、1年先までの資金繰り表を作ってくれます。作成の相談は無料です。
-毎月いつ、いくら入って、いくら残るのか。借入の返済や税金も先に入れてくれるので、出店や融資を決める前に、答えが見えるそうです。
+もともとラーメン店のエリアマネージャーをしていた方で、資金繰り表の作り方を無料で相談に乗ってくれます。
 
-7店舗だった会社が、この表を使いながら13店舗まで増えた例もあると聞きました。
+予定納税や次の消費税が、いつ、いくらなのか。先に分かるだけでも、ずいぶん安心だと思います。
 
-「この先、お金が増えるのか減るのか知りたいな」と思われたら、石島さんのLINEに「資金繰り」と送ってみてください。
-無料で相談に乗ってもらえて、資金繰り表のフォーマットもいただけます。
-https://lin.ee/rr5h8CF
-
-私からおつなぎすることもできますので、ひと声ください。</pre></div>
+よければ、私からおつなぎしますね。</pre></div>
     </div>
     <div class="panel" id="p-design" role="tabpanel" aria-labelledby="tab-design">
       <p class="target"><b>ターゲット</b>：飲食店の看板・チラシ・ホームページ・インスタを作っている方（＝<b>金のガチョウ</b>）。<b>お客様の中心が飲食店の方</b>に限ります</p>
@@ -1364,16 +1365,11 @@ https://lin.ee/rr5h8CF
 
 いつもお世話になっております。
 
-○○さんは、飲食店の看板やチラシ、ホームページを作っておられますよね。
-お客様の社長から、お店のお金の話を聞くことはありませんか。
-
+○○さんのお客様には、飲食店の社長が多いですよね。
 私の知り合いに、石島さんという飲食店専門の経理代行の方がいます。
-飲食店の社長に1年先までの資金繰り表を作って、現金が増えていく見通しを見せる仕事をされています。作成の相談は無料だそうです。
+もともとラーメン店のエリアマネージャーで、資金繰り表の作り方を無料で相談に乗ってくれる方です。
 
-お店のお金が増えれば、販促にもちゃんとお金を使えるようになります。
-次のお店が出れば、○○さんのお仕事も増えます。
-
-一度、石島さんとお話ししてみませんか。
+お店に現金が残るようになれば、販促にもお金を回せるようになります。
 ご興味があれば、おつなぎします。</pre></div>
     </div>
     <div class="panel" id="p-food" role="tabpanel" aria-labelledby="tab-food">
@@ -1385,16 +1381,10 @@ https://lin.ee/rr5h8CF
 いつもお世話になっております。
 
 ○○さんは、毎週のように飲食店の社長と会っておられますよね。
-「忙しいのに、お金が残らない」というお話を聞くことはありませんか。
-
 私の知り合いに、石島さんという飲食店専門の経理代行の方がいます。
-茨城県の筑西市が拠点で、飲食店の社長に1年先までの資金繰り表を作っています。
-現金がいつ、いくらになるかが見えるので、出店や融資の判断が早くなるそうです。作成の相談は無料です。
+もともとラーメン店のエリアマネージャーで、資金繰り表の作り方を無料で相談に乗ってくれる方です。
 
-お店のお金が増えれば、食材にもちゃんとお金を使えます。
-次のお店が出れば、○○さんの卸先も増えます。
-
-一度、石島さんとお話ししてみませんか。
+お店に現金が残るようになれば、食材にもちゃんとお金を使えます。
 ご興味があれば、おつなぎします。</pre></div>
     </div>
     <div class="panel" id="p-bni" role="tabpanel" aria-labelledby="tab-bni">
@@ -1406,22 +1396,19 @@ https://lin.ee/rr5h8CF
 お疲れ様です！
 
 ○○さん
-横浜セントラルリージョン Trustチャプターで、飲食店専門の経理代行をされている石島亮太さんをご紹介します！
-もともとラーメン店のエリアマネージャーで、採用やFL、店長の教育まで相談できる方です。
-飲食店の社長に1年先までの資金繰り表を作って、現金が増えていく未来を見せる仕事をされています。
-7店舗から13店舗に増えた会社も、毎月この表を見ながら出店や融資を決めてきたそうです✨
+横浜セントラルリージョンTrustチャプターで、飲食店専門の経理代行をされている石島亮太さんをご紹介します！
+もともとラーメン店のエリアマネージャーで、資金繰り表の作り方を無料で相談に乗ってくれる方です。
+FLのコントロールや、店長さんへの数字の教育も得意です✨
 石島さんの1to1シートはこちらです！
 https://livemissionjapan.github.io/ishijima-1to1/
 
 石島さん
-△△リージョン △△チャプターで、△△をされている○○さんをご紹介します！
-★ここに、○○さんのお仕事と実績を1〜2文
+△△リージョン△△チャプターで、△△をされている○○さんをご紹介します！
+★ここに、○○さんのお仕事を1〜2文
 
 ★ここに、お二人をつなぎたいと思った理由を1文
-（例：○○さんから「忙しいのに、お金が残らない」とお聞きして、石島さんの顔が浮かびました！）
 
-ぜひ一度お話してみてください🤝
-それでは、1to1の日程調整から進めていただければと思いますので、どうぞよろしくお願いいたします。</pre></div>
+ぜひ一度お話してみてください🤝</pre></div>
     </div>
   </div>
 </section>
@@ -1432,7 +1419,7 @@ https://livemissionjapan.github.io/ishijima-1to1/
       <div class="rv">
         <div class="sec-head"><img class="section-icon" src="img/icons/magnifier.png" width="384" height="384" loading="lazy" alt="紹介先との相性を確認する虫眼鏡"><p class="en">Please Don't Worry</p><h2>望ましくないリファーラル</h2></div>
         <div class="card"><p class="note">お気遣いは不要です。以下は繋いでいただかなくて大丈夫です。</p>
-          <ul class="clean"><li>単発の記帳だけを、とにかく安く頼みたい先（継続にならず、お互いに不幸になります）</li><li>奥様やご担当者だけとの面談（決めるのは社長なので、前に進みません）</li><li>「お金に困っていそう」という段階（社長が困りごとを口にしていない）</li><li>「同業なので協業できそう」という繋ぎ（見積もりが発生しません）</li><li>メインのお客様が飲食店ではない方（飲食店以外向けのSNS運用代行など。話が前に進みにくいためです）</li><li>趣味だけのつながり（AI好き・車好きなど。お仕事につながるなら大歓迎です）</li><li>経費削減コンサル／オンライン秘書などの隣接業種</li><li><b>建設・建築業の会社</b>（経理代行はお引き受けしていません）</li></ul>
+          <ul class="clean"><li>単発の記帳だけを、とにかく安く頼みたい先（継続にならず、お互いに不幸になります）</li><li>奥様やご担当者だけとの面談（決めるのは社長なので、前に進みません）</li><li>「お金に困っていそう」という段階（社長が困りごとを口にしていない）</li><li>「同業なので協業できそう」という繋ぎ（見積もりが発生しません）</li><li>メインのお客様が飲食店ではない方（飲食店以外向けのSNS運用代行など。話が前に進みにくいためです）</li><li>趣味だけのつながり（AI好き・車好きなど。お仕事につながるなら大歓迎です）</li><li>経費削減コンサル／オンライン秘書などの隣接業種</li><li><b>建設・建築業、医療関係の会社</b>（経理代行はお引き受けしていません）</li></ul>
           <p><b>迷ったら、石島に一声ください。</b>出すかどうかは、一緒に考えます。</p></div>
       </div>
     </div>
@@ -1467,7 +1454,7 @@ https://livemissionjapan.github.io/ishijima-1to1/
       <table class="prof">
         <tr><th scope="row">配偶者</th><td>あり。妻は、飲食店専門のデザイン会社のチーフデザイナーです。</td></tr>
         <tr><th scope="row">その他の家族</th><td>長男（11歳・小5）・長女（8歳・小3）</td></tr>
-        <tr><th scope="row">ペット</th><td>金魚</td></tr>
+        <tr><th scope="row">ペット</th><td>金魚（本当は、柴犬を飼いたいです）</td></tr>
         <tr><th scope="row">趣味</th><td><b>AI</b>：一番楽しい趣味です。子どもと一緒にゲームを作るなど、<b>子どもとのコミュニケーションの道具</b>にもなっています<br><br><b>ゲーム</b>：高校生のころは、新作の発売日になると3時間目から登校していました。今はドラゴンクエストのリメイク版を、長男と一緒に遊んでいます。龍が如くも好きです<br><br><b>車</b>：イニシャルD世代で、スポーツカーが好きです。次はミニクーパーを狙っています</td></tr>
         <tr><th scope="row">その他の関心事</th><td><p class="pending">準備中です</p></td></tr>
         <tr><th scope="row">出身地</th><td>滋賀県高島市<br><br>高島市は、福井県の手前の雪国です。<br>百貨店の「高島屋」の名前は、この高島市に由来しています。<br><br>今の筑西市は、雪がほとんど降りません。<br>今年のお正月に子どもたちを連れて帰ったら、大の字で雪にダイブして大喜び。<br>こういうところの出身でよかったなと思いました。</td></tr>
@@ -1526,60 +1513,15 @@ https://livemissionjapan.github.io/ishijima-1to1/
     </div>
   </div>
 </section>
-<!-- STORY 2 -->
-<section id="story2" >
-  <div class="narrow">
-    <div class="sec-head rv"><p class="en">My Story</p><h2>人を大切にすると決めた理由</h2></div>
-    <div class="rv story2-body">
-    <p>一度、会社を急に大きくしようとして人を傷つけたことがあります。お金の失敗は取り返せても、人の心は元に戻りません。だから社員さんにも「この会社で働けてよかった」と思ってもらえる会社をつくると決めています。</p>
-    </div>
-  </div>
-</section>
-<!-- VALUES（公式の略歴シートに項目が無いので「なぜ？」へ） -->
-<section id="values">
-  <div class="narrow">
-    <div class="sec-head rv"><p class="en">Values</p><h2>大切にしていること</h2></div>
-    <dl class="vals rv">
-      <dt>人生の目標</dt><dd><b>「誰かの支えになり、『出会えてよかった』と思われる人になる。」</b></dd>
-      <dt>大切にしている言葉</dt><dd><b>「共に学び、共に成長し、共に克つ」</b><br>成長していきたい会社さんやスタッフさんと、一緒に仕事をしたい。私自身が、この言葉を体現する人でありたいと思っています。</dd>
-    </dl>
-  </div>
-</section>
 </div>
 <div class="mpanel" id="service" role="tabpanel" aria-labelledby="mt-service">
 <!-- CASH -->
 <section id="cash">
   <div class="wrap">
-    <div class="sec-head rv"><p class="en">Why Cash Flow</p><h2>会社は、赤字では倒産しません。<br>現金がなくなると、倒産します。</h2><p>黒字でも、現金がなくなれば倒産します。だから、うちの会社が一番大事にしているのが資金繰り表です。</p></div>
-
-    <div class="quiz rv">
-      <p class="quiz-q">閉店した飲食店のうち、開業から1年もたずに閉めたお店は？</p>
-      <p class="quiz-a"><b>30<small>%</small></b><span>閉店したお店の3割は、1年ももちませんでした</span></p>
-      <p class="note">出典：シンクロ・フード（飲食店ドットコム）「開店1年未満で閉店しやすい業態は？」2026年1月。2016〜2025年の造作譲渡情報4,596件。ラーメン30.0%・カフェ30.7%</p>
-    </div>
-
-    <h3 class="rv">黒字なのに、現金が減っていく</h3>
-    <p class="rv">たとえば、利益が毎月30万円出ているお店。でも、お店を出すときに借りたお金を、毎月40万円ずつ返しています。借金の返済は経費にならないので、帳簿の上では30万円の黒字のままです。</p>
-    <div class="ledger rv">
-      <div class="lg-col">
-        <figure><img loading="lazy" src="img/shikin/s08.jpg" alt="帳簿を見て笑顔の店主"></figure>
-        <p class="lg-h">帳簿の上</p>
-        <div class="lg-row plus"><span>利益</span><b>＋30万円</b></div>
-        <div class="lg-row muted"><span>借入の返済</span><b>経費にならない</b></div>
-        <div class="lg-total plus"><span>毎月</span><b>黒字 30万円</b></div>
-      </div>
-      <div class="lg-col">
-        <figure><img loading="lazy" src="img/shikin/s09.jpg" alt="空の財布を見て困る店主"></figure>
-        <p class="lg-h">手元の現金</p>
-        <div class="lg-row plus"><span>入ってくる</span><b>＋30万円</b></div>
-        <div class="lg-row minus"><span>出ていく（返済）</span><b>−40万円</b></div>
-        <div class="lg-total minus"><span>毎月</span><b>現金 −10万円</b></div>
-      </div>
-    </div>
-    <p class="rv">帳簿は黒字。でも、現金は毎月10万円ずつ減っていく。このまま続けると、ある日、支払いができなくなります。<b>これが、黒字倒産です。</b></p>
+    <div class="sec-head rv"><p class="en">Why Cash Flow</p><h2>黒字でも、現金がなくなると<br>お店は続けられません</h2></div>
     <div class="answer rv">
       <figure><img loading="lazy" src="img/shikin/s17.jpg" alt="1年先までの資金繰り表を店主とスタッフと一緒に見る"></figure>
-      <div><p class="en">So</p><h3>だから、資金繰り表。</h3><p>現金が、いつ、いくらに増えるのか。<b>未来を確認できる表</b>です。飲食店の社長に、現金が増えていく未来を見せる。それが、うちの会社の仕事です。</p></div>
+      <div><p class="en">So</p><h3>だから、資金繰り表。</h3><p>借入の返済や税金の支払いで、帳簿が黒字でも、手元の現金は減っていきます。現金が、いつ、いくらになるのか。<b>1年先まで見える表</b>をつくります。</p></div>
     </div>
   </div>
 </section>
@@ -1587,18 +1529,12 @@ https://livemissionjapan.github.io/ishijima-1to1/
 <section id="what">
   <div class="wrap">
     <div class="sec-head rv"><p class="en">What</p><h2>資金繰り表を、1年分つくります</h2><p>決算をお願いしている税理士の先生は、そのままで大丈夫です。</p></div>
-    <div class="free rv"><p class="free-tag">まずはここから</p><p class="free-m">資金繰り表の<b>作成のご相談は、無料</b>です</p><p class="free-s">お店のお金の出入りをお聞きして、今どんな状態か、表にすると何が見えるかをお話しします。<br>ご相談いただいた方には、<b>弊社で使っている資金繰り表のフォーマットをプレゼント</b>します。</p>
-      <div class="line-cta"><img src="img/shikin/line-qr.png" width="140" height="140" alt="石島のLINEのQRコード"><div><p class="line-h">LINEで<b>「資金繰り」</b>と送るだけ</p><p class="line-s">そのまま無料相談の流れにご案内します。</p><a class="line-btn" href="https://lin.ee/rr5h8CF" target="_blank" rel="noopener">LINEで無料相談する</a></div></div></div>
+    <div class="free rv"><p class="free-tag">料金</p><p class="free-m">資金繰り表の<b>ご相談は、無料</b>です</p><p class="free-s">作成代行は、<b>55,000円</b>（税込）いただいております。<br>作るかどうかは、ご相談のあとに決めていただけます。</p></div>
     <ol class="steps rv">
       <li><span>1</span><b>聞き取る</b>ミーティングで、お店のお金の出入りをお聞きします</li>
       <li><span>2</span><b>つくる</b>1年分の資金繰り表をつくります。借りたお金の返済や、税金の支払いも先に入れておきます</li>
       <li><span>3</span><b>説明する</b>「この数字だから、いつ、何をすればいいか」まで、ちゃんとご説明します</li>
     </ol>
-    <div class="price rv">
-      <p class="price-h">料金</p>
-      <div class="price-row"><p class="price-l">ご相談<small>オンラインでお話しします。資金繰り表のフォーマットを差し上げます</small></p><p class="price-v"><b>無料</b></p></div>
-      <div class="price-row"><p class="price-l">資金繰り表 1年分の作成とご説明<small>作るかどうかは、ご相談のあとに決めていただけます</small></p><p class="price-v"><b>55,000</b>円<small>（税込）</small></p></div>
-    </div>
     <div class="promise rv">
       <p class="promise-h">ご紹介くださった方への、3つのお約束</p>
       <ol>
@@ -1607,7 +1543,7 @@ https://livemissionjapan.github.io/ishijima-1to1/
         <li><b>税理士の先生は、そのままで大丈夫です。</b>決算をお願いしている先生との関係は変わりません</li>
       </ol>
     </div>
-    <div class="strong rv"><p class="en">Strength</p><h3>経理のほかに、お店の経営も相談できます</h3><p>飲食店に特化していて、私自身にラーメン店のエリアマネージャーとして現場をマネジメントしてきた経験があります。だから、<b>採用</b>のこと、<b>FL（食材費と人件費）のコントロール</b>、<b>店長さんの教育</b>まで、そのままご相談いただけます。</p></div>
+    <div class="strong rv"><p class="en">Strength</p><h3>FLのコントロールと、店長さんへの数字の教育もできます</h3><p>私自身、ラーメン店のエリアマネージャーとして現場をマネジメントしてきました。だから、経理のほかに、<b>FL（食材費と人件費）のコントロール</b>と、<b>店長さんへの数字の教育</b>まで、そのままご相談いただけます。</p></div>
   </div>
 </section>
 <!-- CASE -->
@@ -1622,23 +1558,37 @@ https://livemissionjapan.github.io/ishijima-1to1/
     <div class="case-voice rv"><p class="voice">「経営の判断が、やりやすくなった」</p><p class="case-num">7<small>店舗</small>→ 13<small>店舗</small></p><p class="note">社長からいただいた言葉です。1店舗のお店でも、同じように1年分の表をつくります。</p></div>
   </div>
 </section>
+<!-- ACADEMY -->
+<section id="academy">
+  <div class="wrap">
+    <div class="sec-head rv"><p class="en">Academy</p><h2>飲食店の数字アカデミー<span class="sub">スタッフさんの数字教育</span></h2><p>お店のスタッフさんが、売上や原価など「お店の数字の意味」を学べるアプリです。買い切りで販売しています。</p></div>
+    <div class="acad rv">
+      <figure class="acad-q"><img loading="lazy" src="img/academy/question.jpg" width="560" height="860" alt="スマホで客単価の問題を解く画面"><figcaption>スタッフさんは、スマホで問題を解きます</figcaption></figure>
+      <figure class="acad-t"><img loading="lazy" src="img/academy/tencho.jpg" width="1100" height="746" alt="店長ページで、スタッフの学習の進み具合を見る画面"><figcaption>店長さんは、誰がどこまで進んだかを確認できます</figcaption></figure>
+    </div>
+    <div class="price rv">
+      <p class="price-h">料金</p>
+      <div class="price-row"><p class="price-l">1店舗の買い切り<small>スタッフ10名まで・期限なし。2店舗目からは、1店舗ごとにお求めいただけます</small></p><p class="price-v"><b>33,000</b>円<small>（税込）</small></p></div>
+    </div>
+  </div>
+</section>
 </div>
 <div class="mpanel" id="advanced" role="tabpanel" aria-labelledby="mt-advanced">
 <!-- ADVANCED -->
 <section id="adv1to1">
   <div class="narrow">
-    <div class="sec-head rv"><p class="en">Advanced 1to1</p><h2>アドバンスド1to1</h2><p>アドバンスド1to1の10の質問に、石島が答えた記録です。ほかのタブと同じ答えになる質問は、書いてある場所へご案内しています。</p></div>
+    <div class="sec-head rv"><p class="en">Advanced 1to1</p><h2>アドバンスド1to1</h2><p>アドバンスド1to1の10の質問に、石島が答えた記録です。</p></div>
     <ol class="qa">
       <li class="rv" id="adv-01"><span class="qn">01</span><div><h3>このビジネスを始めたきっかけは？</h3><p>寿司店を営む両親を助けたいという思いが原点です。高校で簿記を学び、社会人になってから日商簿記1級を独学で取りました。飲食店のエリアマネージャーを4年間経験して、原価や人件費の管理に面白さを感じました。飲食企業の経理部門を経て、税理士の先生の勧めで独立しました。</p><p class="see">原点の話は <a href="#origin">なぜ？</a> にも書いています</p></div></li>
-      <li class="rv" id="adv-02"><span class="qn">02</span><div><h3>紹介のチャンスになる会話や言葉は？</h3><p class="see">→ <a href="#lv2-07">1to1のレベル2の07</a>にまとめています</p></div></li>
+      <li class="rv" id="adv-02"><span class="qn">02</span><div><h3>紹介のチャンスになる会話や言葉は？</h3><ul class="say"><li>「忙しいのに、お金が残らない」</li><li>「2店舗目・3店舗目を出したい」</li><li>「経理の担当者が辞めたいと言っている」</li><li>「経理を任せている奥さんが疲れている」</li></ul></div></li>
       <li class="rv" id="adv-03"><span class="qn">03</span><div><h3>見た目や状況から分かるニーズのサインは？</h3><p>社長や経理の方が疲れている、経理が滞っている、といった様子です。ただ、見た目だけでは判断しにくいので、言葉が出たときを合図にしてください。</p></div></li>
       <li class="rv" id="adv-04"><span class="qn">04</span><div><h3>潜在ニーズを引き出す質問は？</h3><ul class="say"><li>「忙しそうですが、現金は増えていますか？」</li><li>「資金繰り表は作っていますか？」</li><li>「予定納税の時期や、次の消費税の支払額は分かっていますか？」</li></ul></div></li>
-      <li class="rv" id="adv-05"><span class="qn">05</span><div><h3>夢のクライアントは？</h3><p class="see">→ <a href="#help">紹介するの「金の卵」</a>に書いています（地方で4〜5店舗のラーメン屋さん）</p></div></li>
+      <li class="rv" id="adv-05"><span class="qn">05</span><div><h3>夢のクライアントは？</h3><p>地方で<b>4〜5店舗</b>を出している<b>ラーメン屋さん</b>の社長です。社長と近い距離でお話しできる規模が理想です。</p></div></li>
       <li class="rv" id="adv-06"><span class="qn">06</span><div><h3>お客様のどんな問題を解決しますか？</h3><p>お金と情報の流れを整理して、経理を代行します。契約書や履歴書などの電子化も手伝い、経理の人を採用・教育する負担を軽くします。</p></div></li>
-      <li class="rv" id="adv-07"><span class="qn">07</span><div><h3>紹介につながる、まだチャプターにいない職業は？</h3><p class="see">→ <a href="#lv2-05">1to1のレベル2の05</a>と同じです</p></div></li>
-      <li class="rv" id="adv-08"><span class="qn">08</span><div><h3>競合との違い・最大の特徴は？</h3><p class="see">→ <a href="#lv2-03">1to1のレベル2の03</a>と同じです</p></div></li>
-      <li class="rv" id="adv-09"><span class="qn">09</span><div><h3>理想のターゲット市場は？</h3><p class="see">→ <a href="#help">紹介するの「金の卵」</a>に書いています</p></div></li>
-      <li class="rv" id="adv-10"><span class="qn">10</span><div><h3>受け取りたくない紹介は？</h3><p class="see">→ <a href="#not">望ましくないリファーラル</a>にまとめています</p></div></li>
+      <li class="rv" id="adv-07"><span class="qn">07</span><div><h3>紹介につながる、まだチャプターにいない職業は？</h3><p>飲食店の経営コンサルタント／看板・販促物を作るデザイン会社</p></div></li>
+      <li class="rv" id="adv-08"><span class="qn">08</span><div><h3>競合との違い・最大の特徴は？</h3><p><b>飲食店に特化</b>していることと、<b>現場マネジメントの経験</b>です。経理だけでなく、FL（食材費・人件費）のコントロールや、店長さんへの数字の教育の相談にも乗れます。</p></div></li>
+      <li class="rv" id="adv-09"><span class="qn">09</span><div><h3>理想のターゲット市場は？</h3><p>30〜50代の男性経営者で、創業10年以下。特にラーメン店で、北関東（茨城・栃木・群馬）だと理想です。</p></div></li>
+      <li class="rv" id="adv-10"><span class="qn">10</span><div><h3>受け取りたくない紹介は？</h3><ul class="dots"><li>メインのお客様が飲食店ではない方（飲食店以外向けのSNS運用代行など）</li><li>趣味だけのつながり（お仕事につながるなら大歓迎です）</li><li>建設・建築業、医療関係の会社（経理代行はお引き受けしていません）</li></ul><p class="see">ほかの項目も <a href="#not">望ましくないリファーラル</a> にまとめています</p></div></li>
     </ol>
   </div>
 </section>
@@ -1647,17 +1597,17 @@ https://livemissionjapan.github.io/ishijima-1to1/
 <!-- LEVEL 2 -->
 <section id="lv2">
   <div class="narrow">
-    <div class="sec-head rv"><p class="en">1to1 Level 2</p><h2>1to1のレベル2<span class="sub">1to1 個別ミーティングシート</span></h2><p>BNIの1to1研修レベル2の公式シートに、石島が答えています。質問の文言は公式シートのままです。</p></div>
+    <div class="sec-head rv"><p class="en">1to1 Level 2</p><h2>1to1レベル2<span class="sub">1to1 個別ミーティングシート</span></h2><p>BNIの1to1研修レベル2の公式シートに、石島が答えています。質問の文言は公式シートのままです。</p></div>
     <ol class="qa">
-      <li class="rv" id="lv2-01"><span class="qn">01</span><div><h3>あなたのビジネスにおける目標を教えてください。</h3><p class="see">→ <a href="#g-goals">G.A.I.N.S.ワークシートのGoals</a>と同じです</p></div></li>
-      <li class="rv" id="lv2-02"><span class="qn">02</span><div><h3>これまでにその目標に向けて達成してきたことはなんですか？</h3><p class="see">→ <a href="#g-acc">G.A.I.N.S.ワークシートのAccomplishments</a>と同じです</p></div></li>
-      <li class="rv" id="lv2-03"><span class="qn">03</span><div><h3>あなたの会社の強みはなんですか？</h3><p><b>飲食店に特化</b>していることと、<b>現場マネジメントの経験</b>です。経理だけでなく、採用、FL（食材費・人件費）の管理、店長教育の相談にも乗れます。</p></div></li>
+      <li class="rv" id="lv2-01"><span class="qn">01</span><div><h3>あなたのビジネスにおける目標を教えてください。</h3><ul class="dots"><li>BNI経由で年間売上 +1,000万円（2028年4月末まで）。<b>進捗20%（現在200万円）</b></li><li>社員の平均年収600万円！</li><li>60歳で売上50億円！</li></ul></div></li>
+      <li class="rv" id="lv2-02"><span class="qn">02</span><div><h3>これまでにその目標に向けて達成してきたことはなんですか？</h3><ul class="dots"><li>事業歴11年目／顧客26社／社員3名・パート2名・外注2名の体制</li><li>BNI：2026年5月に入会し、同年10月に100点メンバーになりました。現在は、Trustチャプター第9期の書記兼会計を務めています</li><li>飲食13店舗・スタッフ179名の会社の経理・総務をまるごと。7店舗から13店舗に増える間、本社の経理担当はゼロ人のままです</li><li>ラーメンチェーン（直営20店舗・FC国内外20店舗）の経理代行に加えて、資金繰りと財務の相談まで</li></ul></div></li>
+      <li class="rv" id="lv2-03"><span class="qn">03</span><div><h3>あなたの会社の強みはなんですか？</h3><p><b>飲食店に特化</b>していることと、<b>現場マネジメントの経験</b>です。経理だけでなく、FL（食材費・人件費）のコントロールや、店長さんへの数字の教育の相談にも乗れます。</p></div></li>
       <li class="rv" id="lv2-04"><span class="qn">04</span><div><h3>あなたのクライアントの中で、ベスト3はどんな会社又は人ですか？</h3><ul class="dots"><li>飲食13店舗・スタッフ179名の会社。経理・総務をまるごと</li><li>ラーメンチェーン（直営20店舗・FC国内外20店舗）。経理代行に加えて、資金繰りと財務の相談まで</li><li class="pending">3社目は準備中です</li></ul></div></li>
       <li class="rv" id="lv2-05"><span class="qn">05</span><div><h3>あなたのコンタクトサークルに属する専門分野で、まだチャプターにメンバーとしていないのはどの専門分野の方ですか？</h3><p>飲食店の経営コンサルタント／看板・販促物を作るデザイン会社</p></div></li>
-      <li class="rv" id="lv2-06"><span class="qn">06</span><div><h3>あなたは自分のウィークリープレゼンテーションに満足していますか？（はい又はいいえ）<br>もし「いいえ」の場合、手助けやアイデアが必要ですか？</h3><p class="pending">準備中です</p></div></li>
+      <li class="rv" id="lv2-06"><span class="qn">06</span><div><h3>あなたは自分のウィークリープレゼンテーションに満足していますか？（はい又はいいえ）<br>もし「いいえ」の場合、手助けやアイデアが必要ですか？</h3><p>手助けやアイデアは、<b>ぜひいただきたいです。</b></p></div></li>
       <li class="rv" id="lv2-07"><span class="qn">07</span><div><h3>私があなたへのリファーラルチャンスに気付くための『聞き逃してはならないフレーズ』は何ですか？</h3><ul class="say"><li>「忙しいのに、お金が残らない」</li><li>「2店舗目・3店舗目を出したい」</li><li>「経理の担当者が辞めたいと言っている」</li><li>「経理を任せている奥さんが疲れている」</li></ul></div></li>
-      <li class="rv" id="lv2-08"><span class="qn">08</span><div><h3>あなたの商品やサービスを人が真剣に検討しているか否かを見分けるには、どうすればいいですか？</h3><p>上のフレーズが出たら、一歩だけ踏み込んでみてください。「それ、いま一番困っているのは何ですか？」</p><ul class="dots"><li>痛みを具体的に話し始める。「担当が今月末で辞める」など、期限や固有名詞が出てくる</li><li>「いくらで、どこまでやってくれるの？」と、価格や範囲を聞いてくる</li><li>社長本人が「自分の時間を経営に使いたい」と言っている</li></ul><p>「便利そうだね」「今度話を聞かせて」で終わり、日程の話にならないときは、まだ情報収集の段階です。無理に繋がなくて大丈夫です。</p></div></li>
-      <li class="rv" id="lv2-09"><span class="qn">09</span><div><h3>あなたにとって望ましくないリファーラルとはどんなものですか？</h3><p class="see">→ <a href="#not">望ましくないリファーラル</a>にまとめています</p></div></li>
+      <li class="rv" id="lv2-08"><span class="qn">08</span><div><h3>あなたの商品やサービスを人が真剣に検討しているか否かを見分けるには、どうすればいいですか？</h3><p>「資金繰り表って、作っていますか？」と聞いたときの返事で見分けられます。</p><ul class="dots"><li>「作ってないよ」「資金繰り表って何？」と返ってくる</li><li>「通帳は残高しか見てない」「売上は上がってるのに、お金が残らない」と話し始める</li><li>「予定納税がいつか分かりますか？」に、「分からない」と正直に答える</li><li>「担当が今月末で辞める」など、期限や固有名詞が出てくる</li><li>「いくらで、どこまでやってくれるの？」と、価格や範囲を聞いてくる</li></ul><p>「分かってるよ」と答える社長には、分かっているふりの方も多いそうです。まずは「すごいですね」と褒めてください。</p><p>「お金の話はちょっと」と言われたら、まだその時ではありません。次に会ったときに、もう一度聞いてみてください。</p></div></li>
+      <li class="rv" id="lv2-09"><span class="qn">09</span><div><h3>あなたにとって望ましくないリファーラルとはどんなものですか？</h3><ul class="dots"><li>単発の記帳だけを、とにかく安く頼みたい先</li><li>奥様やご担当者だけとの面談（決めるのは社長なので、前に進みません）</li><li>「お金に困っていそう」という段階（社長が困りごとを口にしていない）</li><li>「同業なので協業できそう」という繋ぎ</li><li>メインのお客様が飲食店ではない方</li><li>趣味だけのつながり（お仕事につながるなら大歓迎です）</li><li>経費削減コンサル／オンライン秘書などの隣接業種</li><li>建設・建築業、医療関係の会社（経理代行はお引き受けしていません）</li></ul></div></li>
       <li class="rv" id="lv2-10"><span class="qn">10</span><div><h3>他に何か私があなたの力になれそうなことはなんですか？</h3><p class="pending">準備中です</p></div></li>
     </ol>
     <div class="top10 rv">
@@ -1679,16 +1629,16 @@ https://livemissionjapan.github.io/ishijima-1to1/
 <!-- MANDALA -->
 <section id="mandala">
   <div class="narrow">
-    <div class="sec-head rv"><p class="en">Mandala Chart</p><h2>マンダラチャート<span class="sub">コンタクトサークル</span></h2><p>真ん中が石島のカテゴリーです。まわりの8マスは、いま石島が書いているところです。</p></div>
+    <div class="sec-head rv"><p class="en">Mandala Chart</p><h2>マンダラチャート<span class="sub">コンタクトサークル</span></h2><p>真ん中が石島の仕事です。まわりの8マスは、同じ飲食店の社長をお客様にしている、となりのお仕事です。</p></div>
     <div class="mandala rv" role="table" aria-label="マンダラチャート">
-      <div class="mc pending-cell">準備中</div><div class="mc pending-cell">準備中</div><div class="mc pending-cell">準備中</div>
-      <div class="mc pending-cell">準備中</div><div class="mc core"><small>金のタマゴ</small>飲食店専門の<br>経理代行</div><div class="mc pending-cell">準備中</div>
-      <div class="mc pending-cell">準備中</div><div class="mc pending-cell">準備中</div><div class="mc pending-cell">準備中</div>
+      <div class="mc pick">飲食店の<br>経営コンサルタント</div><div class="mc">飲食店の<br>開業支援</div><div class="mc pick">飲食店専門の<br>販売促進</div>
+      <div class="mc">看板・販促物の<br>デザイン会社</div><div class="mc core">飲食店専門の<br>経理代行</div><div class="mc">食材卸の<br>営業さん</div>
+      <div class="mc pick">開業したて・<br>開業を目指す税理士</div><div class="mc">厨房機器・<br>内装の会社</div><div class="mc">POSレジの<br>会社</div>
     </div>
+    <p class="mandala-note rv"><span class="pick-dot"></span>第9期のTrustのコンタクトサークル表に、石島が挙げている3つです。外側に広げる8マスずつは、準備中です。</p>
   </div>
 </section>
 </div>
-
 
 <footer>
   合同会社LMJ ／ 石島 亮太 ／ 茨城県筑西市伊讃美485-5 ／ <a href="https://livemissionjapan.com/" target="_blank" rel="noopener">livemissionjapan.com</a> ／ BNI Trustチャプター<br>
@@ -1801,7 +1751,7 @@ function activate(pid,ev){
 }
 function panelOf(id){var el=document.getElementById(id);if(!el)return null;var p=el.classList.contains('mpanel')?el:el.closest('.mpanel');return p?{p:p,el:el}:null}
 var anc=document.getElementById('tabs-anchor');
-function toBar(){var y=anc.getBoundingClientRect().top+scrollY-(top?top.offsetHeight:0);if(scrollY>y)scrollTo({top:y,behavior:'auto'})}
+function toBar(){var y=anc.getBoundingClientRect().top+scrollY-(top?top.offsetHeight:0)-bar.offsetHeight;scrollTo({top:Math.max(0,y),behavior:'auto'})}  /* メニューが上にあるので、押したら中身の頭へ */
 function route(hash,ev){
   if(!hash||hash.length<2)return false;var id;try{id=decodeURIComponent(hash.slice(1))}catch(e){return false}
   var r=panelOf(id);if(!r)return false;activate(r.p.id,ev);

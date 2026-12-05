@@ -10,7 +10,7 @@ head = head.replace('<title>石島 亮太｜飲食店専門の経理代行（BNI
 sheets = open(os.path.join(R, 'tools', 'shikin_sheets.html'), encoding='utf-8').read()  # 資金繰り版専用（index.html の 1to1シートを元に編集）
 story2 = src[src.index('<!-- STORY 2 -->'):src.index('<footer>')]
 tail = src[src.index('<footer>'):]
-out = head + body + '\n' + sheets + story2.replace('class="tint"', '') + tail
+out = head + body + '\n' + sheets + tail  # マイストーリー（story2）は 2026-12-05 石島指定で外した
 import sys; sys.path.insert(0, os.path.join(R, 'tools'))
 from tabify import tabify  # 6つのタブに組み替え（2026-12-04）
 out = tabify(out, open(os.path.join(R, 'tools', 'shikin_deep.html'), encoding='utf-8').read())

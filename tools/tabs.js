@@ -14,7 +14,7 @@ function activate(pid,ev){
 }
 function panelOf(id){var el=document.getElementById(id);if(!el)return null;var p=el.classList.contains('mpanel')?el:el.closest('.mpanel');return p?{p:p,el:el}:null}
 var anc=document.getElementById('tabs-anchor');
-function toBar(){var y=anc.getBoundingClientRect().top+scrollY-(top?top.offsetHeight:0);if(scrollY>y)scrollTo({top:y,behavior:'auto'})}
+function toBar(){var y=anc.getBoundingClientRect().top+scrollY-(top?top.offsetHeight:0)-bar.offsetHeight;scrollTo({top:Math.max(0,y),behavior:'auto'})}  /* メニューが上にあるので、押したら中身の頭へ */
 function route(hash,ev){
   if(!hash||hash.length<2)return false;var id;try{id=decodeURIComponent(hash.slice(1))}catch(e){return false}
   var r=panelOf(id);if(!r)return false;activate(r.p.id,ev);

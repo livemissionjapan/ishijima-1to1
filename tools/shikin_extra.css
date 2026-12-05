@@ -348,3 +348,24 @@ p.pending::before{content:'準備中';display:inline-block;font-size:11px;font-w
 .mc.core small{display:block;font-size:11px;font-weight:700;color:#9a7b00;margin-bottom:4px;letter-spacing:.08em}
 .mc.pending-cell{color:#9aa6ad;font-size:12px;background:var(--paper)}
 @media(max-width:560px){.mc{font-size:12px}.mc.core{font-size:13px}}
+/* 2026-12-05 石島FB：金の卵の話し方・数字アカデミー・マンダラの印 */
+.talk{margin:40px 0 28px;padding:28px 30px;border:2px solid var(--navy);border-radius:14px;background:#fff}
+.talk .en{margin:0 0 4px}
+.talk h3{font-family:var(--serif);font-size:clamp(20px,2.2vw,26px);font-weight:500;color:var(--navy);margin:0 0 18px}
+.talk-l{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.talk-l li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}
+.talk-l li>span{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.talk-l li.hot>span{background:var(--cash-red)}
+.talk-l b{display:block;color:var(--navy);margin:4px 0 4px}
+.talk-l p{margin:0;font-size:15px;line-height:1.8}
+.talk-l .say1{background:var(--paper);border-radius:10px;padding:10px 14px;color:var(--ink)}
+.talk-l li.hot .say1{background:#fff3ee}
+.talk .note{margin:16px 0 0}
+.acad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px;align-items:start;margin:0 0 28px}
+.acad figure{margin:0}
+.acad img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 14px 34px #3a2a1418}
+.acad figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:center}
+.mc.pick{border:2px solid var(--cash-red)}
+.mandala-note{max-width:560px;margin:14px auto 0;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
+.pick-dot{flex:0 0 auto;width:14px;height:14px;border:2px solid var(--cash-red);border-radius:4px;margin-top:3px}
+@media(max-width:760px){.talk{padding:20px 16px}.acad{grid-template-columns:1fr}.acad-q{max-width:300px;margin:0 auto}}

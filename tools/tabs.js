@@ -25,6 +25,7 @@ document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
   var h=a.getAttribute('href');var r=panelOf(decodeURIComponent(h.slice(1)));if(!r)return;
   e.preventDefault();history.pushState(null,'',h);route(h,a.classList.contains('mt')?'tab':'link');
+  if(a.dataset.subtab){var st=document.getElementById(a.dataset.subtab);if(st)st.click();var r2=panelOf(decodeURIComponent(h.slice(1)));if(r2)r2.el.scrollIntoView({block:'start'})}  /* お繋ぎ文の中のタブまで開く（キリモリ） */
 });
 mts.forEach(function(t,i){t.addEventListener('keydown',function(e){var j=i;
   if(e.key==='ArrowRight')j=(i+1)%mts.length;else if(e.key==='ArrowLeft')j=(i+mts.length-1)%mts.length;else return;

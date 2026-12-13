@@ -4,9 +4,10 @@ import re
 
 TABS = [  # (パネルid, タブ名, 入れるセクション)
     ('refer',    '紹介する',          ['help', 'goose', 'referral', 'not']),  # 2026-12-05 卵とガチョウを入れ替え
+    ('kirimori', 'キリモリ',          ['kiri-why', 'kiri-value', 'kiri-save', 'academy', 'kiri-reward']),  # 2026-12-13 石島指定で独立タブ
     ('profile',  '1to1＋GAINS',       ['sheets']),
     ('why',      'なぜ？',            ['origin']),  # マイストーリー・大切にしていることは 2026-12-05 に削除
-    ('service',  'サービス',          ['cash', 'what', 'case', 'academy']),
+    ('service',  'サービス',          ['cash', 'what', 'case']),
     ('advanced', 'アドバンスド1to1',  ['adv1to1']),
     ('level2',   '1to1レベル2',       ['lv2']),
     ('mandala',  'マンダラチャート',  ['mandala']),

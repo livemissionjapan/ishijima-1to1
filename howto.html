@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>BNIで毎週使える、AIの指示文集</title>
-<meta name="description" content="コピーして、【　】を埋めて、AIに貼るだけ。BNIの毎週の活動で使える9つの指示文と、事業の設計図をつくる特別編。">
+<title>BNIで使える、AIの指示文集｜はじめての一歩から、事業の設計図、毎週の準備まで</title>
+<meta name="description" content="AIがはじめての方の資料と動画、事業の設計図をつくる特別編、BNIの毎週の活動で使える9つの指示文。コピーして、【　】を埋めて、AIに貼るだけ。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="BNIで毎週使える、AIの指示文集">
+<meta property="og:title" content="BNIで使える、AIの指示文集｜はじめての一歩から、事業の設計図、毎週の準備まで">
 <meta property="og:description" content="コピーして貼るだけ。ウィークリープレゼン・1to1の準備・お礼文・お繋ぎ文など9本。AIがはじめての方向けの資料と動画5本つき。">
 <meta property="og:url" content="https://livemissionjapan.github.io/ishijima-1to1/howto.html">
 <meta property="og:image" content="https://livemissionjapan.github.io/ishijima-1to1/img/og-howto.png">
@@ -195,6 +195,13 @@ footer{padding:18px 0}
 .prompt-text.clamp{max-height:15em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
 .expand{display:block;width:100%;min-height:44px;border:0;border-top:1px solid var(--line);background:#fff;color:var(--blue);font-size:14px;font-weight:800;border-radius:0 0 8px 8px}
 .expand:hover{background:var(--sky)}
+.h1-sub{display:block;font-size:.5em;font-weight:700;margin-top:10px;color:#5b6770;letter-spacing:.02em;line-height:1.6}
+.inpage{list-style:none;padding:0;margin:0 0 26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.inpage a{display:flex;gap:10px;align-items:center;height:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #d8dee2;border-radius:12px;background:#fff;color:inherit;text-decoration:none}
+.inpage b{display:block;font-size:15px;line-height:1.5}.inpage small{display:block;font-size:12px;color:#5b6770;margin-top:2px}
+.ip-no{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#1f3a52;color:#fff;font-size:13px;font-weight:700}
+.ip-hot a{border:2px solid #c0392b;background:#fff7f5}.ip-hot .ip-no{background:#c0392b}
+@media(max-width:720px){.inpage{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -204,7 +211,12 @@ footer{padding:18px 0}
 </div></header>
 <main>
 <section class="hero" aria-labelledby="page-title"><div class="wrap">
-  <div class="hero-heading"><h1 id="page-title">BNIで毎週使える、AIの指示文集</h1><img src="img/icons/how-delivery-checklist.png" alt="" width="112" height="112"></div>
+  <div class="hero-heading"><h1 id="page-title">BNIで使える、AIの指示文集<span class="h1-sub">はじめての一歩から、事業の設計図、毎週の準備まで</span></h1><img src="img/icons/how-delivery-checklist.png" alt="" width="112" height="112"></div>
+  <ul class="inpage" aria-label="このページでできること">
+    <li><a href="#start"><span class="ip-no">1</span><span><b>AIがはじめての方は、まずここから</b><small>資料1つ＋動画5本</small></span></a></li>
+    <li class="ip-hot"><a href="#prompt-0"><span class="ip-no">2</span><span><b>事業の設計図をつくる</b><small>こんなこともできます。最初に1回</small></span></a></li>
+    <li><a href="#contents-title"><span class="ip-no">3</span><span><b>毎週の準備に使う9つの指示文</b><small>WP・1to1・お礼文・お繋ぎ文など</small></span></a></li>
+  </ul>
   <p class="lead"><strong>コピーして、【　】を埋めて、AIに貼るだけ。</strong><br>AIが3回に分けて質問してくるので、答えるほど自分の言葉になります。<br>ChatGPT・Gemini・Claude、どのAIでも使えます。<br>石島が毎週の活動で実際に使っている型を、そのまま入れました。</p>
   <h2 class="steps-title">使い方（3ステップ）</h2>
   <ol class="steps">
@@ -967,9 +979,9 @@ footer{padding:18px 0}
     <button class="b-copy" type="button" data-copy="share-msg" data-ev="share" data-where="copy">紹介文をコピー</button>
     <button class="b-native" type="button" id="native-share" hidden data-ev="share" data-where="native">スマホで共有</button>
   </div>
-  <pre class="share-msg" id="share-msg">BNIで毎週使えるAIの指示文集です。
+  <pre class="share-msg" id="share-msg">BNIで使えるAIの指示文集です。
 コピーして貼るだけで、ウィークリープレゼンや1to1の準備を、AIと一緒にできます。
-AIがはじめての方向けの資料と動画もあります。
+自分の事業の設計図をAIと一緒につくる特別編と、AIがはじめての方向けの資料と動画もあります。
 https://livemissionjapan.github.io/ishijima-1to1/howto.html</pre>
 </div></section>
 <section class="contact" aria-label="お問い合わせ"><div class="wrap">
@@ -1075,7 +1087,7 @@ https://livemissionjapan.github.io/ishijima-1to1/howto.html</pre>
   const ns = document.getElementById('native-share');
   if (ns && navigator.share) {
     ns.hidden = false;
-    ns.addEventListener('click', () => navigator.share({ title: 'BNIで毎週使える、AIの指示文集', url: location.origin + location.pathname + '?utm_source=native&utm_medium=share' }).catch(() => {}));
+    ns.addEventListener('click', () => navigator.share({ title: 'BNIで使える、AIの指示文集', url: location.origin + location.pathname + '?utm_source=native&utm_medium=share' }).catch(() => {}));
   }
 })();
 </script>

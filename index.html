@@ -1122,6 +1122,16 @@ p.pending::before{content:'準備中';display:inline-block;font-size:11px;font-w
 .tint .kiri-pts>div,#kiri-value .strong{background:#fff}
 .kiri-chain li{padding:18px 12px}
 .kiri-chain li span{font-size:12.5px}
+
+/* マンダラ 9×9（2026-12-13） */
+#mandala .narrow{max-width:1080px}
+.mandala9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 auto}
+.mblock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:4px;border-radius:10px;background:var(--paper)}
+.mblock .mc{aspect-ratio:auto;min-height:62px;padding:4px 2px;font-size:11.5px;line-height:1.4;border-radius:6px}
+.mblock .mc.order{background:#e8f0f7;border:1.5px solid var(--navy);font-weight:700}
+.mblock .mc.core{font-size:13px}
+.mcenter{background:#fff3b0}
+@media(max-width:760px){.mandala9{grid-template-columns:1fr;max-width:420px}.mcenter{order:-1}.mblock .mc{font-size:13px;min-height:72px}}
 </style>
 </head>
 <body>
@@ -1763,16 +1773,22 @@ https://livemissionjapan.github.io/ishijima-1to1/
     </div>
   </div>
 </section>
-<!-- MANDALA -->
+<!-- MANDALA：2026-12-13 石島指定の形（中心＝合同会社LMJ／まわり＝仕事を発注してくれる事業者／外側＝その事業者を中心にしたサークル）。参考＝【コンタクトサークル】ウエディング葬花 -->
 <section id="mandala">
   <div class="narrow">
-    <div class="sec-head rv"><p class="en">Mandala Chart</p><h2>マンダラチャート<span class="sub">コンタクトサークル</span></h2><p>真ん中が石島の仕事です。まわりの8マスは、同じ飲食店の社長をお客様にしている、となりのお仕事です。</p></div>
-    <div class="mandala rv" role="table" aria-label="マンダラチャート">
-      <div class="mc pick">飲食店の<br>経営コンサルタント</div><div class="mc">飲食店の<br>開業支援</div><div class="mc pick">飲食店専門の<br>販売促進</div>
-      <div class="mc">看板・販促物の<br>デザイン会社</div><div class="mc core">飲食店専門の<br>経理代行</div><div class="mc">食材卸の<br>営業さん</div>
-      <div class="mc pick">開業したて・<br>開業を目指す税理士</div><div class="mc">厨房機器・<br>内装の会社</div><div class="mc">POSレジの<br>会社</div>
+    <div class="sec-head rv"><p class="en">Mandala Chart</p><h2>マンダラチャート<span class="sub">コンタクトサークル</span></h2><p>真ん中が合同会社LMJです。まわりの8マスは、LMJに仕事を発注してくださる事業者さん。外側の8つは、その事業者さんを真ん中に置いて、ふだん出入りしているお仕事を並べています。</p></div>
+    <div class="mandala9 rv" role="table" aria-label="マンダラチャート">
+      <div class="mblock"><div class="mc">人事・評価<br>制度のコンサル</div><div class="mc">社会保険<br>労務士</div><div class="mc">銀行の<br>融資担当</div><div class="mc">店舗物件の<br>不動産会社</div><div class="mc order">4〜5店舗の<br>飲食会社</div><div class="mc">求人広告・<br>人材紹介</div><div class="mc">勤怠・給与の<br>システム会社</div><div class="mc">保険代理店</div><div class="mc">飲食店専門の<br>販売促進</div></div>
+      <div class="mblock"><div class="mc">製麺所</div><div class="mc">スープ・タレの<br>メーカー</div><div class="mc">食肉卸</div><div class="mc">厨房機器の<br>会社</div><div class="mc order">ラーメン店</div><div class="mc">内装工事の<br>会社</div><div class="mc">券売機の<br>メーカー</div><div class="mc">求人広告</div><div class="mc">看板・販促物の<br>デザイン会社</div></div>
+      <div class="mblock"><div class="mc">酒類卸</div><div class="mc">鮮魚・青果の<br>卸</div><div class="mc">おしぼり<br>業者</div><div class="mc">宴会予約<br>サイトの営業</div><div class="mc order">居酒屋</div><div class="mc">厨房機器の<br>会社</div><div class="mc">内装工事の<br>会社</div><div class="mc">求人広告</div><div class="mc">飲食店専門の<br>販売促進</div></div>
+      <div class="mblock"><div class="mc">食肉卸</div><div class="mc">ロースター・<br>ダクト工事</div><div class="mc">炭・ガスの<br>業者</div><div class="mc">ダクト清掃<br>業者</div><div class="mc order">焼肉店</div><div class="mc">酒類卸</div><div class="mc">求人広告</div><div class="mc">看板・販促物の<br>デザイン会社</div><div class="mc">POSレジの<br>会社</div></div>
+      <div class="mblock mcenter"><div class="mc order">4〜5店舗の<br>飲食会社</div><div class="mc order">ラーメン店</div><div class="mc order">居酒屋</div><div class="mc order">焼肉店</div><div class="mc core">合同会社<br>LMJ</div><div class="mc order">財務<br>コンサルタント</div><div class="mc order">飲食の<br>コンサルタント</div><div class="mc order">飲食の<br>FC本部</div><div class="mc order">税理士・<br>会計事務所</div></div>
+      <div class="mblock"><div class="mc">銀行の<br>融資担当</div><div class="mc">税理士</div><div class="mc">社会保険<br>労務士</div><div class="mc">保険代理店</div><div class="mc order">財務<br>コンサルタント</div><div class="mc">補助金・<br>助成金の申請</div><div class="mc">M&amp;A<br>仲介会社</div><div class="mc">中小企業<br>診断士</div><div class="mc">商工会議所・<br>経営者団体</div></div>
+      <div class="mblock"><div class="mc">開業支援の<br>会社</div><div class="mc">店舗物件の<br>不動産会社</div><div class="mc">厨房機器の<br>会社</div><div class="mc">店舗<br>デザイナー</div><div class="mc order">飲食の<br>コンサルタント</div><div class="mc">メニュー<br>開発</div><div class="mc">飲食店専門の<br>販売促進</div><div class="mc">求人広告・<br>人材紹介</div><div class="mc">POSレジの<br>会社</div></div>
+      <div class="mblock"><div class="mc">FC加盟開発の<br>コンサル</div><div class="mc">物件開発の<br>不動産会社</div><div class="mc">セントラル<br>キッチン</div><div class="mc">店舗の<br>設計施工</div><div class="mc order">飲食の<br>FC本部</div><div class="mc">研修・<br>教育会社</div><div class="mc">POS・本部<br>システム会社</div><div class="mc">物流・<br>配送業者</div><div class="mc">弁護士<br>（契約書）</div></div>
+      <div class="mblock"><div class="mc">社会保険<br>労務士</div><div class="mc">司法書士</div><div class="mc">行政書士</div><div class="mc">銀行の<br>融資担当</div><div class="mc order">税理士・<br>会計事務所</div><div class="mc">保険代理店</div><div class="mc">会計ソフトの<br>販売会社</div><div class="mc">商工会・<br>創業支援</div><div class="mc">開業支援の<br>コンサル</div></div>
     </div>
-    <p class="mandala-note rv"><span class="pick-dot"></span>第9期のTrustのコンタクトサークル表に、石島が挙げている3つです。外側に広げる8マスずつは、準備中です。</p>
+    <p class="mandala-note rv"><span class="pick-dot"></span>外側のブロックに出てくる方とお知り合いなら、その先にいる飲食店の社長に、石島をつないでいただけます。</p>
   </div>
 </section>
 </div>

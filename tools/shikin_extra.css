@@ -423,3 +423,13 @@ p.pending::before{content:'準備中';display:inline-block;font-size:11px;font-w
 .tint .kiri-pts>div,#kiri-value .strong{background:#fff}
 .kiri-chain li{padding:18px 12px}
 .kiri-chain li span{font-size:12.5px}
+
+/* マンダラ 9×9（2026-12-13） */
+#mandala .narrow{max-width:1080px}
+.mandala9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 auto}
+.mblock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:4px;border-radius:10px;background:var(--paper)}
+.mblock .mc{aspect-ratio:auto;min-height:62px;padding:4px 2px;font-size:11.5px;line-height:1.4;border-radius:6px}
+.mblock .mc.order{background:#e8f0f7;border:1.5px solid var(--navy);font-weight:700}
+.mblock .mc.core{font-size:13px}
+.mcenter{background:#fff3b0}
+@media(max-width:760px){.mandala9{grid-template-columns:1fr;max-width:420px}.mcenter{order:-1}.mblock .mc{font-size:13px;min-height:72px}}

@@ -4,17 +4,18 @@ import re
 
 TABS = [  # (パネルid, タブ名, 入れるセクション)
     ('refer',    '紹介する',          ['help', 'goose', 'referral', 'not']),  # 2026-12-05 卵とガチョウを入れ替え
-    ('kirimori', 'キリモリ',          ['kiri-why', 'kiri-value', 'kiri-save', 'academy', 'kiri-reward']),  # 2026-12-13 石島指定で独立タブ
     ('profile',  '1to1＋GAINS',       ['sheets']),
     ('why',      'なぜ？',            ['origin']),  # マイストーリー・大切にしていることは 2026-12-05 に削除
-    ('service',  'サービス',          ['cash', 'what', 'case']),
-    ('advanced', 'アドバンスド1to1',  ['adv1to1']),
-    ('level2',   '1to1レベル2',       ['lv2']),
-    ('mandala',  'マンダラチャート',  ['mandala']),
+    # 2026-12-13 石島指定：サービスは キリモリ → 資金繰り表 → 経理代行 の順
+    ('service',  'サービス',          ['kiri-why', 'kiri-value', 'kiri-save', 'academy', 'kiri-reward', 'cash', 'what', 'case']),
+    # 2026-12-13 石島指定：アドバンスド1to1・レベル2・マンダラを1ページに
+    ('deep',     '1to1研修シート',    ['adv1to1', 'lv2', 'mandala']),
 ]
 
 DEEP = ('adv1to1', 'lv2', 'mandala')  # tools/shikin_deep.html から入れるセクション
 
+SERVICE_TOC = '''<nav class="ptoc rv" aria-label="サービスの目次"><a href="#kiri-why">キリモリ<small>店長の育成アプリ</small></a><a href="#cash">資金繰り表<small>相談は無料</small></a><a href="#case">経理代行<small>7店舗の会社の事例</small></a></nav>'''
+DEEP_TOC = '''<nav class="ptoc rv" aria-label="1to1研修シートの目次"><a href="#adv1to1">アドバンスド1to1<small>10の質問</small></a><a href="#lv2">1to1レベル2<small>個別ミーティングシート</small></a><a href="#mandala">マンダラチャート<small>コンタクトサークル</small></a></nav>'''
 REFER_TOC = '''<nav class="ptoc rv" aria-label="紹介するの目次"><a href="#help">金の卵<small>紹介したい社長</small></a><a href="#goose">金のガチョウ<small>紹介元になる方</small></a><a href="#referral">お繋ぎ文<small>そのまま送れます</small></a><a href="#not">望ましくない紹介<small>先にご確認を</small></a></nav>'''
 
 def tabify(out, deep):
@@ -50,6 +51,10 @@ def tabify(out, deep):
         inner = '\n'.join(blocks[s] for s in ids)  # 背景色は元のセクションのまま（交互になっている）
         if pid == 'refer':
             inner = inner.replace('<div class="wrap">', '<div class="wrap">' + REFER_TOC, 1)
+        elif pid == 'service':
+            inner = inner.replace('<div class="wrap">', '<div class="wrap">' + SERVICE_TOC, 1)
+        elif pid == 'deep':
+            inner = inner.replace('<div class="narrow">', '<div class="narrow">' + DEEP_TOC, 1)
         panels.append('<div class="mpanel%s" id="%s" role="tabpanel" aria-labelledby="mt-%s">\n%s\n</div>'
                       % (' on' if i == 0 else '', pid, pid, inner))
     # メニューは一番上（ヘッダーの直下）。中身はヒーローと数字の下（2026-12-05 石島指定）

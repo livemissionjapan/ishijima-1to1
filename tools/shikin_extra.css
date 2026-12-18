@@ -438,3 +438,15 @@ p.pending::before{content:'準備中';display:inline-block;font-size:11px;font-w
 .ptoc-top{margin-bottom:28px}
 .ptoc-top .ptoc{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:760px){.ptoc-top .ptoc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* キリモリ：社長・本部に見える画面（2026-12-18） */
+.kad{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px;align-items:center;margin:0 0 56px}
+.kad-rev .kad-img{order:2}
+.kad-img{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 10px 28px rgba(20,40,70,.10)}
+.kad-img img{display:block;width:100%;height:auto}
+.kad-txt h3{font-size:22px;line-height:1.5;margin:4px 0 14px;color:var(--navy)}
+.kad-txt .en{color:var(--cash-red);font-weight:700;letter-spacing:.12em}
+.kad-txt li{margin-bottom:8px;line-height:1.8}
+.kad-phone{grid-template-columns:minmax(0,.55fr) minmax(0,1fr)}
+.kad-phone .kad-img{max-width:300px;justify-self:center;border-radius:22px}
+@media(max-width:760px){.kad,.kad-phone{grid-template-columns:1fr;gap:16px;margin-bottom:44px}.kad-rev .kad-img{order:0}.kad-txt h3{font-size:19px}.kad-phone .kad-img{max-width:240px}}

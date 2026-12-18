@@ -7,7 +7,7 @@ TABS = [  # (パネルid, タブ名, 入れるセクション)
     ('refer',    'なぜ？・紹介する',  ['origin', 'help', 'goose', 'referral', 'not']),
     ('profile',  '1to1＋GAINS',       ['sheets']),
     # 2026-12-13 石島指定：サービスは キリモリ → 資金繰り表 → 経理代行 の順
-    ('service',  'サービス',          ['kiri-why', 'kiri-value', 'kiri-save', 'academy', 'kiri-reward', 'cash', 'what', 'case']),
+    ('service',  'サービス',          ['kiri-why', 'kiri-value', 'kiri-save', 'academy', 'kiri-admin', 'kiri-reward', 'cash', 'what', 'case']),
     # 2026-12-13 石島指定：アドバンスド1to1・レベル2・マンダラを1ページに
     ('deep',     '1to1研修シート',    ['adv1to1', 'lv2', 'mandala']),
 ]

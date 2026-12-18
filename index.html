@@ -1137,6 +1137,18 @@ p.pending::before{content:'準備中';display:inline-block;font-size:11px;font-w
 .ptoc-top{margin-bottom:28px}
 .ptoc-top .ptoc{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:760px){.ptoc-top .ptoc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* キリモリ：社長・本部に見える画面（2026-12-18） */
+.kad{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px;align-items:center;margin:0 0 56px}
+.kad-rev .kad-img{order:2}
+.kad-img{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 10px 28px rgba(20,40,70,.10)}
+.kad-img img{display:block;width:100%;height:auto}
+.kad-txt h3{font-size:22px;line-height:1.5;margin:4px 0 14px;color:var(--navy)}
+.kad-txt .en{color:var(--cash-red);font-weight:700;letter-spacing:.12em}
+.kad-txt li{margin-bottom:8px;line-height:1.8}
+.kad-phone{grid-template-columns:minmax(0,.55fr) minmax(0,1fr)}
+.kad-phone .kad-img{max-width:300px;justify-self:center;border-radius:22px}
+@media(max-width:760px){.kad,.kad-phone{grid-template-columns:1fr;gap:16px;margin-bottom:44px}.kad-rev .kad-img{order:0}.kad-txt h3{font-size:19px}.kad-phone .kad-img{max-width:240px}}
 </style>
 </head>
 <body>
@@ -1664,7 +1676,40 @@ https://livemissionjapan.github.io/ishijima-1to1/
     <p class="kiri-link rv"><a class="btn btn-line" href="https://kirimori.livemissionjapan.workers.dev/" target="_blank" rel="noopener">キリモリのページを見る <span class="ar">→</span></a></p>
   </div>
 </section>
-<section id="kiri-reward">
+<!-- KIRIMORI：社長・本部に見える画面（2026-12-18 石島「レーダーチャートや管理者に響く文言・画像をたくさん」）。画像は inshoku-academy/docs/shots の見本画面（架空の会社）から切り出し -->
+<section id="kiri-admin">
+  <div class="wrap">
+    <div class="sec-head rv"><p class="en">For Owners</p><h2><span class="knb">「勉強しておいて」で、</span><br><span class="knb">終わらせない</span></h2><p>社長・本部の管理者ページには、<b>誰がどこまで分かっていて、今週だれに何を教えればいいか</b>が出ます。店長さんに任せる前に、数字で確かめられます。</p></div>
+
+    <div class="kad rv">
+      <figure class="kad-img"><img loading="lazy" src="img/kirimori/admin-todo.jpg" width="1200" height="1067" alt="管理者ページの「今週やること」。止まっている人、苦手を一緒に見る人、まだ始めていない人が、大事な順に並ぶ"></figure>
+      <div class="kad-txt"><p class="en">01</p><h3>今週やることが、<br>大事な順に並びます</h3><ul class="dots"><li><b>18日止まっている人</b>、まだ1回も始めていない人を、データから自動で見つけます</li><li>「責めずに、次の1ステージだけ一緒に決める」など、<b>声のかけ方</b>まで出ます</li><li>店長さんに送る文面は、<b>コピーしてLINEで送るだけ</b></li></ul></div>
+    </div>
+
+    <div class="kad kad-rev rv">
+      <figure class="kad-img"><img loading="lazy" src="img/kirimori/admin-map.jpg" width="1200" height="718" alt="理解度マップ。人ごとに売上・原価・人件費など8分野の点数が並び、60点未満に印が付く"></figure>
+      <div class="kad-txt"><p class="en">02</p><h3>誰が、どこで<br>つまずいているか</h3><ul class="dots"><li>店長さん一人ひとりの<b>8つの分野の点数</b>を、100点満点で並べます</li><li><b>60点未満に▲</b>。原価が弱い人、人件費が弱い人が、ひと目で分かります</li><li>勉強が止まっている人には<b>⚠</b>。「18日前」のように、最後に学んだ日も出ます</li></ul></div>
+    </div>
+
+    <div class="kad rv">
+      <figure class="kad-img"><img loading="lazy" src="img/kirimori/admin-team.jpg" width="1200" height="526" alt="チームの理解度のレーダーチャートと、レベルの分布"></figure>
+      <div class="kad-txt"><p class="en">03</p><h3>へこんでいる分野が、<br>会社として伸ばすところ</h3><ul class="dots"><li>チーム全員の平均を、<b>レーダーチャート</b>で見られます</li><li>「うちは原価と経営判断が弱い」と分かれば、<b>店長会議で何を話すか</b>が決まります</li><li>はじめて編・店長編・経営者編の、<b>いまのレベルの分布</b>も出ます</li></ul></div>
+    </div>
+
+    <div class="kad kad-rev rv">
+      <figure class="kad-img"><img loading="lazy" src="img/kirimori/admin-person.jpg" width="1200" height="913" alt="人ごとのページ。強み・伸ばしたい分野・次にやるステージ・教え方のヒントと、本人とチーム平均を重ねたレーダーチャート"></figure>
+      <div class="kad-txt"><p class="en">04</p><h3>一人ひとりに、<br>教え方のヒント</h3><ul class="dots"><li>強みと伸ばしたい分野を、<b>チーム平均と比べて</b>出します</li><li>「借入の返済表を見せて、次の店の投資は何年で回収できる？と一緒に考える」のように、<b>現場での教え方</b>まで</li><li>面談や朝礼で、そのまま使えます</li></ul></div>
+    </div>
+
+    <div class="kad kad-phone rv">
+      <figure class="kad-img"><img loading="lazy" src="img/kirimori/staff-radar.jpg" width="640" height="1280" alt="店長さん本人のスマホの画面。8分野のレーダーチャートと総合点、得意とのびしろ"></figure>
+      <div class="kad-txt"><p class="en">05</p><h3>店長さん本人にも、<br>自分の伸びが見えます</h3><ul class="dots"><li>スマホに、自分の<b>レーダーチャートと総合点</b></li><li><b>「得意」と「のびしろ」</b>が言葉で出るので、次に何を学べばいいか迷いません</li><li>点数は責めるためではなく、<b>ほめるきっかけ</b>に使ってください</li></ul></div>
+    </div>
+
+    <p class="kiri-src rv">※画面はすべて見本です。会社名・人物・点数は架空です。</p>
+  </div>
+</section>
+<section id="kiri-reward" class="tint">
   <div class="wrap">
     <div class="sec-head rv"><p class="en">Cash Back</p><h2><span class="knb">ご紹介で成約したら、</span><br><span class="knb">すぐに</span><span class="knb">キャッシュバックします</span></h2><p>キリモリを広げてくださる方に、しっかりお返しします。</p></div>
     <div class="reward rv">

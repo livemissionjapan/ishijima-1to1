@@ -433,3 +433,8 @@ p.pending::before{content:'準備中';display:inline-block;font-size:11px;font-w
 .mblock .mc.core{font-size:13px}
 .mcenter{background:#fff3b0}
 @media(max-width:760px){.mandala9{grid-template-columns:1fr;max-width:420px}.mcenter{order:-1}.mblock .mc{font-size:13px;min-height:72px}}
+
+/* なぜ？の上の目次（2026-12-18） */
+.ptoc-top{margin-bottom:28px}
+.ptoc-top .ptoc{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:760px){.ptoc-top .ptoc{grid-template-columns:repeat(2,minmax(0,1fr))}}

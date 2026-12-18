@@ -50,7 +50,8 @@ def tabify(out, deep):
     for i, (pid, name, ids) in enumerate(TABS):
         inner = '\n'.join(blocks[s] for s in ids)  # 背景色は元のセクションのまま（交互になっている）
         if pid == 'refer':
-            inner = inner.replace('<div class="narrow">', '<div class="narrow">' + REFER_TOC, 1)  # 先頭＝なぜ？の中に目次
+            # 先頭＝なぜ？は2列のレイアウトなので、目次はその上に1段で置く（2026-12-18 石島「バグってる」）
+            inner = inner.replace('<div class="narrow">', '<div class="wrap ptoc-top">' + REFER_TOC + '</div>\n  <div class="narrow">', 1)
         elif pid == 'service':
             inner = inner.replace('<div class="wrap">', '<div class="wrap">' + SERVICE_TOC, 1)
         elif pid == 'deep':

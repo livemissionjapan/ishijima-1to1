@@ -1132,6 +1132,11 @@ p.pending::before{content:'準備中';display:inline-block;font-size:11px;font-w
 .mblock .mc.core{font-size:13px}
 .mcenter{background:#fff3b0}
 @media(max-width:760px){.mandala9{grid-template-columns:1fr;max-width:420px}.mcenter{order:-1}.mblock .mc{font-size:13px;min-height:72px}}
+
+/* なぜ？の上の目次（2026-12-18） */
+.ptoc-top{margin-bottom:28px}
+.ptoc-top .ptoc{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:760px){.ptoc-top .ptoc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -1190,7 +1195,8 @@ p.pending::before{content:'準備中';display:inline-block;font-size:11px;font-w
 <div class="mpanel on" id="refer" role="tabpanel" aria-labelledby="mt-refer">
 <!-- WHY -->
 <section id="origin" class="story tint">
-  <div class="narrow"><nav class="ptoc rv" aria-label="紹介するの目次"><a href="#origin">なぜ？<small>この仕事をする理由</small></a><a href="#help">金の卵<small>紹介したい社長</small></a><a href="#goose">金のガチョウ<small>紹介元になる方</small></a><a href="#referral">お繋ぎ文<small>そのまま送れます</small></a><a href="#not">望ましくない紹介<small>先にご確認を</small></a></nav>
+  <div class="wrap ptoc-top"><nav class="ptoc rv" aria-label="紹介するの目次"><a href="#origin">なぜ？<small>この仕事をする理由</small></a><a href="#help">金の卵<small>紹介したい社長</small></a><a href="#goose">金のガチョウ<small>紹介元になる方</small></a><a href="#referral">お繋ぎ文<small>そのまま送れます</small></a><a href="#not">望ましくない紹介<small>先にご確認を</small></a></nav></div>
+  <div class="narrow">
     <div class="sec-head rv"><img class="section-icon" src="img/icons/restaurant.png" width="384" height="384" loading="lazy" alt="実家の寿司屋をイメージした店"><p class="en">Why</p><h2>私が、この仕事をしている理由</h2></div>
     <div class="rv">
     <p>実家は、滋賀の小さなお寿司屋さんでした。父が握り、母が経理。毎年2月になると、母がレシートの山と格闘していました。</p>

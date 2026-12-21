@@ -450,3 +450,4 @@ p.pending::before{content:'準備中';display:inline-block;font-size:11px;font-w
 .kad-phone{grid-template-columns:minmax(0,.55fr) minmax(0,1fr)}
 .kad-phone .kad-img{max-width:300px;justify-self:center;border-radius:22px}
 @media(max-width:760px){.kad,.kad-phone{grid-template-columns:1fr;gap:16px;margin-bottom:44px}.kad-rev .kad-img{order:0}.kad-txt h3{font-size:19px}.kad-phone .kad-img{max-width:240px}}
+.price-case{margin:28px 0 0}

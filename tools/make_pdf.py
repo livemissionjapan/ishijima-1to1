@@ -10,6 +10,8 @@ src, out = sys.argv[1], sys.argv[2]
 CSS = '''
 header,.top,.side,.hero,.making-banner,.toast,footer,.pdf,section:not(#sheets),.stats{display:none!important}
 html,body{background:#fff!important}
+.mtabs,#tabs-anchor,.mpanel:not(#profile){display:none!important}
+#profile{display:block!important}
 #sheets{padding:0!important;background:#fff!important;color:#14274a!important}
 #sheets .sec-head{margin:0 0 10px!important}
 #sheets .sec-head p,#sheets .sec-head .en{color:#5b6b82!important}

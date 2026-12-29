@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>振り返り画像の作り方</title>
+<meta name="claude:search" content="セッションや打ち合わせの議事録から、相手に贈る1枚の振り返り画像をAIで作る手順の解説ページ。初心者向けに6つのステップで説明し、そのまま貼って使えるプロンプト3本をコピーボタン付きで載せている。グラレコ風の見本画像、プロンプトの読み解き、よくあるつまずきも入っている。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* 配色と書体。レイアウトは「読みもの1列＋左に進み具合の番号」。プロンプトだけ濃い箱で目立たせる */
+:root{
+  --bg:#f4f6fb; --surface:#ffffff; --ink:#1b2240; --muted:#586182; --line:#d9deec;
+  --accent:#2a56d8; --accent-soft:#e6ecfd; --mark:#ffe066; --code-bg:#172042; --code-ink:#eef1fb;
+  --warn-bg:#fff4d6; --warn-ink:#6b4a00;
+  --display:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+  --body:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10152b; --surface:#1a2140; --ink:#eef1fb; --muted:#a9b2d2; --line:#303a63;
+    --accent:#8fa9ff; --accent-soft:#24305f; --mark:#7a6400; --code-bg:#0b1024; --code-ink:#e6eaf8;
+    --warn-bg:#3b3010; --warn-ink:#ffe9a8; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10152b; --surface:#1a2140; --ink:#eef1fb; --muted:#a9b2d2; --line:#303a63;
+  --accent:#8fa9ff; --accent-soft:#24305f; --mark:#7a6400; --code-bg:#0b1024; --code-ink:#e6eaf8;
+  --warn-bg:#3b3010; --warn-ink:#ffe9a8; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.9}
+.wrap{max-width:820px;margin:0 auto;padding:40px 20px 96px;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{font-family:var(--display);line-height:1.4;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,6vw,44px);font-weight:900}
+h2{font-size:clamp(23px,4.4vw,30px);font-weight:900}
+h3{font-size:19px;font-weight:700;margin-top:8px}
+p{margin:0}
+a{color:var(--accent)}
+img{max-width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}
+mark{background:linear-gradient(transparent 58%,var(--mark) 58%);color:inherit;padding:0 2px}
+.stack{display:flex;flex-direction:column;gap:18px}
+.lead{font-size:19px;color:var(--muted)}
+.kicker{font-family:var(--display);font-weight:700;color:var(--accent);font-size:15px;letter-spacing:.06em}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+figure{margin:0}
+
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.toc ol{margin:10px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 20px}
+.toc a{text-decoration:none;color:var(--ink);display:flex;gap:10px;align-items:baseline;padding:4px 0}
+.toc a:hover span:last-child,.toc a:focus-visible span:last-child{text-decoration:underline}
+.toc .n{font-family:var(--display);font-weight:900;color:var(--accent);min-width:1.6em}
+
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.flow li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 12px;display:flex;flex-direction:column;gap:4px}
+.flow b{font-family:var(--display);font-size:13px;color:var(--accent)}
+.flow span{font-weight:700;font-size:15px;line-height:1.5}
+.flow small{color:var(--muted);font-size:13px;line-height:1.5}
+
+.step{display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;scroll-margin-top:16px}
+.step>.num{font-family:var(--display);font-weight:900;font-size:26px;width:64px;height:64px;border-radius:50%;background:var(--accent);color:var(--bg);display:grid;place-items:center}
+@media (max-width:560px){.step{grid-template-columns:1fr}.step>.num{width:52px;height:52px;font-size:22px}}
+
+.box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.box.tip{background:var(--accent-soft);border-color:transparent}
+.box.warn{background:var(--warn-bg);color:var(--warn-ink);border-color:transparent}
+.box h3{margin-top:0}
+ul,ol{margin:0;padding-left:1.4em}
+li+li{margin-top:6px}
+.check{list-style:none;padding:0}
+.check li{padding-left:34px;position:relative}
+.check li::before{content:"";position:absolute;left:2px;top:.42em;width:18px;height:18px;border:2.5px solid var(--accent);border-radius:5px;background:var(--surface)}
+
+.prompt{background:var(--code-bg);color:var(--code-ink);border-radius:16px;overflow:hidden}
+.prompt header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px 12px 20px;border-bottom:1px solid rgba(255,255,255,.14);flex-wrap:wrap}
+.prompt header strong{font-family:var(--display);font-size:16px}
+.prompt button{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:999px;padding:8px 18px;background:var(--mark);color:#3d3000;cursor:pointer}
+:root[data-theme="dark"] .prompt button{background:#ffe066}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .prompt button{background:#ffe066}}
+.prompt button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.prompt pre{margin:0;padding:18px 20px 22px;white-space:pre-wrap;word-break:break-word;font-family:var(--body);font-size:15px;line-height:1.85;max-height:520px;overflow:auto}
+.prompt .slot{color:#ffe066;font-weight:700}
+
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;background:var(--surface);border-radius:14px;overflow:hidden;font-size:15.5px;line-height:1.7}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{font-family:var(--display);background:var(--accent-soft);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;white-space:nowrap}
+@media (max-width:560px){td:first-child{white-space:normal}}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 20px}
+details+details{margin-top:10px}
+summary{font-weight:700;cursor:pointer;font-family:var(--display)}
+details p{margin-top:10px}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="stack">
+  <p class="kicker">AI講座 解説</p>
+  <h1>セッションの内容を、<br>1枚の「振り返り画像」にする方法</h1>
+  <p class="lead">お客様や生徒さんとの面談・打ち合わせのあとに、話した内容を1枚の絵にして贈る。そのやり方を、AIを使い始めたばかりの方に向けて、最初から順番に説明します。</p>
+  <figure>
+    <img src="sample.jpg" alt="できあがりの見本。左に相手の欄、真ん中に今日のハイライト、右に講師の欄、下に付箋が3枚並んだ、手描き風のカラフルな振り返り画像" width="1672" height="941">
+    <figcaption>できあがりの見本です（山田さんは架空の方で、内容も見本用に作ったものです）。このページの手順とプロンプトで、実際に作りました。</figcaption>
+  </figure>
+</header>
+
+<section class="stack">
+  <h2>なぜ、文章ではなく画像にするのか</h2>
+  <p>面談のあとに長いまとめの文章を送っても、相手は一度読んで終わりになりがちです。<mark>画像は、開いた瞬間に「今日これが分かった」「次はこれをやる」が目に入ります。</mark>スマホに保存して何度も見返してもらえますし、「自分のために作ってくれた」という嬉しさも伝わります。</p>
+  <p>以前は、絵が描ける人にしかできないことでした。今は、議事録とAIがあれば、絵が描けなくても10分ほどで作れます。</p>
+</section>
+
+<nav class="toc" aria-label="このページの目次">
+  <h3>このページの流れ</h3>
+  <ol>
+    <li><a href="#zentai"><span class="n">—</span><span>全体の流れと、用意するもの</span></a></li>
+    <li><a href="#step1"><span class="n">1</span><span>面談の記録を残す</span></a></li>
+    <li><a href="#step2"><span class="n">2</span><span>AIに「設計メモ」を作ってもらう</span></a></li>
+    <li><a href="#step3"><span class="n">3</span><span>設計メモを自分の目で直す</span></a></li>
+    <li><a href="#step4"><span class="n">4</span><span>画像を作ってもらう</span></a></li>
+    <li><a href="#step5"><span class="n">5</span><span>拡大して確認し、直してもらう</span></a></li>
+    <li><a href="#step6"><span class="n">6</span><span>ひとこと添えて送る</span></a></li>
+    <li><a href="#yomitoki"><span class="n">—</span><span>プロンプトの読み解き</span></a></li>
+    <li><a href="#funiki"><span class="n">—</span><span>画像の雰囲気を変えたいとき</span></a></li>
+    <li><a href="#faq"><span class="n">—</span><span>よくあるつまずき</span></a></li>
+    <li><a href="#jidou"><span class="n">—</span><span>慣れたら：全部をAIに任せる</span></a></li>
+  </ol>
+</nav>
+
+<section class="stack" id="zentai">
+  <h2>全体の流れ</h2>
+  <p>やることは6つです。AIが手を動かし、人は「これで合っているか」を確かめる。この役割分担がいちばん大事です。</p>
+  <ol class="flow">
+    <li><b>STEP 1</b><span>記録を残す</span><small>人がやる</small></li>
+    <li><b>STEP 2</b><span>設計メモを作る</span><small>AIがやる</small></li>
+    <li><b>STEP 3</b><span>設計メモを直す</span><small>人がやる</small></li>
+    <li><b>STEP 4</b><span>画像を作る</span><small>AIがやる</small></li>
+    <li><b>STEP 5</b><span>確認して直す</span><small>人が見て、AIが直す</small></li>
+    <li><b>STEP 6</b><span>送る</span><small>人がやる</small></li>
+  </ol>
+
+  <div class="box tip stack">
+    <h3>いちばんのコツ：いきなり画像を作らせない</h3>
+    <p>「この議事録を画像にして」と一度に頼むと、AIは何を載せるかを自分で決めてしまい、大事なところが抜けたり、言っていないことが入ったりします。</p>
+    <p>そこで、<mark>①何を載せるかを文字で決める → ②それを絵にする</mark>、の2回に分けます。文字の段階なら直すのは一瞬です。絵になってから直すのは時間がかかります。</p>
+  </div>
+
+  <h3>用意するもの</h3>
+  <div class="tablewrap">
+  <table>
+    <tr><th>もの</th><th>説明</th></tr>
+    <tr><td>面談の記録</td><td>文字起こしや議事録。Google Meetのメモ機能、Zoomの要約、スマホの録音アプリの文字起こしなど、文字になっていれば何でも使えます。</td></tr>
+    <tr><td>画像を作れるAI</td><td>ChatGPTなど、会話の中で画像を作れるAI。石島はCodexという道具から同じ画像生成を使っています。</td></tr>
+    <tr><td>自分の似顔絵イラスト</td><td>なくても作れます。あると、毎回同じ顔の自分が画像に登場して、「あなたの画像」になります。作り方は<a href="#faq">よくあるつまずき</a>に書きました。</td></tr>
+    <tr><td>見本の画像</td><td>最初はなくて大丈夫です。1枚気に入ったものができたら、それを次回から見本として使います。</td></tr>
+  </table>
+  </div>
+</section>
+
+<section class="step" id="step1">
+  <div class="num">1</div>
+  <div class="stack">
+    <h2>面談の記録を残す</h2>
+    <p>画像の材料は、面談で実際に話した言葉です。記録がないと、AIは想像で埋めるしかありません。面談の前に、記録が残る設定になっているかを確かめます。</p>
+    <ul>
+      <li><strong>Google Meet：</strong>画面のメモ機能（Geminiのメモ）をオンにすると、終わったあとに要約と文字起こしがGoogleドキュメントで届きます。</li>
+      <li><strong>Zoom：</strong>AI要約や文字起こしの機能をオンにします。</li>
+      <li><strong>対面：</strong>スマホの録音アプリや録音機で録り、文字起こしをします。</li>
+    </ul>
+    <p>終わったら、記録の文章を<mark>全部選んでコピー</mark>します。要約だけより、文字起こしも一緒に渡す方が、相手の生の言葉を拾えます。</p>
+    <div class="box warn"><strong>個人情報の注意。</strong>記録には相手の名前や事情が入っています。AIに貼る前に、載せたくない話（家族のこと、お金のことなど）は消しておきます。相手に「AIを使ってまとめます」と一言伝えておくと安心です。</div>
+  </div>
+</section>
+
+<section class="step" id="step2">
+  <div class="num">2</div>
+  <div class="stack">
+    <h2>AIに「設計メモ」を作ってもらう</h2>
+    <p>画像に何を載せるかを、先に文字で決めます。これを「設計メモ」と呼びます。下のプロンプトをコピーしてAIに貼り、いちばん下の【議事録】のところに、STEP 1でコピーした記録を貼って送ります。</p>
+
+    <div class="prompt">
+      <header><strong>プロンプト① 設計メモを作る</strong><button type="button" data-copy="p1">コピーする</button></header>
+<pre id="p1">あなたは、面談の内容を1枚の絵にまとめる編集者です。
+下の【議事録】を読んで、相手に贈る「振り返り画像」の設計メモを作ってください。
+
+# 目的
+面談を受けた人が、あとで見返して「今日これが分かった」「次はこれをやる」と一目で思い出せる1枚にする。
+
+# 決まり
+- 議事録に書いてあることだけを使う。書いていないことは足さない
+- 画像に入れる言葉は短く。むずかしい言葉や専門用語は使わない
+- 相手が実際に言った言葉は、できるだけそのまま使う
+- 迷ったら、相手がうれしくなる方を選ぶ
+- 相手の個人的な事情（家族・お金・健康など）は入れない
+
+# 出してほしいもの（この形のまま出す）
+1. タイトル：「◯◯ 第◯回の振り返り　（相手の名前）さん × （自分の名前）」
+
+2. 相手の欄
+   - 肩書き（10文字以内）
+   - 相手を表す小物のイラスト 3つ（仕事や好きなものが伝わるもの）
+   - 見出し：今日できたこと・決まったこと（15文字以内）
+   - その中身 3つ（各15文字以内）
+   - 相手の声：相手が実際に言った、印象的なひとこと（20文字以内）
+
+3. 真ん中の欄（今日のハイライト）
+   - 大きな見出し：今日いちばん大事なこと（12文字以内）
+   - それを表す絵のアイデア：文字を読まなくても伝わる、たとえの絵を1つ
+   - 3つのコツ（各12文字以内）と、それぞれに合う小さなイラスト
+
+4. 自分の欄
+   - 次回までにやること 3つ（各14文字以内）
+   - はげましのひとこと（20文字以内）
+
+5. 下の付箋 3枚（各20文字以内）
+   - 困ったときの連絡のしかた
+   - 大事な心がまえ
+   - 次回の日時
+
+6. 確認してほしい点
+   - 議事録から読み取れなかったこと、自信がないことを正直に書く
+
+【議事録】
+<span class="slot">（ここに、面談の記録を貼る）</span></pre>
+    </div>
+
+    <p>送ると、AIが1〜6の形で設計メモを返してきます。これが画像の中身になります。</p>
+    <div class="box tip"><strong>文字数を決めているのはなぜ？</strong> 画像の中の文字は、長いほど崩れやすく、読みにくくなります。短く決めておくと、誤字が減り、ぱっと見て伝わる画像になります。</div>
+  </div>
+</section>
+
+<section class="step" id="step3">
+  <div class="num">3</div>
+  <div class="stack">
+    <h2>設計メモを自分の目で直す</h2>
+    <p>ここが、人にしかできない仕事です。AIはその場にいなかったので、相手の表情や、どこでいちばん話が盛り上がったかを知りません。次の5つを確かめます。</p>
+    <ul class="check">
+      <li><strong>事実か。</strong>相手が言っていないこと、決まっていないことが入っていないか。</li>
+      <li><strong>名前と日時。</strong>相手の名前の漢字、屋号、次回の日時が合っているか。ここを間違えると、全部が台なしになります。</li>
+      <li><strong>ハイライトは本当にそこか。</strong>自分が「今日はここが一番大事だった」と感じた点と合っているか。違えば、自分の言葉で書き換えます。</li>
+      <li><strong>相手が見てうれしいか。</strong>できなかったことより、できたことが前に出ているか。</li>
+      <li><strong>宿題は多すぎないか。</strong>3つまで。多いと、見ただけで気が重くなります。</li>
+    </ul>
+    <p>直したいところは、そのままAIに話せば直してくれます。</p>
+    <div class="box">
+      <h3>直してもらうときの言い方の例</h3>
+      <ul>
+        <li>「ハイライトの見出しを『絞って、絞って、絞り切る！』に変えて」</li>
+        <li>「相手の声は『まずはマーケットを絞るのが一番大切！』にして」</li>
+        <li>「宿題の2つ目は入れないで。代わりに『写真を撮っておく』を入れて」</li>
+        <li>「直した設計メモを、もう一度全部出して」</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="step" id="step4">
+  <div class="num">4</div>
+  <div class="stack">
+    <h2>画像を作ってもらう</h2>
+    <p>設計メモが固まったら、絵にします。下のプロンプト②は、石島が実際に使っている型です。<mark>黄色の（　）のところを、設計メモの言葉に入れ替える</mark>だけで使えます。</p>
+    <p>入れ替えるのが大変なら、AIに頼めます。プロンプト②を貼ったあとに「さっきの設計メモの内容を、この型の（　）に入れて、完成したプロンプトを出して」と送ってください。</p>
+
+    <div class="prompt">
+      <header><strong>プロンプト② 画像を作る（型）</strong><button type="button" data-copy="p2">コピーする</button></header>
+<pre id="p2">画像生成ツールで1枚の画像を作ってください。
+
+【用途】<span class="slot">（何の面談か。例：AI講座の個別セッション）</span>のあと、<span class="slot">（相手の名前）</span>さんに贈る「振り返り」の1枚絵。今日わかったこと・今日の学び・次にやることが一目で分かり、見ていて楽しく、可愛げがあること。
+【サイズ】横長 16:9（1920x1080）。A4横向きで印刷しても見やすい密度。
+【画風】カラフルなアニメ風のグラフィックレコーディング。クリーム色の紙に、手描き風の太い見出し、吹き出し、矢印、小さなイラスト、マーカー線、キラキラの線を密にちりばめる。情報量は多く、余白は少なめ。文字は日本語でくっきり・誤字なく。「」で指定した文言は一字一句そのまま使い、言い換えや追加をしない。
+<span class="slot">（見本の画像を添付するときだけ、この1行を入れる）</span>添付の見本画像は「画風・色使い・密度」の見本。構成と文字は流用しない。
+
+【全体の構成】3列＋下段の帯。
+左列＝<span class="slot">（相手の名前）</span>さん（ローズピンク系の枠）／中央列＝今日のハイライト（黄色〜オレンジの枠・いちばん目立つ）／右列＝<span class="slot">（自分の名前）</span>（青系の枠）。
+最上段の中央にタイトル帯「<span class="slot">（タイトル）</span>」
+
+【左列：<span class="slot">（相手の名前）</span>さん】
+名前札「<span class="slot">（相手の名前）</span>さん」「<span class="slot">（肩書き）</span>」
+顔は描かない。名前札の横に、<span class="slot">（小物のイラスト3つ）</span>のイラスト。
+見出し「<span class="slot">（今日できたこと・決まったこと）</span>」（大きめのリボン付き）
+その下に3つ
+「<span class="slot">（中身1）</span>」
+「<span class="slot">（中身2）</span>」
+「<span class="slot">（中身3）</span>」
+見出し「<span class="slot">（相手の名前）</span>さんの声」（吹き出し1つ・しっぽは1本だけ）
+「<span class="slot">（相手の声）</span>」
+
+【中央列：今日のハイライト】（上から順に）
+大きな見出し「<span class="slot">（大きな見出し）</span>」
+その下に、中央列でいちばん大きな絵：<span class="slot">（絵のアイデアを、何がどこにあるかまで具体的に書く）</span>。会社のロゴやマークは描かない。
+絵の下に見出し「<span class="slot">（3つのコツのまとめの言葉。例：今日わかった3つのこと）</span>」。横並びの3マスに、それぞれ小さなイラスト付きで
+「①<span class="slot">（コツ1）</span>」（イラスト：<span class="slot">（絵1）</span>）
+「②<span class="slot">（コツ2）</span>」（イラスト：<span class="slot">（絵2）</span>）
+「③<span class="slot">（コツ3）</span>」（イラスト：<span class="slot">（絵3）</span>）
+
+【右列：<span class="slot">（自分の名前）</span>】
+名前札「<span class="slot">（自分の名前）</span>」「<span class="slot">（自分の肩書き）</span>」
+名前札の下に、<span class="slot">（自分の似顔絵を添付したとき：添付イラストの人物の上半身を大きめに。笑顔で親指を立てる／添付しないとき：ノートパソコンと湯気の立つコーヒーのイラスト）</span>。
+見出し「次回までに」（中が空っぽの白い四角のチェックボックス付きで3つ。チェックマークは描かない）
+・「<span class="slot">（やること1）</span>」
+・「<span class="slot">（やること2）</span>」
+・「<span class="slot">（やること3）</span>」
+その下に吹き出し（しっぽは1本だけ）「<span class="slot">（はげましのひとこと）</span>」
+
+【下段の帯】（付箋3枚を横に並べる）
+付箋1（ピンク）「<span class="slot">（困ったときの連絡のしかた）</span>」
+付箋2（黄色）「<span class="slot">（大事な心がまえ）</span>」
+付箋3（水色）「<span class="slot">（次回の日時）</span>」</pre>
+    </div>
+
+    <h3>送るときの手順</h3>
+    <ol>
+      <li>（　）を埋めたプロンプトを、AIの入力欄に貼ります。</li>
+      <li>自分の似顔絵イラストがあれば、一緒に添付します。見本にしたい画像があれば、それも添付します。</li>
+      <li>送ります。1〜3分ほどで画像ができます。</li>
+    </ol>
+
+    <details>
+      <summary>埋めたあとの実物を見る（冒頭の見本画像を作ったプロンプト）</summary>
+<pre style="white-space:pre-wrap;font-family:var(--body);font-size:14.5px;line-height:1.8;margin:12px 0 0">【左列：山田さん】
+名前札「山田さん」「パン教室の先生」
+顔は描かない。名前札の横に、焼きたてのパン・エプロン・めん棒のイラスト。
+見出し「やりたいことが見えた！」（大きめのリボン付き）
+その下に3つの丸いバッジ
+「教室の予約を楽にしたい」
+「レシピを見やすくしたい」
+「生徒さんに毎月お便りを」
+見出し「山田さんの声」（吹き出し1つ・しっぽは1本だけ）
+「AIって、相談していいんだ！」
+
+【中央列：今日のハイライト】（上から順に）
+大きな見出し「AIは、話しかける相棒」
+その下に、中央列でいちばん大きな絵：テーブルをはさんで、エプロン姿の人の後ろ姿と、にこにこした丸いロボットが向かい合って話している。二人の間に吹き出しが行き来している。テーブルの上にパンとノート。ロボットや機械に、会社のロゴやマークは描かない。
+絵の下に見出し「今日わかった3つのこと」。横並びの3マスに、それぞれ小さなイラスト付きで
+「①まず目的を伝える」（イラスト：旗）
+「②音声入力で話す」（イラスト：マイク）
+「③分からない言葉は聞き返す」（イラスト：？マークの吹き出し）
+
+【右列：石島 亮太】
+見出し「次回までに」（中が空っぽの白い四角のチェックボックス付きで3つ。チェックマークは描かない）
+・「毎日1回、AIに話しかける」
+・「教室のお知らせ文を作ってみる」
+・「困った画面は写真に撮る」
+その下に吹き出し（しっぽは1本だけ）「うまく聞こうとしなくて大丈夫！」
+
+【下段の帯】（付箋3枚を横に並べる）
+付箋1（ピンク）「止まったら写真を撮って送るだけでOK」
+付箋2（黄色）「主役はいつも山田さん」
+付箋3（水色）「次回は来月。一緒に進めましょう」</pre>
+    </details>
+  </div>
+</section>
+
+<section class="step" id="step5">
+  <div class="num">5</div>
+  <div class="stack">
+    <h2>拡大して確認し、直してもらう</h2>
+    <p>AIが作る画像は、文字を間違えることがあります。「絞」が別の字になっていたり、線が1本足りなかったりします。<mark>小さいままだと気づけないので、必ず拡大して、1文字ずつ見ます。</mark></p>
+    <figure>
+      <img src="zoom.jpg" alt="見本画像の一部を大きく拡大したところ。文字の形が1文字ずつ確かめられる" width="1100" height="640">
+      <figcaption>このくらいまで拡大して、設計メモの言葉と見比べます。</figcaption>
+    </figure>
+    <ul class="check">
+      <li>相手の名前、屋号、日時は合っているか。</li>
+      <li>「」で指定した言葉が、一字一句そのままか。変な漢字、欠けた字はないか。</li>
+      <li>頼んでいない言葉や、関係のないマークが入っていないか。</li>
+      <li>宿題のチェックボックスが、最初からチェック済みになっていないか。</li>
+      <li>相手の顔が勝手に描かれていないか。</li>
+    </ul>
+    <p>直したいところがあれば、同じ会話の続きで、下のように頼みます。</p>
+
+    <div class="prompt">
+      <header><strong>プロンプト③ 一部だけ直す</strong><button type="button" data-copy="p3">コピーする</button></header>
+<pre id="p3">いまの画像を、下の点だけ直してください。
+それ以外の文字・イラスト・配置・色・サイズは一切変えないでください。
+
+直すところ
+1. <span class="slot">（どこの）</span>の「<span class="slot">（いまの文字）</span>」を「<span class="slot">（正しい文字）</span>」に直す
+2. <span class="slot">（例：右の列のチェックボックス3つを、中が空っぽの白い四角にする）</span></pre>
+    </div>
+
+    <div class="box tip"><strong>2回直してもだめなら、作り直す。</strong>同じところを何度直しても崩れるときは、その言葉が長すぎるか、むずかしい漢字が入っています。言葉を短く、ひらがな多めに変えて、プロンプト②から作り直す方が早いです。</div>
+  </div>
+</section>
+
+<section class="step" id="step6">
+  <div class="num">6</div>
+  <div class="stack">
+    <h2>ひとこと添えて送る</h2>
+    <p>画像だけを送るより、短いメッセージを添えると、相手は安心して受け取れます。入れるのは次の4つです。</p>
+    <ol>
+      <li>お礼と、今日の面談でうれしかったこと（相手の言葉を1つ引用する）</li>
+      <li>今日決めたこと</li>
+      <li>次回までにやること</li>
+      <li>次回の日時と、困ったときの連絡のしかた</li>
+    </ol>
+    <p>このメッセージも、設計メモがあればAIが下書きしてくれます。「この設計メモをもとに、相手に送るメッセージを書いて。お礼から始めて、やさしい言葉で」と頼んでください。</p>
+    <div class="box warn"><strong>送るのは自分の手で。</strong>名前や日時の間違いは、信頼にかかわります。メッセージも画像も、最後は自分の目で読んでから送ります。</div>
+  </div>
+</section>
+
+<section class="stack" id="yomitoki">
+  <h2>プロンプト②の読み解き</h2>
+  <p>型をそのまま使うだけでも作れますが、なぜそう書いてあるかが分かると、自分の仕事に合わせて作り変えられます。</p>
+  <div class="tablewrap">
+  <table>
+    <tr><th>書いてあること</th><th>なぜ書くのか</th></tr>
+    <tr><td>【用途】</td><td>誰に、何のために贈る絵かを最初に伝えます。AIはここから全体の雰囲気を決めます。「可愛げがあること」と書くと、堅い図ではなく、親しみのある絵になります。</td></tr>
+    <tr><td>【サイズ】横長 16:9</td><td>スマホを横にしても、パソコンでも、印刷しても見やすい形です。書かないと正方形で出てくることが多いです。</td></tr>
+    <tr><td>【画風】</td><td>「クリーム色の紙」「手描き風の太い見出し」「吹き出し」「マーカー線」と、目に見えるものの名前で伝えます。「いい感じに」「おしゃれに」では、AIには伝わりません。</td></tr>
+    <tr><td>「」の文言は一字一句そのまま</td><td>これがないと、AIは言葉を勝手に言い換えたり、足したりします。画像に入れたい言葉は必ず「」でくくります。</td></tr>
+    <tr><td>【全体の構成】3列＋下段</td><td>どこに何を置くかを先に決めます。左が相手、真ん中がいちばん大事なこと、右が自分。場所が決まっていると、毎回同じ形で作れて、相手も見慣れてきます。</td></tr>
+    <tr><td>顔は描かない</td><td>相手の顔を知らないAIが描くと、似ていない別人になり、失礼になります。代わりに、その人らしい小物（仕事道具や好きなもの）を描いてもらいます。</td></tr>
+    <tr><td>いちばん大きな絵</td><td>真ん中の絵は、文字を読まなくても伝わる「たとえ」にします。対象を絞る話なら、じょうご。強みの話なら、実のなる木。何がどこにあるかまで具体的に書くほど、思った通りの絵になります。</td></tr>
+    <tr><td>しっぽは1本だけ</td><td>吹き出しのしっぽ（とがった部分）が2本、3本と出てしまうことがあるため、先に止めておきます。</td></tr>
+    <tr><td>チェックマークは描かない</td><td>何も書かないと、宿題が最初から「済み」になった絵が出てきます。これからやることなので、空の四角にします。</td></tr>
+    <tr><td>ロゴやマークは描かない</td><td>ロボットやパソコンを描かせると、実在の会社のマークが勝手に入ることがあります。人に渡す画像なので、先に止めておきます。</td></tr>
+  </table>
+  </div>
+  <div class="box tip"><strong>ここに並んだ「〜しない」は、全部、実際に失敗して足した1行です。</strong>画像を作って「あれ？」と思ったら、その理由を1行でプロンプトに書き足す。これを繰り返すと、自分専用の型が育っていきます。</div>
+</section>
+
+<section class="stack" id="funiki">
+  <h2>画像の雰囲気を変えたいとき</h2>
+  <p>見本の画像は、にぎやかで可愛い雰囲気です。お仕事や相手によっては、もっと落ち着いた感じにしたいこともあります。<mark>変えるのは、プロンプト②の3か所だけ</mark>です。載せる中身（設計メモ）はそのままで大丈夫です。</p>
+
+  <div class="tablewrap">
+  <table>
+    <tr><th>変えたいもの</th><th>直す場所</th><th>やり方</th></tr>
+    <tr><td>絵のタッチ</td><td>【画風】の行</td><td>行をまるごと入れ替えます。下に書き換え例を4つ用意しました。</td></tr>
+    <tr><td>色</td><td>【全体の構成】の（　）の色</td><td>「ローズピンク系」「黄色〜オレンジ」「青系」を、好きな色の名前に変えます。会社の色や、相手の好きな色にすると喜ばれます。</td></tr>
+    <tr><td>にぎやかさ</td><td>【画風】の「情報量は多く、余白は少なめ」</td><td>すっきりさせたいときは「情報量は少なめ、余白を広くとる」に変えます。載せる項目も、3つを2つに減らします。</td></tr>
+  </table>
+  </div>
+
+  <h3>【画風】の書き換え例</h3>
+  <p>プロンプト②の【画風】の行を消して、下のどれかを貼ります。「文字は日本語で〜」から後ろは、どの画風でも必ず残します。</p>
+
+  <div class="prompt">
+    <header><strong>やさしい水彩（落ち着いた大人向け）</strong><button type="button" data-copy="s1">コピーする</button></header>
+<pre id="s1">【画風】やわらかい水彩画風の手描きイラスト。白に近い生成りの紙に、にじみのある淡い色。細い鉛筆の線、丸みのある手書き風の見出し、小さな草花の飾り。余白を広めにとり、落ち着いた上品な印象。文字は日本語でくっきり・誤字なく。「」で指定した文言は一字一句そのまま使い、言い換えや追加をしない。</pre>
+  </div>
+  <div class="prompt">
+    <header><strong>すっきり図解（ビジネス・法人向け）</strong><button type="button" data-copy="s2">コピーする</button></header>
+<pre id="s2">【画風】すっきりしたビジネス向けの図解。白い背景に、紺色を基調に差し色を1色だけ。角丸の枠、細い線のアイコン、太いゴシック体の見出し。装飾は最小限で、余白を広くとる。会議資料にそのまま貼れる信頼感のある印象。文字は日本語でくっきり・誤字なく。「」で指定した文言は一字一句そのまま使い、言い換えや追加をしない。</pre>
+  </div>
+  <div class="prompt">
+    <header><strong>黒板とチョーク（教室・講座向け）</strong><button type="button" data-copy="s3">コピーする</button></header>
+<pre id="s3">【画風】深い緑の黒板に、白と黄色とピンクのチョークで描いた手描き風。チョークのかすれた線、囲み枠、矢印、小さな落書きイラスト。授業の板書のような温かい印象。文字は日本語でくっきり・誤字なく。「」で指定した文言は一字一句そのまま使い、言い換えや追加をしない。</pre>
+  </div>
+  <div class="prompt">
+    <header><strong>絵本（お子さん・ご家族向け）</strong><button type="button" data-copy="s4">コピーする</button></header>
+<pre id="s4">【画風】絵本のようなクレヨンと色鉛筆のタッチ。あたたかいベージュの紙に、やさしい原色。丸くて大きな手書き風の文字、動物や星の小さな飾り。読む人がほっとする、やわらかい印象。文字は日本語でくっきり・誤字なく。「」で指定した文言は一字一句そのまま使い、言い換えや追加をしない。</pre>
+  </div>
+
+  <h3>「こんな感じにしたい」という画像があるとき</h3>
+  <p>言葉で説明するのがむずかしければ、好きな雰囲気の画像をAIに見せて、言葉にしてもらいます。</p>
+  <div class="prompt">
+    <header><strong>好きな画像から【画風】の言葉を作る</strong><button type="button" data-copy="s5">コピーする</button></header>
+<pre id="s5">添付した画像の雰囲気で、振り返り画像を作りたいです。
+この画像の「絵のタッチ・色使い・線の太さ・文字の雰囲気・余白の多さ」を、画像を作るAIへの指示に使える言葉で、3〜4文にまとめてください。
+最初に【画風】と付けて、最後に次の文を必ず入れてください。
+「文字は日本語でくっきり・誤字なく。「」で指定した文言は一字一句そのまま使い、言い換えや追加をしない。」</pre>
+  </div>
+  <p>返ってきた文を、プロンプト②の【画風】の行と入れ替えます。</p>
+
+  <div class="box tip stack">
+    <h3>気に入った雰囲気を、毎回同じにする</h3>
+    <p>「これだ」と思う1枚ができたら、その画像を保存して、次からは見本として毎回添付します。プロンプト②の「添付の見本画像は画風・色使い・密度の見本。構成と文字は流用しない」の1行を入れてください。毎回同じ雰囲気で届くと、受け取る方にとって「あの人の画像」になります。</p>
+  </div>
+  <div class="box warn"><strong>人の作品をそのまままねしない。</strong>有名な作家さんやキャラクターの名前を出して「◯◯風に」と頼むのは避けます。「水彩」「黒板」「絵本」のように、画材や場面の言葉で伝えます。</div>
+</section>
+
+<section class="stack" id="faq">
+  <h2>よくあるつまずき</h2>
+  <div>
+    <details>
+      <summary>自分の似顔絵イラストは、どうやって作りますか？</summary>
+      <p>最初に1回だけ作ります。自分の写真をAIに添付して、こう頼みます。「この写真の人物を、水彩風のアニメ調イラストにして。上半身、正面、笑顔、背景は白。」気に入った1枚を保存しておき、次からは毎回それを添付します。同じイラストを使い続けると、どの画像にも同じ顔の自分が出てきます。</p>
+    </details>
+    <details>
+      <summary>毎回、絵の雰囲気が変わってしまいます。</summary>
+      <p>気に入った1枚ができたら、それを「見本」として毎回添付します。プロンプト②の「添付の見本画像は画風・色使い・密度の見本。構成と文字は流用しない」の1行を入れてください。この1行がないと、見本の文字までまねしてしまいます。</p>
+    </details>
+    <details>
+      <summary>文字が何度やっても崩れます。</summary>
+      <p>言葉が長いか、画数の多い漢字が続いています。15文字以内に縮める、むずかしい漢字をひらがなにする、の2つを試してください。載せる項目の数を減らすのも効きます。</p>
+    </details>
+    <details>
+      <summary>情報を全部載せたくなります。</summary>
+      <p>画像は「思い出すきっかけ」です。細かい説明は、一緒に送るメッセージに書きます。画像に載せるのは、いちばん大事なこと1つ、コツ3つ、宿題3つまで。これより増やすと、文字が小さくなって、誰にも読まれなくなります。</p>
+    </details>
+    <details>
+      <summary>正方形の画像が出てきました。</summary>
+      <p>「横長の16:9で作り直して」と伝えます。それでも変わらないときは、新しい会話を開いて、プロンプト②を最初から送り直します。</p>
+    </details>
+    <details>
+      <summary>相手の顔も入れたいです。</summary>
+      <p>相手から写真をもらい、「この画像に使っていいですか」と確かめてからにします。許可がないうちは、小物のイラストで表すのが安全です。</p>
+    </details>
+  </div>
+</section>
+
+<section class="stack" id="jidou">
+  <h2>慣れたら：全部をAIに任せる</h2>
+  <p>ここまでの手順は、毎回同じです。同じことの繰り返しは、AIに覚えてもらえます。</p>
+  <p>石島は、Codex（パソコンの中のファイルを読み書きできるAI）に、次のことをまとめて任せています。</p>
+  <ol>
+    <li>面談が終わると届く議事録を読む</li>
+    <li>設計メモを作る（プロンプト①の内容）</li>
+    <li>型に当てはめて画像を作る（プロンプト②の内容）</li>
+    <li>画像を拡大して、誤字がないか自分で確かめる</li>
+    <li>相手に送るメッセージの下書きを書く</li>
+  </ol>
+  <p>この手順をひとまとめにした「スキル」（AIへの手順書）を用意しました。CodexやClaude Codeをお使いの方は、これを入れるのがいちばん早いです。</p>
+  <div class="box stack">
+    <h3>スキルの入れ方</h3>
+    <ol>
+      <li><a href="furikaeri-gazo-skill.zip">振り返り画像スキル（zip）</a>をダウンロードして開きます。</li>
+      <li>出てきた「furikaeri-gazo」フォルダを、お使いのプロジェクトのフォルダに入れます。</li>
+      <li>AIに「furikaeri-gazo フォルダの SKILL.md を読んで、使えるようにして」と伝えます。</li>
+      <li>自分の似顔絵イラストがあれば、フォルダの中の assets に入れます。</li>
+    </ol>
+    <p>次からは、議事録を渡して「◯◯さんの振り返り画像を作って」と言うだけで、設計メモ → 確認 → 画像 → 誤字チェック → 送る文の下書き、まで進みます。雰囲気を変えたいときは「水彩の画風で」「すっきり図解で」と添えてください。</p>
+  </div>
+  <div class="box tip"><strong>それでも、人の仕事は残ります。</strong>設計メモを見て「今日の一番はそこじゃない」と直すこと。できた画像を見て、相手の顔を思い浮かべながら「これなら喜んでもらえる」と確かめること。この2つは、その場にいた人にしかできません。</div>
+</section>
+
+<footer>
+  <p>このページのプロンプトは、自由にコピーして、ご自分の仕事に合わせて書き換えてお使いください。</p>
+  <p><a href="../howto.html">BNIで毎週使える、AIの指示文集に戻る</a></p>
+</footer>
+
+</div>
+<script>
+document.querySelectorAll('button[data-copy]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var text = document.getElementById(btn.dataset.copy).textContent;
+    var done = function(){ var t = btn.textContent; btn.textContent = 'コピーしました'; setTimeout(function(){ btn.textContent = t; }, 1600); };
+    var fallback = function(){
+      var r = document.createRange(); r.selectNodeContents(document.getElementById(btn.dataset.copy));
+      var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = '選択しました。コピーしてください';
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+  });
+});
+</script>
+</body>
+</html>

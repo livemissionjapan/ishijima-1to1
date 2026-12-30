@@ -1,4 +1,4 @@
-/* ===== 資金繰り版の追加 ===== */
+/* ===== 本番の追加スタイル ===== */
 :root{--cash-green:#2f6b4f;--cash-red:#b23a2a;--gold:#b8892d}
 figure{margin:0}
 .chapters{display:grid;gap:56px}
@@ -451,3 +451,15 @@ p.pending::before{content:'準備中';display:inline-block;font-size:11px;font-w
 .kad-phone .kad-img{max-width:300px;justify-self:center;border-radius:22px}
 @media(max-width:760px){.kad,.kad-phone{grid-template-columns:1fr;gap:16px;margin-bottom:44px}.kad-rev .kad-img{order:0}.kad-txt h3{font-size:19px}.kad-phone .kad-img{max-width:240px}}
 .price-case{margin:28px 0 0}
+
+/* 2026-12-30：ヘッダーに指示文集（スクロールしても消えない）・サービスの目次2つ・経理代行のお約束 */
+.top-links{display:flex;align-items:center;gap:10px}
+.top-howto{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 18px;border-radius:8px;background:var(--blue);color:#fff;font-size:15px;font-weight:800;line-height:1.5;text-align:center;text-decoration:none}
+.top-howto:hover{background:var(--navy)}
+.top-howto,.top-cta{word-break:keep-all}
+.ptoc-2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px}
+.promise-case{margin-top:28px}
+.promise-case+.strong{margin-bottom:0}
+.talk-sub{margin:18px 0 0;font-size:15px}
+@media(max-width:760px){.top-links{gap:6px}.top-howto,.top .top-cta{min-height:48px;padding:6px 9px;font-size:12px;line-height:1.5}.top .brand b{display:none}}
+@media print{.top-howto{display:none}}

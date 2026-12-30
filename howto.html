@@ -202,6 +202,12 @@ footer{padding:18px 0}
 .ip-no{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#1f3a52;color:#fff;font-size:13px;font-weight:700}
 .ip-hot a{border:2px solid #c0392b;background:#fff7f5}.ip-hot .ip-no{background:#c0392b}
 @media(max-width:720px){.inpage{grid-template-columns:1fr}}
+.notes3{list-style:none;margin:18px 0 26px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.notes3 li{background:#fff8ec;border:1px solid #ecd9b4;border-left:5px solid var(--gold);border-radius:10px;padding:14px 16px}
+.notes3 b{display:block;color:var(--navy);font-size:16px;line-height:1.6}
+.notes3 span{display:block;margin-top:4px;font-size:14px;line-height:1.8}
+.hero .inpage{margin-bottom:0}
+@media(max-width:720px){.notes3{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -212,11 +218,6 @@ footer{padding:18px 0}
 <main>
 <section class="hero" aria-labelledby="page-title"><div class="wrap">
   <div class="hero-heading"><h1 id="page-title">BNIで使える、AIの指示文集<span class="h1-sub">はじめての一歩から、事業の設計図、毎週の準備まで</span></h1><img src="img/icons/how-delivery-checklist.png" alt="" width="112" height="112"></div>
-  <ul class="inpage" aria-label="このページでできること">
-    <li><a href="#start"><span class="ip-no">1</span><span><b>AIがはじめての方は、まずここから</b><small>資料1つ＋動画5本</small></span></a></li>
-    <li class="ip-hot"><a href="#prompt-0"><span class="ip-no">2</span><span><b>事業の設計図をつくる</b><small>こんなこともできます。最初に1回</small></span></a></li>
-    <li><a href="#contents-title"><span class="ip-no">3</span><span><b>毎週の準備に使う10の指示文</b><small>WP・1to1・お礼文・お繋ぎ文など</small></span></a></li>
-  </ul>
   <p class="lead"><strong>コピーして、【　】を埋めて、AIに貼るだけ。</strong><br>AIが3回に分けて質問してくるので、答えるほど自分の言葉になります。<br>ChatGPT・Gemini・Claude、どのAIでも使えます。<br>石島が毎週の活動で実際に使っている型を、そのまま入れました。</p>
   <h2 class="steps-title">使い方（3ステップ）</h2>
   <ol class="steps">
@@ -224,6 +225,16 @@ footer{padding:18px 0}
     <li>ChatGPTなどに貼り付ける<span class="ai-open"><a href="https://chatgpt.com/" target="_blank" rel="noopener" data-ev="open_ai" data-where="chatgpt">ChatGPT</a><a href="https://gemini.google.com/" target="_blank" rel="noopener" data-ev="open_ai" data-where="gemini">Gemini</a><a href="https://claude.ai/" target="_blank" rel="noopener" data-ev="open_ai" data-where="claude">Claude</a></span></li>
     <li>【　】を書き換えて送信し、AIの質問に3回ほど答える</li>
   </ol>
+  <ul class="notes3" aria-label="このページについて">
+    <li><b>ぜひブックマークしてください</b><span>パソコンは Ctrl+D（Macは ⌘+D）。スマホは共有ボタンから「ホーム画面に追加」で、すぐ開けます</span></li>
+    <li><b>無料で配布OK。おすすめしています！</b><span>とても役に立つので、いろんな方に渡してください。<a href="#share-title">配るときの紹介文はこちら</a></span></li>
+    <li><b>日々、改良しています</b><span>指示文は新しくなります。使うときは、このページを開いてコピーしてください</span></li>
+  </ul>
+  <ul class="inpage" aria-label="このページでできること">
+    <li><a href="#start"><span class="ip-no">1</span><span><b>AIがはじめての方は、まずここから</b><small>資料1つ＋動画5本</small></span></a></li>
+    <li class="ip-hot"><a href="#prompt-0"><span class="ip-no">2</span><span><b>事業の設計図をつくる</b><small>こんなこともできます。最初に1回</small></span></a></li>
+    <li><a href="#contents-title"><span class="ip-no">3</span><span><b>毎週の準備に使う10の指示文</b><small>WP・1to1・お礼文・お繋ぎ文など</small></span></a></li>
+  </ul>
 </div></section>
 <section class="start" id="start" aria-labelledby="start-title"><div class="wrap">
   <div class="start-head"><h2 id="start-title">AIがはじめての方は、まずここから</h2><span class="start-tag">資料1つ＋動画5本</span></div>

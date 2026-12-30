@@ -6,7 +6,7 @@ src = open(os.path.join(R, 'old.html'), encoding='utf-8').read()
 body = open(os.path.join(R, 'tools', 'shikin_body.html'), encoding='utf-8').read()
 css = open(os.path.join(R, 'tools', 'shikin_extra.css'), encoding='utf-8').read()
 head = src[:src.index('</style>')] + css + src[src.index('</style>'):src.index('<header class="top">')]
-head = head.replace('<title>石島 亮太｜飲食店専門の経理代行（BNI Trust）1to1シート</title>', '<title>石島 亮太｜資金繰り表（BNI Trust）1to1シート</title>')
+head = head.replace('<title>石島 亮太｜飲食店専門の経理代行（BNI Trust）1to1シート</title>', '<title>石島 亮太｜キリモリ・飲食店専門の経理代行（BNI Trust）1to1シート</title>')
 sheets = open(os.path.join(R, 'tools', 'shikin_sheets.html'), encoding='utf-8').read()  # 資金繰り版専用（index.html の 1to1シートを元に編集）
 story2 = src[src.index('<!-- STORY 2 -->'):src.index('<footer>')]
 tail = src[src.index('<footer>'):]

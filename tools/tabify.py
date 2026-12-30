@@ -6,15 +6,15 @@ TABS = [  # (パネルid, タブ名, 入れるセクション)
     # 2026-12-13 石島指定：なぜ？を紹介するに統合（なぜを先頭に）
     ('refer',    'なぜ？・紹介する',  ['origin', 'help', 'goose', 'referral', 'not']),
     ('profile',  '1to1＋GAINS',       ['sheets']),
-    # 2026-12-13 石島指定：サービスは キリモリ → 資金繰り表 → 経理代行 の順
-    ('service',  'サービス',          ['kiri-why', 'kiri-value', 'kiri-save', 'academy', 'kiri-admin', 'kiri-reward', 'cash', 'what', 'case']),
+    # 2026-12-30 石島指定：資金繰り表は外した（今はフロントでやらない）。原稿の控えは tools/archive_shikin_2026-12-30/
+    ('service',  'サービス',          ['kiri-why', 'kiri-value', 'kiri-save', 'academy', 'kiri-admin', 'kiri-reward', 'case']),
     # 2026-12-13 石島指定：アドバンスド1to1・レベル2・マンダラを1ページに
     ('deep',     '1to1研修シート',    ['adv1to1', 'lv2', 'mandala']),
 ]
 
 DEEP = ('adv1to1', 'lv2', 'mandala')  # tools/shikin_deep.html から入れるセクション
 
-SERVICE_TOC = '''<nav class="ptoc rv" aria-label="サービスの目次"><a href="#kiri-why">キリモリ<small>店長の育成アプリ</small></a><a href="#cash">資金繰り表<small>相談は無料</small></a><a href="#case">経理代行<small>7店舗の会社の事例</small></a></nav>'''
+SERVICE_TOC = '''<nav class="ptoc ptoc-2 rv" aria-label="サービスの目次"><a href="#kiri-why">キリモリ<small>店長の育成アプリ</small></a><a href="#case">経理代行<small>7店舗の会社の事例</small></a></nav>'''
 DEEP_TOC = '''<nav class="ptoc rv" aria-label="1to1研修シートの目次"><a href="#adv1to1">アドバンスド1to1<small>10の質問</small></a><a href="#lv2">1to1レベル2<small>個別ミーティングシート</small></a><a href="#mandala">マンダラチャート<small>コンタクトサークル</small></a></nav>'''
 REFER_TOC = '''<nav class="ptoc rv" aria-label="紹介するの目次"><a href="#origin">なぜ？<small>この仕事をする理由</small></a><a href="#help">金の卵<small>紹介したい社長</small></a><a href="#goose">金のガチョウ<small>紹介元になる方</small></a><a href="#referral">お繋ぎ文<small>そのまま送れます</small></a><a href="#not">望ましくない紹介<small>先にご確認を</small></a></nav>'''
 
